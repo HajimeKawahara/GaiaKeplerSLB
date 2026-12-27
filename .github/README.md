@@ -1,5 +1,7 @@
 # GaiaKeplerSLB
 
+[![Zenodo DOI for v0.0.1](https://zenodo.org/badge/DOI/10.5281/zenodo.25684807.svg)](https://doi.org/10.5281/zenodo.25684807)
+
 **Self-lensing candidates in Kepler and K2 with Gaia DR4 and OpenOrbit**
 
 We searched the long-cadence light curves of 15,596 Kepler and 24,280 K2
