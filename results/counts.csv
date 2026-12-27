@@ -1,0 +1,11 @@
+mission,role,match,dip_stars,dips,events_alternative,events_conflict,events_control,events_previous_candidate,events_priority,events_tentative,events_unresolved,negative_motion,negative_period_only,negative_repeat,negative_single,negative_timing_only,negative_unresolved,negative_unsupported,positive_motion,positive_period_only,positive_repeat,positive_single,positive_timing_only,positive_unresolved,positive_unsupported,review_individual,review_screen,rise_stars,rises,searched,stars,supplemental_tests,unreviewed
+K2,new_sample,ambiguous,596,2504,2,0,0,0,0,0,10,0,60,0,2,440,627,1375,2,6,2,2,111,204,1724,4,8,611,2051,946,957,0,2039
+K2,new_sample,unique,14144,60455,0,4,0,0,0,0,227,30,2040,0,119,9593,16671,32002,44,240,0,47,2502,4459,47546,5,226,14841,54838,22490,22649,5,54607
+K2,previous,ambiguous,32,114,0,0,0,0,0,0,1,1,0,0,4,18,39,52,0,0,0,0,3,10,100,0,1,34,113,42,42,0,112
+K2,previous,unique,564,2895,0,0,0,0,0,0,52,6,77,0,45,419,777,1571,12,1,0,14,120,150,1847,0,52,578,2144,802,803,3,2092
+Kepler,new_sample,ambiguous,565,8385,0,1,0,0,0,0,27,0,3437,2,20,956,1632,2338,0,526,0,8,607,759,1168,4,24,577,3068,784,784,2,3040
+Kepler,new_sample,unique,10400,102985,21,6,0,0,1,1,553,0,38318,61,306,15289,17276,31735,0,11027,23,356,13708,13486,20959,59,523,10869,59559,14425,14425,60,58977
+Kepler,positive,ambiguous,1,4,0,0,3,0,0,0,0,0,0,0,2,0,0,2,0,0,3,0,1,0,0,3,0,1,4,1,1,2,1
+Kepler,positive,unique,2,22,0,0,6,0,0,0,0,0,2,2,8,0,1,9,0,0,2,4,0,2,9,6,0,2,17,2,2,2,11
+Kepler,previous,ambiguous,27,860,0,0,0,0,0,0,11,0,515,0,7,23,61,254,0,11,0,9,25,47,52,0,11,28,144,32,32,1,133
+Kepler,previous,unique,280,8313,15,0,0,1,0,0,93,0,4901,85,92,348,429,2458,0,158,13,86,275,361,794,22,87,277,1687,352,352,20,1578

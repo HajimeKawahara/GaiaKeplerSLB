@@ -1,0 +1,104 @@
+{
+  "Kepler": {
+    "mission": "Kepler",
+    "source": "kepler_ktc_kic_science_v.csv.gz",
+    "sha256": "6f1959e4c55400db49a32e4e64df8d7836b05877b98a4e0211a17b3f50d79a13",
+    "targets": 207656,
+    "no_position": 0,
+    "no_mag": 1431,
+    "changed": 1321,
+    "no_product": 39,
+    "near_pairs": {
+      "matched": 15596,
+      "other_nss": 1821,
+      "magnitude_mismatch": 6,
+      "ambiguous": 36
+    },
+    "matched_by_catalog": {
+      "both": 11972,
+      "NSS": 2386,
+      "OpenOrbit": 1238
+    },
+    "unique_by_catalog": {
+      "both": 11461,
+      "NSS": 2217,
+      "OpenOrbit": 1101
+    },
+    "pm_source": {
+      "gaia_source": 14690,
+      "OpenOrbit": 503,
+      "supp": 11,
+      "main": 309,
+      "JerkColour": 79,
+      "all_source": 4
+    },
+    "prior_searched": 386
+  },
+  "K2": {
+    "mission": "K2",
+    "source": "k2_ktc_epic_science_v.csv.gz",
+    "sha256": "df206d99f6ea98ffba4cd79ab91e87fc5ceb24d4debd4e08261b4b79451f07e3",
+    "targets": 562900,
+    "no_position": 17,
+    "no_mag": 172211,
+    "changed": 15566,
+    "no_product": 3724,
+    "near_pairs": {
+      "missing_magnitude": 39,
+      "ambiguous": 98,
+      "other_nss": 2886,
+      "position_review": 4,
+      "matched": 24451,
+      "magnitude_mismatch": 64
+    },
+    "matched_by_catalog": {
+      "both": 16128,
+      "NSS": 4903,
+      "OpenOrbit": 3420
+    },
+    "unique_by_catalog": {
+      "both": 15599,
+      "NSS": 4660,
+      "OpenOrbit": 3193
+    },
+    "pm_source": {
+      "gaia_source": 22799,
+      "OpenOrbit": 757,
+      "main": 624,
+      "JerkColour": 220,
+      "supp": 39,
+      "all_source": 12
+    },
+    "prior_searched": 845
+  },
+  "modeled": {
+    "Orbital": 27034,
+    "OpenOrbit": 32758,
+    "SB1": 6757,
+    "AstroSpectroSB1": 3813
+  },
+  "unmodeled_on_matches": {
+    "OrbitalAlternative": 3057,
+    "OrbitalPoorlyConstrained": 943,
+    "EclipsingSpectroSB1": 18,
+    "SB1ScanAngleK1": 32,
+    "AstroSpectroSB2": 12,
+    "EclipsingBinary": 76,
+    "SB2": 28,
+    "SB1ScanAngleK12": 1
+  },
+  "previous": {
+    "listed": 1236,
+    "used": 1233,
+    "excluded": [
+      {
+        "number": "211398314",
+        "source_id": "604896150222841088"
+      },
+      {
+        "number": "246045805",
+        "source_id": "2439825411661189248"
+      }
+    ]
+  }
+}

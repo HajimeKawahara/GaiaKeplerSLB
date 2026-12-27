@@ -1,0 +1,188 @@
+schema_version: "0.6"
+model:
+  id: gaiakeplerslb.pilot
+  name: Kepler pulse recovery and false-positive diagnostics
+  description: A signed search followed by separate checks at known times.
+  implementation: &pilot
+    repository: local:GaiaKeplerSLB
+    revision: sha256-snapshot-20261227
+    entry_points: [slb/pulse.py, slb/controls.py, slb/examples.py, slb/timing.py]
+subjects:
+  - id: detector
+    implementation: *pilot
+    selected_files:
+      slb/archive.py: c09c9141f0ca71856ced3a0b98a4b3c88413939b6828e42e229da1471c3c0646
+      slb/pulse.py: ec096905bcc5cf94e2f48c729fe1b32a85aa049839d8caaccdfd9fc09e3581ab
+      slb/controls.py: 02a8d90319fb193d2ad069c4760eab8d40148e6b882c398113fd9bc24b765599
+      slb/examples.py: 944331f980b5fb9b7e41aa41b43ec6098dc728c3b3295e0ca32ae1cce8d851b7
+      slb/orbits.py: 08ed94c3b21b630edb7024c9c3535994bb4de3330afeeb67ba68d24c8871d39b
+      slb/pixels.py: 7043c56df169d19bd7e4e3af5f57e9b024e22fdf5945204e70e28c8e64c67468
+      slb/timing.py: 449316826218b3c8d08ac3c1910b51e1d907ceac498eb9097113bf4fa8a9a412
+      slb/visits.py: 33dd3bb89a6c10eb76f5668208441eac16a115280284aaa712b363c9fab32a39
+      slb/inventory.py: a7c8736a7caf360df9976682549e9a2f5e130c1f93b8da9edb360ff3a0866159
+      slb/catalog.py: 2a69c28368221a3259a9a2f0d1b8d8f39921b4f4f6d43dbea720de107f3cd002
+      slb/sample.py: b79f936f76ceb791303f5506c5d86aecb8fb4d0bf3a6b5feee25302917ffa29c
+      slb/field.py: b4a75a0be7781b560e1709cb4004a8a8e1d2a2600452203e5c5472e4ee4b3af7
+      slb/ephemeris.py: c603e9c7bbc4398cd9b4b5df7451e79d1a7cf999aa04ee9209b69299e70dbd1c
+      slb/pairs.py: 30a24a80f067c3dc5e2edaa01c80818f315fd05443d132c9f603eb8d8307a4b3
+      slb/stack.py: ba300e32c7ad07981d4ff6a10941e69633e27e48bc33873e4271a76525a077fa
+      slb/survey.py: afbd9933ff88cf607b1405a4e11aa489805280f6ec9a7b9ce8662a30f8a11e22
+      slb/movers.py: b6fba307a080546f69cb624bb14ac15d3a07d1506286e0f6e97cc7ba0098b6e1
+      slb/drift.py: 859d53c70d343f7aff4d81f3325e0ab58265aa9b69b295b4af3ffc479a8a80a4
+      slb/figures.py: a290af2892365d6e8826b366e1c8f4fdfbe7b13b2d2b89b77d3de5b721a3c7b8
+      slb/scene.py: 08b4a25bfcc1acd021eb69f19c5ed271a3272e2e8c3623e1650c811db77fd3ff
+contexts:
+  - id: positives
+    scope: Five published Kepler systems at long cadence, regardless of Gaia selection.
+  - id: comparisons
+    scope: Four targeted comparisons from Kawahara et al. (2018).
+assumptions:
+  - statement: The published linear pulse clocks and half-width criterion define matches.
+    evidence: [recovered]
+  - statement: Two stars sharing a detector artifact may have opposite signs in corrected flux.
+    evidence: [alternatives]
+limitations:
+  - statement: Known systems and recovered centers do not measure population completeness.
+    evidence: [recovered]
+  - statement: Off-time pixel ranks depend on the detector season and aperture. Published RVs and source identifications add information beyond the blind scan.
+    evidence: [alternatives]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Signed local pulse fits in long-cadence Kepler data.
+    conditions: [Six durations from 0.12 to 1.20 days, one quarter at a time]
+    evidence: [recovered]
+claims:
+  - id: recovery
+    revision: "1"
+    kind: numerical_verification
+    scope: Five specified Kepler systems.
+    statement: The unchanged detector finds at least one positive pulse in every system within half the detected duration.
+  - id: false_positives
+    revision: "1"
+    kind: physical_validation
+    scope: The four literature comparisons.
+    statement: Targeted checks reveal a specific competing explanation or physical conflict for each comparison.
+evidence:
+  - id: recovered
+    kind: numerical_test
+    result: passed
+    subject: detector
+    context: positives
+    scope: Five long-cadence histories, 27 reference centers and a separate occultation test.
+    summary: All five systems have supported peaks. Ten of 21 eligible centers match. Two systems repeat on eligible centers. Three have matched orbital records and two have no second Gaia star within two arcseconds.
+    sources: [results/pilot/peaks.csv, results/pilot/windows.csv, results/pilot/controls.csv, results/pilot/stacks.csv, results/pilot/visits.csv, results/pilot/selection.csv, results/pilot/links.csv, results/pilot/timing.csv, results/pilot/photometric_periods.csv, results/pilot/controls.pdf]
+    artifacts:
+      - source: results/pilot/peaks.csv
+        sha256: 01d326db2d93f93365bb5f64a93782f29f4b35d8a8f77c7b727e2427a37553b3
+      - source: results/pilot/windows.csv
+        sha256: 1f3f7900f5947dc3fa7e33568ce5ff50a76928146f24978e248b12c7cc0ad348
+      - source: results/pilot/controls.csv
+        sha256: 7266027dfc2fe4d5e36688bb4b84ed662fe451e5d172bb7dc0031678449fb27e
+      - source: results/pilot/stacks.csv
+        sha256: 33b6482096500b4e371f670c1f61dc7857fe5876c8efc34c001fd1b7c6d6052d
+      - source: results/pilot/visits.csv
+        sha256: 7c1014818ed1797ae6de91255961addf786992e2437a64dbee5bef5386151d10
+      - source: results/pilot/selection.csv
+        sha256: b34fa307eb88fc52c17a6fa188df3842594495759ab575361c4b2411a8294948
+      - source: results/pilot/links.csv
+        sha256: a2b926d25f153fe400b7eeb37f434f9666e15ac6d3aa536f44ff81d718674880
+      - source: results/pilot/timing.csv
+        sha256: 7c57439b93242df41d64cb2480b2cbc1fbf0c291e02e5a98a3ced55ab30fcc26
+      - source: results/pilot/photometric_periods.csv
+        sha256: 0739c53b3f9e22d9fcc2a70de538c609dfcdba00d2c4f8c1dc9272a32a77ed4e
+      - source: results/pilot/controls.pdf
+        sha256: feb80ec33811f37b2abc41e4c5de7596da64552bcf2c817b5624b2b7be8552f9
+    provenance:
+      role: primary
+      location: results/pilot/windows.csv
+      inspection: inspected
+      note: Checked signs, one-to-one time matches, individual misses, the offset Q14 peak, catalog selection and common draws against the saved peak list.
+  - id: alternatives
+    kind: observation
+    subject: detector
+    context: comparisons
+    scope: Three simultaneous apertures, the RV null, a proposed comet crossing and a heartbeat binary.
+    summary: The comparisons show an inverted neighboring signal, small RV changes, a shift in the brightest pixel and a better periastron model. A change of pixel alone is insufficient to establish motion.
+    sources: [results/pilot/pixels.csv, results/pilot/inverted.csv, results/pilot/comet.csv, results/pilot/comparisons.json, results/pilot/README.md]
+    artifacts:
+      - source: results/pilot/pixels.csv
+        sha256: cfe9e0fba48c3bf329d9c8ef2a3c3d098c23310205c3305496560eb898cd842c
+      - source: results/pilot/inverted.csv
+        sha256: 612cacfd6f5c675c1a0afa2d5b160b049610af5adadda029072bc294910baabc
+      - source: results/pilot/comet.csv
+        sha256: 2653b587c7e26fafb40777c765492c6afd9fb456fa1faa11a877ca825df8890a
+      - source: results/pilot/comparisons.json
+        sha256: 37d0cc6cfb799b1346139f0927e099c5555b6b30945c3dd3ae0de08afc4c6d29
+      - source: results/pilot/README.md
+        sha256: 4b59f65c9dde47d398e2ea307f37600b82a8ceec3d398724478f9179855174b8
+    provenance:
+      role: primary
+      location: results/pilot/README.md
+      inspection: inspected
+      note: Compared the signed peaks and diagnostic measurements with Sections 2.2 and 2.3, Table 2 and Appendix A of Kawahara et al. (2018). The orbital geometry of KOI-54 uses Welsh et al. (2011).
+  - id: trajectory
+    kind: observation
+    subject: detector
+    context: comparisons
+    scope: KIC 1429653, the other two proposed track points, four Q9 comet fields and the Q8 lead.
+    summary: The comet is 6.78 degrees from KIC 1429653. A fixed point source fits better than a spatial gradient there, while the four C/2007 Q3 fields prefer a gradient.
+    sources: [results/drift_test.csv, results/background.csv, results/track.csv, results/small_bodies.csv, results/motion.pdf]
+    artifacts:
+      - source: results/drift_test.csv
+        sha256: 574ea77b733ddab9d7ef6cb28c92d84e27f9f646b7aa76739a3aedce0429dc37
+      - source: results/background.csv
+        sha256: 0a5b525784b2649a6944e927cf66abba7a28a4373a6f61261dbd50f787d7fb79
+      - source: results/track.csv
+        sha256: 4759674d72765c42e264c70dacda12f4bff17807caf82708b3612ff20a327595
+      - source: results/small_bodies.csv
+        sha256: f8d4f3e0b75bf50974a40cf871ff18daa2f9a3933c0efa645304a14758159f54
+      - source: results/motion.pdf
+        sha256: 388c0d8ec8d294604699d4594c74f849e1529eca0e25ccc98497bafe854d94bb
+    provenance:
+      role: primary
+      location: results/drift_test.csv
+      inspection: inspected
+      note: Compared first and last thirds, stationary injections, background and flags, Table 2 of Griest et al. (2014) and orbital predictions for an observer on Kepler.
+assessments:
+  - id: recovery_review
+    kind: evidence_support
+    origin: reviewed
+    subject: detector
+    context: positives
+    claim: recovery
+    claim_revision: "1"
+    method:
+      id: match
+      revision: "1"
+      description: Match the frozen signed peaks once within half their widths. Check window eligibility at the exact reference time separately.
+    evidence: [recovered]
+    status: supported
+    reasons:
+      - All five have eligible matches without forced measurements.
+      - Eleven eligible KOI-3278 events miss the threshold. Six reference centers lack eligible windows.
+      - A conjunction test alone would lose known events. No draw fits all four KOI-3278 detections.
+  - id: alternatives_review
+    kind: evidence_support
+    origin: reviewed
+    subject: detector
+    context: comparisons
+    claim: false_positives
+    claim_revision: "1"
+    method:
+      id: targeted
+      revision: "1"
+      description: Check neighbors and pixel moments, compare published RVs at their observation times, follow time-sliced residuals and compare periastron and pulse fits.
+    evidence: [alternatives, trajectory]
+    status: unknown
+    reasons:
+      - The contamination case is flagged throughout the three windows and shows opposite flux signs on the same channel.
+      - The published velocities span only 0.17 km/s. Two example circular stellar companions predict much larger spans.
+      - Fourteen heartbeat detections recur near periastron in a nearly face-on binary.
+      - The inferred 0.215 pixel displacement on KIC 1429653 falls within the stationary 95th percentile of 0.305 pixels. The cataloged comet was elsewhere. This leaves the fourth interpretation open.
+follow_ups:
+  - id: identify_1429653
+    target_kind: assessment
+    target: alternatives_review
+    action: Test an independent foreground trajectory or evidence for a stellar source against the KIC 1429653 Q9 time series.
+    completion: Independent evidence distinguishes a stellar signal, a projected blend or a moving foreground source.

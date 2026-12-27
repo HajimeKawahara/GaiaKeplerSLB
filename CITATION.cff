@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this software and the original survey and catalog publications when using these results."
+type: software
+title: "GaiaKeplerSLB — A search for self-lensing binaries in Kepler and K2 with Gaia DR4 and OpenOrbit"
+version: "0.0.1"
+authors:
+  - family-names: Kawahara
+    given-names: Hajime
+    affiliation: JAXA/ISAS
+repository-code: "https://github.com/HajimeKawahara/GaiaKeplerSLB"
+abstract: >-
+  GaiaKeplerSLB searches Kepler and K2 light curves for brightening pulses
+  and compares their timing with Gaia DR4 non-single-star and OpenOrbit
+  solutions. The release includes a survey of 39,876 targets with usable
+  search windows, recovery tests on five known systems, and joint
+  astrometric, velocity, lensing and eclipse analyses of three unconfirmed
+  Kepler candidates. It provides software, derived catalogs, diagnostic
+  figures, posterior samples and two MCEG study records.
+keywords:
+  - self-lensing binaries
+  - white dwarfs
+  - Kepler
+  - K2
+  - Gaia DR4
+  - OpenOrbit
+  - astrometry

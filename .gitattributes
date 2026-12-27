@@ -1,0 +1,10 @@
+# Preserve exact bytes for the two MCEG studies on every platform.
+/README.md -text
+/joint/** -text
+/slb/** -text
+/mceg/** -text
+/results/** -text
+*.gz binary
+*.npz binary
+*.png binary
+*.pdf binary

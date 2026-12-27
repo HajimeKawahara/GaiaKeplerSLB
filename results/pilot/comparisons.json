@@ -1,0 +1,39 @@
+{
+  "kic6522276": {
+    "period": 768.55,
+    "assumed_bkjd": 809.19,
+    "observed_span_kms": 0.17,
+    "null_chi2": 1.2135947712418302,
+    "dof": 2,
+    "circular": [
+      {
+        "companion_mass": 0.2,
+        "primary_mass": 1.0,
+        "k_kms": 4.116654177116718,
+        "span_kms": 3.56970784161216,
+        "chi2": 363.6519593408754
+      },
+      {
+        "companion_mass": 0.6,
+        "primary_mass": 1.0,
+        "k_kms": 10.19466945127318,
+        "span_kms": 8.840186694609008,
+        "chi2": 2337.936670231011
+      }
+    ]
+  },
+  "kic8112039": {
+    "period": 41.805,
+    "periastron_bkjd": 270.549,
+    "eccentricity": 0.8335,
+    "inclination_deg": 5.5,
+    "blind_events": 14,
+    "tide_rms_ppm": 519.677476925361,
+    "tide_ppm": 7322.78801332414,
+    "lens_rms_ppm": 745.6474875572409,
+    "lens_width": 0.8,
+    "lens_delay": -0.01000000000000012,
+    "harmonic_90_ppm": 260.7047261047029,
+    "harmonic_91_ppm": 188.33851758615253
+  }
+}

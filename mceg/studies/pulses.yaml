@@ -1,0 +1,182 @@
+format: mceg-study-v1
+id: gaia_kepler_slb
+question: >-
+  Which Kepler and K2 pulses in the Gaia DR4 NSS or OpenOrbit sample remain
+  consistent with self-lensing after timing and false-positive checks?
+answer: >-
+  Prioritize the KIC 5015667 Q8 pulse for independent RV measurements.
+  KIC 4751561 Q9 is a tentative, previously reported brightening found
+  only after relaxing the screen. Both lack a second measured pulse and
+  independent confirmation. KIC 7190639 remains a previously discussed
+  repeat candidate. No K2 event reached the same priority. The primary
+  counts show no clear excess over phase shifts. The KIC 1429653
+  comparison remains unresolved.
+contributions:
+  - actor: human
+    summary: >-
+      Proposed extending the Gaia and TESS search to Kepler and K2, starting
+      with pulses, five positive controls and the Kawahara et al. vetting cases.
+  - actor: ai
+    kind: test_design
+    summary: >-
+      Started from the two mission rosters and separated blind recovery,
+      catalog inclusion and orbital agreement. Defined separate reviews
+      for isolated and repeating events.
+    mceg_basis:
+      - >-
+        GaiaTessSLB/mceg/contracts/selection6.yaml, earlier_missions@1,
+        earlier_missions_review covers a selected overlap sample. Its
+        coverage and timing results apply only to that sample.
+  - actor: ai
+    kind: test_design
+    summary: >-
+      Counted exact-center eligibility separately from peak tolerance and
+      checked all nearby Gaia sources after the orbit-catalog join.
+      Compared matched positive and negative clocks in the pilot.
+  - actor: human
+    summary: Authorized the search under the proposed protocol.
+  - actor: ai
+    kind: analysis
+    summary: >-
+      Revisited the moving-object label after finding an overlap with
+      Griest et al. Table 2. Checked the spacecraft ephemeris and tested
+      displacement against injections and known comet fields. This changed
+      the earlier interpretation of KIC 1429653.
+  - actor: ai
+    kind: analysis
+    summary: >-
+      Ran a signed search on the matched long-cadence sample. Checked
+      concurrent sources, repeat visits, detector motion and competing
+      signals. Kept photometric period fits and a relaxed single-event
+      screen separate from the primary selection. Tested two single
+      pulses with Gaia epoch data, measured injection recovery and
+      compared the counts at shifted phases and opposite signs.
+goals:
+  - id: recovery
+    revision: "1"
+    protocol: README.md
+    protocol_sha256: &design 25903f96e23544816c5044cad1c494ecefa2e2296604b0954dac2ad1f2a3ad0c
+    scope: Five known Kepler systems scanned without pulse ephemerides.
+    completion: >-
+      Test the 5/5 system recovery target. Report peaks per usable reference
+      window, gaps, misses, repeats and separate Gaia selection outcomes.
+    disposition: answered
+    answer: >-
+      Five of five systems have a supported hit and two repeat on eligible
+      centers. Ten of 21 eligible pulse centers match. Six centers lack
+      coverage or the required baseline. A shifted Q14 hit is separate.
+      Three have Gaia orbit matches and two pass strict field uniqueness.
+    selection:
+      contract: mceg/contracts/pilot.yaml
+      claim: recovery@1
+      subject: detector
+      context: positives
+      assessment: recovery_review
+      reason: The fixed blind peaks can be checked against every predicted center.
+  - id: false_positives
+    revision: "1"
+    protocol: README.md
+    protocol_sha256: *design
+    scope: Four literature examples of signals that can mimic lensing.
+    completion: >-
+      Compare blind triggers and targeted diagnostics with the published
+      contamination, RV, comet and heartbeat evidence for each case.
+    disposition: inconclusive
+    answer: >-
+      The neighboring signals, RV comparison and heartbeat orbit support
+      alternatives in three cases. The identification of the fourth pulse
+      as C/2007 Q3 conflicts with the Kepler-view ephemeris.
+    comparison: >-
+      Tested signed pulses and targeted diagnostics on all four examples
+      and checked four additional Q9 fields attributed to C/2007 Q3.
+    sensitivity: >-
+      KIC 1429653 shifts by 0.215 pixels between the first and last
+      thirds. The stationary injection 95th percentile is 0.305 pixels.
+    alternatives: >-
+      A stationary stellar signal, a blend or an unidentified foreground
+      object could account for this pulse. The third proposed track point
+      falls in a common flagged interval.
+    reconsider_when: >-
+      An independently identified trajectory or orbital and photometric
+      evidence for a stellar origin becomes available.
+    selection:
+      contract: mceg/contracts/pilot.yaml
+      claim: false_positives@1
+      subject: detector
+      context: comparisons
+      assessment: alternatives_review
+      reason: The time-resolved checks supersede the initial brightest-pixel interpretation.
+  - id: coverage
+    revision: "1"
+    protocol: README.md
+    protocol_sha256: *design
+    scope: Kepler and K2 targets matched to DR4 NSS or OpenOrbit v2.4.
+    completion: >-
+      Reconcile unique sources by catalog overlap and mission, accounting
+      for ambiguous associations, missing products and unsearchable windows.
+    disposition: answered
+    answer: >-
+      Searched 15,596 of 15,596 Kepler and 24,280 of 24,451 K2 matches.
+      Of the 171 other K2 stars, 27 lack products, 82 lack usable sections
+      and 62 lack valid windows. The unique fields searched include 14,779
+      Kepler and 23,292 K2 sources. These include 2,217 and 4,625 NSS only,
+      1,101 and 3,172 OpenOrbit only, and 11,461 and 15,495 in both.
+    selection:
+      contract: mceg/contracts/survey.yaml
+      claim: coverage@1
+      subject: survey
+      context: census
+      assessment: coverage_review
+      reason: The census reconciles the catalog and product counts with every matched target.
+  - id: candidates
+    revision: "1"
+    protocol: README.md
+    protocol_sha256: *design
+    scope: Single and repeated pulses on the searchable non-control sample.
+    completion: >-
+      Count signed triggers and distinct stars. Report timing, covered cycles,
+      localization, competing explanations and reasons for each reviewed
+      disposition. Count all unresolved and unreviewed events separately.
+    disposition: answered
+    answer: >-
+      On 39,873 non-control stars, 123,604 rises on 27,815 stars and
+      186,511 dips on 26,608 stars passed the blind threshold. Reviewed
+      1,026 rises on 702 stars, including 94 individually assessed events.
+      Of these 1,026, 974 remain unresolved, 38 favor alternatives, 11
+      show conflicts, one belongs to a prior candidate, one has priority
+      and one is tentative. Another 122,578 rises remain unreviewed.
+      Separate fits to 91 clocks on 89 stars leave 83 unresolved.
+      KIC 5015667 leads the primary sample. KIC 4751561 enters only with
+      relaxed criteria. Neither is confirmed.
+    selection:
+      contract: mceg/contracts/survey.yaml
+      claim: candidates@1
+      subject: survey
+      context: pulses
+      assessment: candidates_review
+      reason: The signed ledger separates missed, unresolved and unreviewed cases from follow-up priorities.
+  - id: sensitivity
+    revision: "1"
+    protocol: README.md
+    protocol_sha256: *design
+    scope: Recovery and background diagnostics in each mission.
+    completion: >-
+      Report injected and recovered counts by amplitude, duration and
+      observable cycles, alongside matched negative and shifted-phase tests.
+      State which settings and targets were tested.
+    disposition: answered
+    answer: >-
+      Across 120 stars per mission, six durations and five amplitudes,
+      the detector found 963 of 1,436 eligible Kepler pulses and 325 of
+      909 K2 pulses at 1,000 ppm. Of the K2 hits, 312 are new. On unique
+      new sources the primary screen gives 240 and 75 positive hosts
+      versus 215 and 115 negative hosts. The medians over 15 shifted
+      phases are 243 and 77 positive hosts. These checks do not measure
+      the final false-alarm probability or completeness.
+    selection:
+      contract: mceg/contracts/survey.yaml
+      claim: sensitivity@1
+      subject: survey
+      context: calibration
+      assessment: sensitivity_review
+      reason: The tables preserve the injected settings, observable cycles, signs and phase offsets by mission.

@@ -1,0 +1,472 @@
+schema_version: '0.6'
+model:
+  id: gaiakeplerslb.joint
+  name: Kepler pulse and Gaia epoch follow-up
+  description: Conditional tests of three Kepler self-lensing candidates.
+  implementation: &id001
+    repository: local:GaiaKeplerSLB
+    revision: joint-snapshot-20261227
+    entry_points:
+    - joint/centroid.py
+    - joint/sample.py
+    - joint/refine.py
+    - joint/posterior.py
+    - joint/audit.py
+subjects:
+- id: followup
+  implementation: *id001
+  selected_files:
+    joint/al.py: b1e5e5439dbe87a6791428f353ec3e2e721b7ab0733925a00a1c9545a826e2d4
+    joint/alternate.py: 19e964872fea052a536842987f0b6657c61adf10c29e8853a9a3d3c033ce41bc
+    joint/ancillary.py: 94708bdb9fdac72c00ce354d2edeeb8cfffea311583e8e5b28ca30f441863773
+    joint/audit.py: 4351d37b674334812eb3f1bd606ae6a1955c5b10138969bb3efc46687ee5c1d8
+    joint/centroid.py: 39ef3d51fbd51d772e6666bf376cd4bb378dab588375ba91e68d8d93ec337d30
+    joint/channel.py: bb9da28c63d420dd3013600bbb9a2eb7891ad5c6a4b22bee9dc80e02dfe3b816
+    joint/combine.py: 02735d871b02de060717cfdc3b508c79408c6e02b30ed7ba8f28bf5023e8b87f
+    joint/diagnostics.py: 837045024880d72cec51e83007e1504320a504338567a0432daee8157a1fc9ff
+    joint/dips.py: f102d87ad4d38bc5098b114dbe6f40a10bacc3d5944633ff3baa0ac262bc1623
+    joint/eclipse.py: d3f64d3f51f6f4a42672b8136ae451b4bb37f73f434226c198024f10d290f57d
+    joint/figures.py: c36bfbfc804994978aaa852ce3a17c12e6853aa3ee4780f38762f92df073ca2b
+    joint/inputs.py: 4fcd17698dbe90225ef2129a1f765737fdd52b0514e4de0d590e1cac5bef2152
+    joint/masks.py: f919dafda3d4ac1d4c68d2615047052d088f02aee7d1afe45a30f2a9b3bc9b35
+    joint/measurements.py: 6680b3f02735cc3f55b677df0002d0e768bba48cb4f94df1d4f86148728a7955
+    joint/model.py: 82651b687ce5d88bae13996b5034018e8d1b0f1448ee34634c00ad625e11c0a4
+    joint/orbit.cpp: 7d85825795d228ea2a9326cd05b6dbc5164fb1b8328d710d4c3017f1737ec0ca
+    joint/physical.py: a60e9730fc55d5e20a973dc1755d72d80e9b7d138180dad12fa3dd43607c8f37
+    joint/posterior.py: 61bfe61de750d1fa8988198c5f298e54a8580031cb2c51105a5566044e75d07e
+    joint/primary.py: 2446fcc798bbdaddd640b57138f5ff33f0b41fd9b71c242199525ead850c9cbb
+    joint/refine.py: 18fbe5dcb7d21d53c18f66ba9cfc579a7cab42844cfc16f983287b1258c225a2
+    joint/rv_checks.py: 9d6e1e1fb629d748429e3b51caeff0b7ee203ad1aa3d97e0889681f474696060
+    joint/sample.py: e730688df41f139db9191f59c6541f648780d29855e3c325ddf4c1e5de6f719c
+    joint/spectra.py: 83921b4f83633e0b940adb3f24e60a3bd53581006bf7e30bd5bff6e03b933504
+    joint/uv.py: a20bb59f006afe76386b2620ce9a6202a6616990f4ace54bdd7a9d844a16a469
+    joint/verify.py: a51fa5bb8b8ffdc7450c5b1157f3e57f971a56755d6d19f6c71e190fbeefa4dd
+    joint/visits.py: f3d5cacbfaf7dc084cfa8ad89999f22be44d44eeaa1f44580333b58db55d7811
+    joint/weights.cpp: 62cc28286392620a43205ce8ed0d0fe24ba63190d6164a925c8060a3610a0a2c
+contexts:
+- id: pixels
+  scope: Five positive Kepler windows with same-quarter controls on the recorded cadences.
+- id: joint_orbit
+  scope: The selected orbital modes for KIC 5015667, 4751561 and 7190639, conditioned on a white dwarf.
+- id: identification
+  scope: Separate astrophysical review of three preselected candidates and the SLB3 velocity control.
+assumptions:
+- statement: The registered optical scene approximates Kepler-band neighbour fluxes and the average pointing solution.
+  evidence:
+  - localization
+- statement: The companion follows a thick-H CO-core radius sequence with a DA spectrum. The primary and both
+    conjunctions share one retarded Keplerian orbit.
+  evidence:
+  - orbits
+  - verification
+- statement: Quadratic baselines, white noise and a correlated term describe the local light curves. The two stars
+    with no valid Gaia RV use a common-depth Ca II template.
+  evidence:
+  - orbits
+  - velocities
+  - rear
+limitations:
+- statement: The search and follow-up use overlapping data. Priors, the period region, the node and the target
+    list condition every interpretation.
+  evidence:
+  - orbits
+  - identification
+- statement: Aperture dilution and incomplete cadence coverage affect localization. Injections overlap in time.
+    Q15 of KIC 7190639 lacks a full trailing baseline.
+  evidence:
+  - localization
+- statement: Spectrum shifts depend on template and transit quality. Gaia velocities and Gaia spectra from a single
+    transit cannot supply independent confirmation.
+  evidence:
+  - velocities
+- statement: Particle flags, noise models, gaps and prior choices limit companion temperature inferences. The
+    SAP stress test includes unstable extrema.
+  evidence:
+  - rear
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Kepler and Gaia epoch comparisons under a white dwarf hypothesis.
+  conditions:
+  - Five primary windows in three systems with one local orbital mode per system
+  - WD mass 0.40 to 1.30 solar masses and effective temperature 3000 to 40000 K
+  evidence:
+  - localization
+  - orbits
+  - verification
+  - rear
+  - velocities
+claims:
+- id: positions
+  revision: '1'
+  kind: numerical_verification
+  scope: Target consistency in the adapted Kepler injection experiment.
+  statement: The three repeat pulses fall within the 95% aligned field radii. The KIC 4751561 Q9 excess is outside
+    its field radius with a free background plane.
+- id: orbit
+  revision: '1'
+  kind: numerical_verification
+  scope: Numerical inference conditional on the selected foreground orbit and white dwarf model.
+  statement: The joint fits yield companion mass medians between 0.5 and 0.7 solar masses for all three targets.
+    The conditional forecasts include the covariance between epochs.
+- id: confirmation
+  revision: '1'
+  kind: physical_validation
+  scope: Interpretation of the signals on the sky.
+  statement: The independent measurements establish self-lensing by a white dwarf in all three systems.
+evidence:
+- id: localization
+  kind: numerical_test
+  result: passed
+  subject: followup
+  context: pixels
+  scope: Two reference positions, mock timing controls and sensitivity to mask and background.
+  summary: The original continuity test fails on all five visits. The adapted experiment retains 67 injections
+    per event and reference, plus 1023 placements per event in each of three checks.
+  sources:
+  - results/joint/pixels.csv
+  - results/joint/injections.csv
+  - results/joint/aligned.csv
+  - results/joint/fitted_masks.csv
+  - results/joint/dilution.csv
+  - results/joint/localization.png
+  - results/joint/channel.csv
+  artifacts:
+  - source: results/joint/pixels.csv
+    sha256: 1988d5afeeb6d9f48a27136d54cdf6dca14b13975db8e4400dd52bb57150d848
+  - source: results/joint/injections.csv
+    sha256: 6b065fecbf12c152853192ebad2b292c8c54524676be0721bc3ec3015e6f8968
+  - source: results/joint/aligned.csv
+    sha256: b530b5b1299643fe3ef8141746d1ef6026e67915d17734ab95a5a4db6a8be966
+  - source: results/joint/fitted_masks.csv
+    sha256: bedbec9ca8b096353d4f520252b203bbd46f1b41717b9d7d625e841e7f953b28
+  - source: results/joint/dilution.csv
+    sha256: b8e7f4fe46ffcdbcc4402fea1dbea4e12c323b39a7030bd5420a8f70fd8d09b7
+  - source: results/joint/localization.png
+    sha256: 568d0b0e6d7778c9ba45506d49d1ec6cbaccf2ee85fb79d2ed2967bcdcb3a872
+  - source: results/joint/channel.csv
+    sha256: 06aa85b4bd6c22e38bbfe70c6ce56ca6713746cf05d49c5549b4cac436121096
+  provenance:
+    role: primary
+    location: results/joint/pixels.csv
+    inspection: inspected
+    note: Checked all five event masks against the stamps, the two reference positions, the matched shifts and
+      the joint-profile injections.
+- id: orbits
+  kind: numerical_test
+  result: passed
+  subject: followup
+  context: joint_orbit
+  scope: Common CCD astrometry, photometry and available velocity factors.
+  summary: Each target has four long ensembles. Conditional refinement resolves narrow timing modes and retains
+    joint draws with both inclination signs.
+  sources:
+  - results/joint/posterior.csv
+  - results/joint/5015667.npz
+  - results/joint/4751561.npz
+  - results/joint/7190639.npz
+  - results/joint/sensitivity.csv
+  - results/joint/primary.csv
+  - results/joint/crowding.csv
+  - results/joint/windows.csv
+  - results/joint/rv_forecast.csv
+  - results/joint/windows_quiet.csv
+  - results/joint/rv_forecast_quiet.csv
+  - results/joint/timing_7190639.csv
+  artifacts:
+  - source: results/joint/posterior.csv
+    sha256: d212e16670fc9cd633d13935b768ffd9ab5874af6b5c82a9f278b0f2a57ee196
+  - source: results/joint/5015667.npz
+    sha256: c7b7d91db90e9e150f645d35280a1b6aac07b50242cd47e16efd4f3a7005d1b1
+  - source: results/joint/4751561.npz
+    sha256: 10fe314c93f8179ac13f03b8a1f384f59c3e670d34c3f11c4f74306d98c38681
+  - source: results/joint/7190639.npz
+    sha256: 999c25d62e051fc73dd9fda817f6c29cb02ec29a7067cdb2b5032480fa124924
+  - source: results/joint/sensitivity.csv
+    sha256: 7a2ef8f62aa05ab52ca0f8624a814239c5ac8ecfb72d0e0b17afac611d6221f7
+  - source: results/joint/primary.csv
+    sha256: ac9d5d92e81c141aa4c78b820fea9b8ce0090976955b29e3823434a0edadaef1
+  - source: results/joint/crowding.csv
+    sha256: 384b2305f1a04d521b19f982d15f2ad7021822237ad43fed579708b8091c6dab
+  - source: results/joint/windows.csv
+    sha256: 28aabe048c1dec5441267448b67c58c8e0d5dc91799546fc91e4d6e7e608c3bf
+  - source: results/joint/rv_forecast.csv
+    sha256: 2b8fe1c19f2d301b4558b4cca30f770fb727f3a6ee29c47e4ee36b2dea4cd8c5
+  - source: results/joint/windows_quiet.csv
+    sha256: ff61bdf956e23b8f4083b24da20ea0aa87c447080f89c31e031aad1ceb5b69f8
+  - source: results/joint/rv_forecast_quiet.csv
+    sha256: 4615aa7b7b19d7df97aeba6ce56cd1eba9e147d716987581a87752899c736042
+  - source: results/joint/timing_7190639.csv
+    sha256: d83a2c15f9f1b05e30a1a480736f4a3af15ea5d486b67aae5a48a08b202dddc2
+  provenance:
+    role: primary
+    location: results/joint/posterior.csv
+    inspection: inspected
+    note: Checked the common samples against the likelihood, the marginal quantiles and paired predictions. Compared
+      the Q9 aperture priors in direct fits.
+- id: verification
+  kind: numerical_test
+  result: passed
+  subject: followup
+  context: joint_orbit
+  scope: Numerical checks, convergence and independent astrometric solutions.
+  summary: Independent orbit and exposure calculations check the likelihood. An annular two-image calculation
+    tests the primary approximation. Free and constrained AL fits reveal tensions.
+  sources:
+  - results/joint/al.csv
+  - results/joint/al_period.csv
+  - results/joint/numerics.csv
+  - results/joint/rear_numerics.csv
+  - results/joint/two_image.csv
+  - results/joint/mixing.csv
+  - results/joint/ensembles.csv
+  - results/joint/provenance.json
+  - results/joint/reproduce.md
+  artifacts:
+  - source: results/joint/al.csv
+    sha256: ed13d6ce0d8afd3dee073c96f0032c190b0da4caefefe1025ae86b5df6ceb829
+  - source: results/joint/al_period.csv
+    sha256: 86f86f884ed6c9a97495bac962528eb8fda2d8497cf8d90906912b799bf3c99a
+  - source: results/joint/numerics.csv
+    sha256: 113f2b1efdb55ea600c9c3589d8dbdf58e5e84a3898e50fcb785fe7e526c697c
+  - source: results/joint/rear_numerics.csv
+    sha256: ec8385ce06c16ada0a972b398c5891a2e55430eb01cb102d86deff0c76215b58
+  - source: results/joint/two_image.csv
+    sha256: 8acea64d4f1e862ebe76228be6fe22db0318bdb675ccb35e8c30e28bf6fd1587
+  - source: results/joint/mixing.csv
+    sha256: 32f4b4f1c703ed8066faae70d724a36e836028c7877557c9bf8e47f3868beb0e
+  - source: results/joint/ensembles.csv
+    sha256: 99795a5d4aacb36f7f328dc6449955d2e6c87dbc263a01da028c1d9cd3f2843f
+  - source: results/joint/provenance.json
+    sha256: 1799d77a9dc651e91e7996f3345326f966ccec8d4505d06c59367466cf3d645c
+  - source: results/joint/reproduce.md
+    sha256: 0f47b3566f08d759a310b3dccadcf2edc5c48945b1a54bc9280fb5cd07984ec7
+  provenance:
+    role: primary
+    location: results/joint/numerics.csv
+    inspection: inspected
+    note: Compared independent orbit, integration and dense likelihood results. Inspected the period profiles,
+      grouped scans, exact lens sensitivity and precision estimates.
+- id: rear
+  kind: numerical_test
+  result: passed
+  subject: followup
+  context: joint_orbit
+  scope: Moving, exposure-integrated rear eclipse against a fixed observation vector.
+  summary: The nominal analysis gives no decisive evidence for eclipses. The noise and coverage checks include
+    short fits, raw apertures, cosmic-ray flags and a high-particle-interval exclusion.
+  sources:
+  - results/joint/coverage.csv
+  - results/joint/noise.csv
+  - results/joint/noise_quiet.csv
+  - results/joint/noise_flags.csv
+  - results/joint/noise_short.csv
+  - results/joint/noise_sap.csv
+  - results/joint/rear_checks.csv
+  - results/joint/dips.csv
+  - results/joint/dip_pixels.csv
+  - results/joint/uv.csv
+  artifacts:
+  - source: results/joint/coverage.csv
+    sha256: 9b3185181b7f2178463176571c22cf0f6e6e6b17029ec2a50b0766a70d110467
+  - source: results/joint/noise.csv
+    sha256: e653ffe41dbe9b74ec1c8925958b521d12f1f8ab5f02ace41c3178940a3d149b
+  - source: results/joint/noise_quiet.csv
+    sha256: a61ebf50a44f3cfb15b9cb776ef621d21285a9cd4e4dc6d793b74a31891a5b78
+  - source: results/joint/noise_flags.csv
+    sha256: 36ead4c427db4749176c8e871c9fbb08ce0ad0bd6d9e50d1d2d738e95662b380
+  - source: results/joint/noise_short.csv
+    sha256: e8c9f983ef6d19b5151793f882245feae51a153850e5fd71b3adb84bee614087
+  - source: results/joint/noise_sap.csv
+    sha256: 1919f8990269cc5ee3f43b8caa052f269f1cc115e0b2dcf4ba232d79bc7be5c9
+  - source: results/joint/rear_checks.csv
+    sha256: bb68d825a6d015f041db6785fe9a793f7b2aa46368a6b7505441f704bc48e6a7
+  - source: results/joint/dips.csv
+    sha256: bac8f7970f135d0a614c232426bf8b73d3ea449a7a505be2209af9e146bf4d86
+  - source: results/joint/dip_pixels.csv
+    sha256: a7607ab9ff622be9c5c8d25d29a8a567d5175d63a206a3811acbefb6de8754ab
+  - source: results/joint/uv.csv
+    sha256: 330f5966329028e72ce47a29c22252220e6ef91738754561b7dc06be237c55fb
+  provenance:
+    role: primary
+    location: results/joint/rear_checks.csv
+    inspection: inspected
+    note: Checked the flux masks, conditional sensitivity to the particle interval, signed tests and limits restricted
+      to observed times.
+- id: velocities
+  kind: numerical_test
+  result: passed
+  subject: followup
+  context: identification
+  scope: Independent velocity comparisons and template tests against SLB3.
+  summary: The two single pulses have zero valid Gaia transit RVs. The direct and spectral fits for KIC 7190639
+    use separate likelihoods. Velocity subsets and lines have unequal leverage.
+  sources:
+  - results/joint/rvs.csv
+  - results/joint/rv_checks.csv
+  - results/joint/coadds.csv
+  - results/joint/velocity_ratios.csv
+  - results/velocity_checks.csv
+  - results/spectroscopy.csv
+  artifacts:
+  - source: results/joint/rvs.csv
+    sha256: 210415be33a05162794d59be2397a0436b8ea16cb0690093ecee34fcab0fe18e
+  - source: results/joint/rv_checks.csv
+    sha256: bf622532f95d80bf250c712bd8e8a3bce9075cae9f44ed568b1734b8862fd142
+  - source: results/joint/coadds.csv
+    sha256: 7859c959b7f17d2797d5d34d4a271fea11df58fdec8110927fce6d7395b37e2e
+  - source: results/joint/velocity_ratios.csv
+    sha256: 22925d4febc1ea07d4950f496fbc36f2f7f89d3eeae2b0e6ff687356aaa4fddb
+  - source: results/velocity_checks.csv
+    sha256: 6275b7bef0cb6cfd522b1b0e2c5fe36dbed6ea1f2902acf62ba63e55f0c04d34
+  - source: results/spectroscopy.csv
+    sha256: 8fa4c16e2f99a9d1be34c598701a70cb0201f6cb9dae0cb3c4190f44b84cc897
+  provenance:
+    role: primary
+    location: results/joint/rv_checks.csv
+    inspection: inspected
+    note: Matched transit IDs to pipeline flags. Compared the direct RV and template factors with constant and
+      reversed velocities and the SLB3 control.
+- id: identification
+  kind: observation
+  subject: followup
+  context: identification
+  scope: TESS checks, Gaia photometric coverage, previous selection and synthesis.
+  summary: The TESS S14 pulse score depends on the extraction and S81 is outside the active area. The previous
+    search and the present conditional fits remain distinct.
+  sources:
+  - mceg/release.json
+  - results/README.md
+  - results/joint/README.md
+  - results/joint/gaia_g.csv
+  - results/joint/tess.csv
+  - results/joint/overview.png
+  - results/joint/5015667.png
+  - results/joint/4751561.png
+  - results/joint/7190639.png
+  - results/joint/repeat.png
+  - results/joint/joint.pdf
+  artifacts:
+  - source: mceg/release.json
+    sha256: 9cd528cd91fc7d5d8b5c9c9cd1ae02ded0570471b7dbca6e0ef871c08751c34b
+  - source: results/README.md
+    sha256: 726f305832cb16d5b7e9d480d977db9c336a9d2abef38cbd4b313a43b71935cf
+  - source: results/joint/README.md
+    sha256: 63eb17f3a75fdaa95153d6086f9126019e7506c3735bfaf3fe9dba06b155ff1f
+  - source: results/joint/gaia_g.csv
+    sha256: c97b84ece74c3404774179509fc49ed47924d3e7779ab2595c936e546769da8c
+  - source: results/joint/tess.csv
+    sha256: 1bd0b69a9dd7488593830d188724e9a543e9f7eab74ecc80f4b39ac154cf11a0
+  - source: results/joint/overview.png
+    sha256: 3d3faac1568b5762922e2413c6c233257dca0a7ed334c504d16b000e962d4ce2
+  - source: results/joint/5015667.png
+    sha256: 100dc9e47ebce76a1f8bbdedadc71ead06bd03f3fafc0de5f50b3bcc90caa762
+  - source: results/joint/4751561.png
+    sha256: 4da760c8c3c6cf33e1d04396ddab6506f6cfaabde07bdf1416430378472f5d07
+  - source: results/joint/7190639.png
+    sha256: 9c4e4dc6fcf7eb79ac932693e41605a4118b47356e0fefb34869f37026605003
+  - source: results/joint/repeat.png
+    sha256: 38c418998b88b25255bd3edc548a182a8913b6c545d75247e48efe5b62807d92
+  - source: results/joint/joint.pdf
+    sha256: b7c28ea4e6428d3008d15e2d701e7c545a297cbfe598fd09bb95936121f2360c
+  provenance:
+    role: primary
+    location: results/joint/joint.pdf
+    inspection: inspected
+    note: Compared all nine pages to their source tables. Checked the sector coverage and the changes between
+      the survey and the physical fit.
+    derived_from:
+    - evidence: orbits
+      comparison: consistent
+      note: The plotted conditional periods and mass estimates agree with the joint quantiles.
+    - evidence: localization
+      comparison: consistent
+      note: The marker offsets and mock ranks use the same centering rule as the position table.
+    - evidence: verification
+      comparison: consistent
+      note: The interpretation retains the AL-only period shift and sensitivity to the transit error floor.
+    - evidence: velocities
+      comparison: consistent
+      note: The interpretation preserves the zero valid visits on the two single pulses and the subset dependence
+        for the repeat.
+    - evidence: rear
+      comparison: consistent
+      note: The Q13 flags and incomplete Q12 coverage are displayed with the exploratory dip measurements.
+assessments:
+- id: position_review
+  kind: evidence_support
+  origin: reviewed
+  subject: followup
+  context: pixels
+  claim: positions
+  claim_revision: '1'
+  method:
+    id: positions_checks
+    revision: '1'
+    description: Check empirical offset ranks against both reference positions. Refit with the actual pattern
+      of missing cadences.
+  evidence:
+  - localization
+  status: supported
+  reasons:
+  - All aligned field ranks for KIC 7190639 exceed 0.05. Q15 has a deliberately shortened right flank.
+  - The KIC 4751561 rank is 0.035 with a plane and 0.058 without it. The evidence cannot locate an unresolved
+    blend uniquely.
+- id: fit_review
+  kind: evidence_support
+  origin: reviewed
+  subject: followup
+  context: joint_orbit
+  claim: orbit
+  claim_revision: '1'
+  method:
+    id: orbit_checks
+    revision: '1'
+    description: Check likelihood components independently, compare samplers and evaluate numerical and nuisance
+      sensitivities.
+  evidence:
+  - orbits
+  - verification
+  - rear
+  - velocities
+  status: supported
+  reasons:
+  - The central companion masses are near 0.56, 0.65 and 0.56 solar masses.
+  - The cadence integrals and the dense and sequential Gaussian likelihoods agree within the reported numerical
+    tests. Draws retain the dependence of mass and timing on the other parameters.
+  - The conditional results give the properties a lens would need. Geometry costs, velocity residuals and missed
+    rear eclipses are retained.
+- id: confirmation_review
+  kind: evidence_support
+  origin: reviewed
+  subject: followup
+  context: identification
+  claim: confirmation
+  claim_revision: '1'
+  method:
+    id: confirmation_checks
+    revision: '1'
+    description: Check the physical interpretation using direct velocities, separate spectral tests, astrometric
+      freedom, alternative photometry and source localization.
+  evidence:
+  - localization
+  - orbits
+  - verification
+  - velocities
+  - rear
+  - identification
+  status: unknown
+  reasons:
+  - A single detected pulse, no valid transit RV series and no reliable secondary leave both faint candidates
+    open.
+  - KIC 7190639 repeats in Kepler. Gaia alone favours a longer period. The direct velocities distinguish the two
+    directions much more strongly than they distinguish the prediction from a constant.
+  - The apparent support from spectra depends on transits whose pipeline RV is invalid or missing. The TESS checks
+    and the UV comparisons do not settle the interpretation.
+follow_ups:
+- id: independent_rv
+  target_kind: assessment
+  target: confirmation_review
+  action: Obtain independent velocities separated in orbital phase and test for a timed KIC 7190639 recurrence.
+  completion: Compare independent observations to the predicted signed velocity changes and pulse window with
+    uncertainties.

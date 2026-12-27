@@ -1,0 +1,134 @@
+format: mceg-study-v1
+id: gaia_kepler_joint
+question: >-
+  Are the pulses in KIC 5015667, KIC 4751561 and KIC 7190639 consistent
+  with a white dwarf passing in front of the catalogued star, and which
+  measurements could distinguish self-lensing from alternatives?
+answer: >-
+  KIC 7190639 is the best target for a timed repeat test. KIC 5015667
+  has the closest agreement with the Gaia orbit alone. KIC 4751561 has
+  weaker position and geometry checks. None has an independently
+  established white dwarf eclipse or a secure spectroscopic confirmation.
+contributions:
+  - actor: human
+    summary: >-
+      Requested the SLB5 and SLB6 pixel experiment and joint velocity,
+      astrometry, lensing and eclipse fits for KIC 5015667 and 4751561.
+      Added KIC 7190639 to the investigation.
+  - actor: ai
+    kind: test_design
+    summary: >-
+      Preserved the earlier selection and adapted the injection test
+      to Kepler masks and missing cadences. Defined the joint orbit
+      conditional on the chosen period and foreground node.
+    mceg_basis:
+      - >-
+        mceg/contracts/survey.yaml, candidates@1, candidates_review
+        identifies the single pulses and distinguishes the previously
+        discussed repeat candidate.
+  - actor: ai
+    kind: analysis
+    summary: >-
+      Used transit velocities where valid and a separate spectrum model
+      for the two stars without valid epoch velocities. Checked the
+      spectrum model against SLB3. Examined the direct and spectral
+      velocity evidence separately on KIC 7190639.
+  - actor: ai
+    kind: analysis
+    summary: >-
+      Resolved narrow secondary likelihood peaks after a sparse pilot.
+      Added comparisons against detector-wide particle flags, aperture
+      changes and an independent two-image lens calculation. Tested the
+      predicted repeat in TESS and examined ultraviolet flux limits.
+  - actor: ai
+    kind: analysis
+    summary: >-
+      Repeated the localization test with the fitted profiles, refit
+      the Q9 header dilution prior and profiled the period in Gaia alone.
+      Recomputed forecasts after excluding high particle rates.
+goals:
+  - id: positions
+    revision: "1"
+    protocol: joint/README.md
+    protocol_sha256: &design 5be3e87389b00bbe3f30ef25a71596062c91b54278a6f01f7bec4130891cb191
+    scope: Five profiles in the three Kepler target pixel series.
+    completion: >-
+      Compare the observed offset with injections on each detector.
+      Preserve the inadequate strict sampling and test the sensitivity
+      to the position reference, background and mask.
+    disposition: answered
+    answer: >-
+      The three repeats are consistent with the registered KIC 7190639
+      position. The aligned field tests give upper-tail ranks of 11.2%
+      on KIC 5015667 and 3.5% on KIC 4751561. Reference and background
+      choices affect the interpretation.
+    selection:
+      contract: mceg/contracts/joint.yaml
+      claim: positions@1
+      subject: followup
+      context: pixels
+      assessment: position_review
+      reason: The test preserves the real observations and the injection results for each quarter.
+  - id: orbit
+    revision: "1"
+    protocol: joint/README.md
+    protocol_sha256: *design
+    scope: A selected self-lensing branch for each of the three targets.
+    completion: >-
+      Fit and verify the common orbit with the available velocities,
+      epoch AL data, primary signals and possible rear eclipses. Report
+      conditional predictions and test alternative noise and RV choices.
+    disposition: answered
+    answer: >-
+      Conditional periods are about 1031, 1172 and 611.59 days in the
+      requested order. The companion masses are near 0.56, 0.65 and
+      0.56 solar masses. Both single-pulse systems lack valid Gaia
+      transit velocities. Their spectrum-based velocity terms have
+      little leverage. The Gaia-only period for KIC 7190639 is 620.24 d
+      with a unit-cost profile interval of 616.78 to 623.69 d. All
+      three rear-eclipse inferences depend on timing, noise or
+      unobserved intervals.
+    selection:
+      contract: mceg/contracts/joint.yaml
+      claim: orbit@1
+      subject: followup
+      context: joint_orbit
+      assessment: fit_review
+      reason: The joint samples and component checks retain all velocity and timing limitations.
+  - id: confirmation
+    revision: "1"
+    protocol: joint/README.md
+    protocol_sha256: *design
+    scope: Physical identification of the lens in each system.
+    completion: >-
+      Compare independent measurements and seek a discriminating
+      velocity, location, repetition or eclipse test.
+    disposition: inconclusive
+    answer: >-
+      None of the three systems has decisive independent confirmation.
+      The repeat candidate has an especially useful next pulse window
+      in December 2027. A direct velocity campaign could test all three.
+    comparison: >-
+      Checked unconstrained astrometric orbits, constant and reversed
+      velocity predictions, a control SLB, separate spectral lines,
+      signed photometric tests, TESS and ultraviolet sources.
+    sensitivity: >-
+      Excluding intervals with many particle flags removes the apparent
+      timing preference for a KIC 5015667 dip and moves the median
+      pulse forecast earlier by 35 days. Subsets of the KIC 7190639
+      spectra give different velocity amplitudes. The KIC 4751561
+      position is sensitive to crowding and the image background.
+    alternatives: >-
+      Intrinsic variability, a projected blend, detector effects or
+      chance association with a real binary can mimic parts of the
+      observations. No population odds are inferred from this fit.
+    reconsider_when: >-
+      New independent phase-resolved velocities, a spatially localized
+      recurrence or repeat eclipses distinguish these alternatives.
+    selection:
+      contract: mceg/contracts/joint.yaml
+      claim: confirmation@1
+      subject: followup
+      context: identification
+      assessment: confirmation_review
+      reason: This question is distinct from numerical consistency within a selected orbit.

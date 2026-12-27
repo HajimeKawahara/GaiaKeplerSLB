@@ -1,0 +1,11 @@
+# Reacquirable inputs and local processing products
+/data/
+/cache/
+*.fits
+*.fits.gz
+/.venv*/
+__pycache__/
+*.py[cod]
+*.so
+.env
+.env.*

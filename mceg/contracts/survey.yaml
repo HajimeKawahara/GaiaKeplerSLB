@@ -1,0 +1,362 @@
+schema_version: "0.6"
+model:
+  id: gaiakeplerslb.survey
+  name: Kepler and K2 pulse search using Gaia DR4 NSS and OpenOrbit
+  description: Signed photometric detections, orbital tests and follow-up priorities.
+  implementation: &snapshot
+    repository: local:GaiaKeplerSLB
+    revision: sha256-snapshot-20261227
+    entry_points: [slb/survey.py, slb/screen.py, slb/disposition.py, slb/lead.py]
+subjects:
+  - id: survey
+    implementation: *snapshot
+    selected_files:
+      slb/archive.py: c09c9141f0ca71856ced3a0b98a4b3c88413939b6828e42e229da1471c3c0646
+      slb/astrometry.py: ab04dc16fd34735142464064ae38f39b11fc622c21b3aaf980be06b696e590a1
+      slb/broader.py: b9c60c51809fd482753bb529fd3e18aad0177f1c9430ff8c3ed0e9074d55593b
+      slb/candidate_figure.py: 6d7611a8836a67124a5dad9f8bc12102cc90e1b1aa9fa93cd068807caecef3cd
+      slb/catalog.py: 2a69c28368221a3259a9a2f0d1b8d8f39921b4f4f6d43dbea720de107f3cd002
+      slb/checks.py: ccdad6e5060ff2c6fb4047779fe9b137bd84210ff134b74aa265d11c2547ec1b
+      slb/controls.py: 02a8d90319fb193d2ad069c4760eab8d40148e6b882c398113fd9bc24b765599
+      slb/disposition.py: 95dab41b63a31e8bdf785ed37b3f0539b4a6651ed51e999f4a583bc53d08c0ec
+      slb/drift.py: 859d53c70d343f7aff4d81f3325e0ab58265aa9b69b295b4af3ffc479a8a80a4
+      slb/ephemeris.py: c603e9c7bbc4398cd9b4b5df7451e79d1a7cf999aa04ee9209b69299e70dbd1c
+      slb/examples.py: 944331f980b5fb9b7e41aa41b43ec6098dc728c3b3295e0ca32ae1cce8d851b7
+      slb/field.py: b4a75a0be7781b560e1709cb4004a8a8e1d2a2600452203e5c5472e4ee4b3af7
+      slb/figures.py: a290af2892365d6e8826b366e1c8f4fdfbe7b13b2d2b89b77d3de5b721a3c7b8
+      slb/follow.py: 9970b2ecebff13f34a692c12d00c86d3cf603d9000bc7ac8990ed269b6b15ce2
+      slb/inventory.py: a7c8736a7caf360df9976682549e9a2f5e130c1f93b8da9edb360ff3a0866159
+      slb/lead.py: 6ebd6aa3e40127e244208a34cdc16ecfd1d284e2e7be59f57897c91e9de32546
+      slb/ledger.py: 3c0d6040f681ee0c783471c5fa0461887f8c7afb60aab7b9cb542a84e363488b
+      slb/motion.py: 263d02c8f552f0470e2fcadaec2f24c17af34486eeff8abbb64616d90615cca2
+      slb/movers.py: b6fba307a080546f69cb624bb14ac15d3a07d1506286e0f6e97cc7ba0098b6e1
+      slb/orbits.py: 08ed94c3b21b630edb7024c9c3535994bb4de3330afeeb67ba68d24c8871d39b
+      slb/other_epochs.py: 016fead411cec28d6329ed0a2001ad20b8de52119de7d18871f25f3a8abbbb4a
+      slb/pairs.py: 30a24a80f067c3dc5e2edaa01c80818f315fd05443d132c9f603eb8d8307a4b3
+      slb/pixels.py: 7043c56df169d19bd7e4e3af5f57e9b024e22fdf5945204e70e28c8e64c67468
+      slb/pulse.py: ec096905bcc5cf94e2f48c729fe1b32a85aa049839d8caaccdfd9fc09e3581ab
+      slb/reductions.py: 84835bc746fa8e1cd20224aacdbd8e57ac521b5973ed736d5642fdde3950bce7
+      slb/repeats.py: 50280ab3ed7b16dbc84e9950771d33798ab5491208dcba0c69c487688ca4cefc
+      slb/sample.py: b79f936f76ceb791303f5506c5d86aecb8fb4d0bf3a6b5feee25302917ffa29c
+      slb/scene.py: 08b4a25bfcc1acd021eb69f19c5ed271a3272e2e8c3623e1650c811db77fd3ff
+      slb/screen.py: 07167ea478cea5326cdfd7ad5f6f29a16e946ae27d7ae3d95bb602e193d3dc5c
+      slb/sensitivity.py: b4eba8a47886d546fae24b97094146450c785a18a4fa7f09b71b0ff4349a9386
+      slb/shapes.py: d4ec3e41817516fc21dd01676167828c7faaa6ad2201e151c333dd5a9f343ccd
+      slb/stability.py: 2695ff44eecfa1424300d1545d845aff196187db47fbfa5bd071262dea16fab7
+      slb/stack.py: ba300e32c7ad07981d4ff6a10941e69633e27e48bc33873e4271a76525a077fa
+      slb/survey.py: afbd9933ff88cf607b1405a4e11aa489805280f6ec9a7b9ce8662a30f8a11e22
+      slb/timing.py: 449316826218b3c8d08ac3c1910b51e1d907ceac498eb9097113bf4fa8a9a412
+      slb/velocities.py: 8a4f083bd608be8088d8dd14c16736d581c381d28f450689c18d19e0a829b937
+      slb/visits.py: 33dd3bb89a6c10eb76f5668208441eac16a115280284aaa712b363c9fab32a39
+      slb/xtalk.py: cd91f734e321b8ba78fb06bf8c985190c1ba443410dcc7989f6774d974566a88
+contexts:
+  - id: census
+    scope: Kepler Q0 to Q17 and K2 C0 to C19 long-cadence targets, including split parts.
+  - id: pulses
+    scope: Searchable orbit matches, with known controls and previously studied targets flagged.
+  - id: calibration
+    scope: Pulse injections into delivered fluxes and sign and phase checks of the primary screen.
+assumptions:
+  - statement: A mutual two-arcsecond match with consistent brightness identifies the target for the orbit test. Other nearby stars can contribute flux.
+    evidence: [inventory, followup]
+  - statement: A dark companion and the selected cycle and node define the conditional joint fits and forecasts.
+    evidence: [followup]
+limitations:
+  - statement: Catalogs use shared Gaia data. Orbital draws can miss a narrow range of viable parameters. The modeled NSS types are Orbital, AstroSpectroSB1 and SB1.
+    evidence: [inventory, screening]
+  - statement: Ranked follow-up is selective. The relaxed search, individual fits and interpretation were chosen after inspection. A single pulse cannot establish the period or identify the lens.
+    evidence: [screening, followup]
+  - statement: The experiments omit the upstream reduction, final ranking and population selection. No individual false-alarm probability follows from these counts.
+    evidence: [experiments]
+domains:
+  - kind: numerical_evaluation
+    status: documented
+    description: Signed long-cadence pulse fits with Gaia orbit predictions.
+    conditions:
+      - Six durations from 0.12 to 1.20 days, section by section
+      - 4096 draws per solution before rejection, testing both astrometric nodes
+    evidence: [inventory, screening, experiments]
+claims:
+  - id: coverage
+    revision: "1"
+    kind: numerical_verification
+    scope: Mission rosters matched to modeled Gaia orbits, counted once per source.
+    statement: The product and window ledgers account for all 40047 matches and identify 39876 searchable stars.
+  - id: candidates
+    revision: "1"
+    kind: numerical_verification
+    scope: The recorded selection and review of signed peaks and supplemental clocks.
+    statement: The primary screen gives KIC 5015667 the highest follow-up priority. KIC 4751561 is tentative in the relaxed screen. No K2 event receives either designation.
+  - id: sensitivity
+    revision: "1"
+    kind: numerical_verification
+    scope: The specified injection panel and phase comparisons for newly searched unique fields.
+    statement: The blind detector recovers 963 of 1436 and 325 of 909 eligible 1000 ppm pulses. Both primary positive host counts fall within the observed shifted ranges.
+evidence:
+  - id: inventory
+    kind: numerical_test
+    result: passed
+    subject: survey
+    context: census
+    scope: Mission lists, mutual matches, field multiplicity, product verification and usable windows.
+    summary: 15596 Kepler and 24451 K2 sources have 70362 modeled solutions. All 256560 listed light curves were checked. Only K2 loses targets before the window search.
+    sources: [results/association.json, results/targets.csv, results/excluded.csv, results/orbits.csv, results/coverage.csv, results/census.csv, results/comparison_files.csv, results/Kepler_sections.csv, results/K2_sections.csv, results/software.json, results/sources.json, results/products.csv.gz, results/pilot/files.csv]
+    artifacts:
+      - source: results/association.json
+        sha256: af1e577fb37ff01bb6fb544b07afd98736332258f5db5b3daee8d18fdb8bf39b
+      - source: results/targets.csv
+        sha256: 603b72bcea52b0fed4cdc9bf6b40d1c36fd8b574528a85f739f4f5674b2a9502
+      - source: results/excluded.csv
+        sha256: d48fec4dba0b41de1757887cf47d9b7cb2cfcee0cf6c51f54c21fcf5c087b098
+      - source: results/orbits.csv
+        sha256: ad7b52da23774db190ff5ecd906eed6aa6c60d3e0838513a15a293c6fe11deca
+      - source: results/coverage.csv
+        sha256: ec7fa8e62710fa14dc2ef9a84abac77cce05f704dbb0e2ff490e196df31fc144
+      - source: results/census.csv
+        sha256: fa8030c9c3ea9649d838b3c7e875d40807e377bbc645570b4ac0329258699b01
+      - source: results/comparison_files.csv
+        sha256: a3d4675a8bf42d9d636bd5b90a08805f53ad1cf530f3104c6faebb8bbae8aa1d
+      - source: results/Kepler_sections.csv
+        sha256: 30d89a1f90d5be26e72d7137fe191301edc41644001bc15cc0d779b3c27ac6e7
+      - source: results/K2_sections.csv
+        sha256: 3f421c2d9539d42ca14ac9112f649ea756e832541c050156f91f2b65ef5c0bb4
+      - source: results/software.json
+        sha256: 4d9f07ded22aa8ef2a37062b0831b9f268e8125371fd0bc3ee244ebfd03b5d40
+      - source: results/sources.json
+        sha256: ce3ffe45b1ef1736c00abcc797f9e8a3798f635ceec7658a59347711e21636a2
+      - source: results/products.csv.gz
+        sha256: 2aa6895ababd3635bd41b24afeb6cb4bdea25962e47423610817a5d462c923bd
+      - source: results/pilot/files.csv
+        sha256: e69b47b014ed93d1d665bd443fdeb65280d02d26cd93f6a056a2340d02f6e1da
+    provenance:
+      role: primary
+      location: results/census.csv
+      inspection: inspected
+      note: Reconciled unique source IDs, solution links, product hashes, distinct target and section pairs, ambiguous fields and previously studied sources.
+  - id: screening
+    kind: numerical_test
+    result: passed
+    subject: survey
+    context: pulses
+    scope: Signed peaks, timing, both single-event screens, repeats, supplementary period tests and recorded decisions.
+    summary: The full sample has 123625 rises and 186537 dips. Follow-up includes 627 primary events, 408 additional relaxed events and 95 supplemental clocks. Of 1035 rises examined, 974 remain unresolved. Another 122590 rises remain unreviewed.
+    sources: [results/counts.csv, results/signed_peaks.csv.gz, results/timing.csv.gz, results/screen.csv, results/secondary.csv.gz, results/secondary_screen.csv, results/broader.csv, results/review.csv, results/clocks.csv, results/visits.csv, results/pixels.csv, results/drift.csv, results/flags.csv, results/shapes.csv, results/repeat_checks.csv, results/astrometry_checks.csv, results/reductions.csv, results/diffuse.csv, results/repeats.pdf, results/velocity_checks.csv, results/spectroscopy.csv, results/README.md, results/reproduce.md]
+    artifacts:
+      - source: results/counts.csv
+        sha256: 5f3a4808329b59560b20f083b17b1c36314232ba2954087f7281cfd5762fe8b7
+      - source: results/signed_peaks.csv.gz
+        sha256: 4bb5817fb1458093a95dbfe5606ea47ab7a500f5c84eec37c577515616650774
+      - source: results/timing.csv.gz
+        sha256: 80dd4693c78f1d7d88f936d05efbb251550e186ba72ac83e35ca5de91a27295c
+      - source: results/screen.csv
+        sha256: 02eb8525c7d26fb9f9c1cb1c77df5e43b80fd8b3b929a5b59038bc66a92d5e68
+      - source: results/secondary.csv.gz
+        sha256: 285cd5ab9392645e9fdee34998e1eaffc84eb04a078eca1b7b32ed32cb00f87b
+      - source: results/secondary_screen.csv
+        sha256: 5b305c6ef3404ac3d5e9248b87d7cc0e2035cd0d00de93518666f06cfcab3e70
+      - source: results/broader.csv
+        sha256: 7adb8a8859c253dc8225f50992045af6665f6945e8c114cfff10b5c01be1f225
+      - source: results/review.csv
+        sha256: b091ac7f81d45ef99506bcd9ce43be678ce7ce6116be31a8fe1deed33383c802
+      - source: results/clocks.csv
+        sha256: 9a2c4420e23a5f66fd3a9853ee75f8bc02e8d81d2b8fb0f37d139de8902218f9
+      - source: results/visits.csv
+        sha256: de3e647f63187508dc1692c403f3f6a60332667fb63e3ccfda765ce6f9101850
+      - source: results/pixels.csv
+        sha256: 6b5e35d5b3e1e1cce989316216015aa6f8544495100cf82e9c13127fcc0c3e64
+      - source: results/drift.csv
+        sha256: 6c7a4c528fd8a955b5a2309186cde681c669b5173e16e8c2d20ebac3aa66594e
+      - source: results/flags.csv
+        sha256: ca832a9517a36dec8c18e266068d8d3c7befef92becb82b46f0499fcfb7d0b4a
+      - source: results/shapes.csv
+        sha256: 2e449fc551561886019141f16ce5009c3ac3c2d9dd18030f381e78b0592b29de
+      - source: results/repeat_checks.csv
+        sha256: 5c5cbbda95c702622c6dc10896a9f644b1c224fdbf5932fe1a851153fce60bdb
+      - source: results/astrometry_checks.csv
+        sha256: 0dd4b30518e0f55760d52707b82323d669663b9621a4af5b3af17f39b78bd67c
+      - source: results/reductions.csv
+        sha256: ae0e8165fcf6dd46d231f26d906122043ba99499356b725256d899a7cf9b1d5f
+      - source: results/diffuse.csv
+        sha256: a1325127627894a6b47c1fd1cdfddcb64e8a505dbe39556263a7bacac7f814a4
+      - source: results/repeats.pdf
+        sha256: e0506b5c1cbc854fe7a71de7a9fa7ea2df6ce98de62b7b22598a17a8efe9467e
+      - source: results/velocity_checks.csv
+        sha256: 6275b7bef0cb6cfd522b1b0e2c5fe36dbed6ea1f2902acf62ba63e55f0c04d34
+      - source: results/spectroscopy.csv
+        sha256: 8fa4c16e2f99a9d1be34c598701a70cb0201f6cb9dae0cb3c4190f44b84cc897
+      - source: results/README.md
+        sha256: 726f305832cb16d5b7e9d480d977db9c336a9d2abef38cbd4b313a43b71935cf
+      - source: results/reproduce.md
+        sha256: 1c057ad353ce0fbb943d039e757378a19f1f036f6695f0f853ae90363c6f2c8d
+    provenance:
+      role: primary
+      location: results/review.csv
+      inspection: inspected
+      note: Checked signs, timing links, selected draws, common cycles, aliases and per-visit measurements. Reconciled outcomes by mission, association and prior selection.
+  - id: followup
+    kind: observation
+    subject: survey
+    context: pulses
+    scope: Kepler Q8 on KIC 5015667 and Q9 on KIC 4751561. Alternative profiles, spatial tests, astrometry, other visits and conditional forecasts.
+    summary: The joint fits cost 0.10 and 10.33 in astrometric chi square. Both excesses localize near the catalog targets. Neither has a second confirmed pulse or a measured orbital velocity curve.
+    sources: [results/candidates.pdf, results/candidates.png, results/motion.pdf, results/motion.png, results/drift_test.csv, results/small_bodies.csv, results/track.csv, results/background.csv, results/4751561/astrometry.csv, results/4751561/channel.csv, results/4751561/coverage.json, results/4751561/crosstalk.csv, results/4751561/jackknife.csv, results/4751561/joint.csv, results/4751561/local_fit.json, results/4751561/other_visits.csv, results/4751561/rv_forecast.csv, results/4751561/scene.csv, results/4751561/shapes.csv, results/4751561/simultaneous.csv, results/4751561/spectra.csv, results/4751561/windows.csv, results/5015667/astrometry.csv, results/5015667/channel.csv, results/5015667/coverage.json, results/5015667/crosstalk.csv, results/5015667/jackknife.csv, results/5015667/joint.csv, results/5015667/local_fit.json, results/5015667/other_visits.csv, results/5015667/rv_forecast.csv, results/5015667/scene.csv, results/5015667/shapes.csv, results/5015667/simultaneous.csv, results/5015667/spectra.csv, results/5015667/windows.csv]
+    artifacts:
+      - source: results/candidates.pdf
+        sha256: 6bfffbf6484b3c283e562f99d47c1ac5c9d60c6ba8d15f8ac80ef01dce57dfbc
+      - source: results/candidates.png
+        sha256: 0ceaae0d3fcd48ee65a1c32fdb8d04f7a4efeba3b133db4c17fabf3030198d31
+      - source: results/motion.pdf
+        sha256: 388c0d8ec8d294604699d4594c74f849e1529eca0e25ccc98497bafe854d94bb
+      - source: results/motion.png
+        sha256: 017ba26f220990c4921e3670a72733a919dae5d9ab75738ee76eeaa107d725bc
+      - source: results/drift_test.csv
+        sha256: 574ea77b733ddab9d7ef6cb28c92d84e27f9f646b7aa76739a3aedce0429dc37
+      - source: results/small_bodies.csv
+        sha256: f8d4f3e0b75bf50974a40cf871ff18daa2f9a3933c0efa645304a14758159f54
+      - source: results/track.csv
+        sha256: 4759674d72765c42e264c70dacda12f4bff17807caf82708b3612ff20a327595
+      - source: results/background.csv
+        sha256: 0a5b525784b2649a6944e927cf66abba7a28a4373a6f61261dbd50f787d7fb79
+      - source: results/4751561/astrometry.csv
+        sha256: 22eb6730d3af2971eb668d82d7852832a394933fc7867b753094284590bfcfa9
+      - source: results/4751561/channel.csv
+        sha256: 3c30bfdaf9d21577c70a210b419b4b506422a7d9ea0e9170bf37599f32b7afdc
+      - source: results/4751561/coverage.json
+        sha256: 684ef6097a8c80c05df055c69ae2380b7d5e85ea63138c1aaba1c5280329bf2e
+      - source: results/4751561/crosstalk.csv
+        sha256: e6f775990caa8606bb9811ff4ea79a2a27b9e09897f98412334115ae188741f2
+      - source: results/4751561/jackknife.csv
+        sha256: aa86eed0ac1576c5a0b95735f73765fc27ff3b786a7f235ceb5c14d934ac6b05
+      - source: results/4751561/joint.csv
+        sha256: c739c982142c85edd201eed1026d59bfd67ecf39c0ab479e7fb78c449f3cb586
+      - source: results/4751561/local_fit.json
+        sha256: b53a0184800c0acb8c5e9d45a9e512b0ea71e7713852ec9ffcc143a249d4ca4c
+      - source: results/4751561/other_visits.csv
+        sha256: 6cf03b6f832f2122628dd3c5f90fd98a734eb3c6ced06da7c2e310a88f425a27
+      - source: results/4751561/rv_forecast.csv
+        sha256: e52dc0f98b928691b3c5b90dbe2f54c30fbb27f0060abcbf530caf31dae022e3
+      - source: results/4751561/scene.csv
+        sha256: 6f4597cf78e1bb9f1c667327df5cb9a05ea5d489386cc826b953946c110c23f1
+      - source: results/4751561/shapes.csv
+        sha256: 2824a73ab223b94f3160d9a20fd6a2e6a5a01b056df5cef1b1d62693a4e7c2b2
+      - source: results/4751561/simultaneous.csv
+        sha256: 7d4a826e1eb6769d69394f43e15f98e3d5adc50ee08f933a2c74800d357a44db
+      - source: results/4751561/spectra.csv
+        sha256: 55ef99b823b941a8e15dbad8a9d05ccbc347e24838ee4a56959faf901cd3dac1
+      - source: results/4751561/windows.csv
+        sha256: 6449016bf64eb3302e878af53c9f9b32cf4f6ebd4e43d8bbf1d2161acd8cebf9
+      - source: results/5015667/astrometry.csv
+        sha256: 3ad04067aaa98bfa1515a649fca24577e51b84fcd31dda8d3302552e907bdc50
+      - source: results/5015667/channel.csv
+        sha256: 7f29becb4219ed19a2af98b1332f990803888984c01e3cee3e010ddc07dada72
+      - source: results/5015667/coverage.json
+        sha256: ebb755b9c9d2f2e89ff6088e3cf3a968d5c5140af43bdb5178fb5bd37e624d86
+      - source: results/5015667/crosstalk.csv
+        sha256: 59ceb08c04673d4270bc844f0d92230d32b7a564c57f35a57bcd15dedd682f91
+      - source: results/5015667/jackknife.csv
+        sha256: cc5b66f67f0461af317abfd9d0b5079f164a628d1d8f71841b487b985bfc6b03
+      - source: results/5015667/joint.csv
+        sha256: 7e0834e67d10ce8a9f7a9a483ade7c4107de509892398dfdbf1f5d68b297ec36
+      - source: results/5015667/local_fit.json
+        sha256: 2db23a7c0db6f52f2ff8bdb1adbd8538562d61daa8341c7091ed4d015e748db4
+      - source: results/5015667/other_visits.csv
+        sha256: d96e451d18ebabbf201dd7495834348306805f5042488c87fd363904b5bead6a
+      - source: results/5015667/rv_forecast.csv
+        sha256: 7fa349fe1c4638e0e4c736a4dc471872765c7efc04981e7f49812ff6d3ed5952
+      - source: results/5015667/scene.csv
+        sha256: a424945914a0441a2918d6a560d5dd400ab2d2c78bbbb39de425e9dfb7033d63
+      - source: results/5015667/shapes.csv
+        sha256: 0e62421e13f34239a0b51c75f1aace25e2c2e0a8a14a11fe39fac774b8afe0c1
+      - source: results/5015667/simultaneous.csv
+        sha256: b67179a25796b64369bcc9b33b005ddad003e40e3a4223e9318c6b8237cfb3f1
+      - source: results/5015667/spectra.csv
+        sha256: 7631f3f779396d1248c5b2056d24edbd6c6dda5b165edb49f150a5282e8d3bac
+      - source: results/5015667/windows.csv
+        sha256: 29729d5455eb4e77a4bcffa39ffc7f51f081f52adbb2a1068b08776254e05d9f
+    provenance:
+      role: primary
+      location: results/candidates.pdf
+      inspection: inspected
+      note: Inspected the fits, field models, time slices, scan omissions, sky background, linear cross-talk limits and independent coverage. Compared the Q9 event with the published proposed track.
+  - id: experiments
+    kind: numerical_test
+    result: passed
+    subject: survey
+    context: calibration
+    scope: Five amplitudes, six durations and 120 stars per mission. Fifteen nonzero phase shifts and both signs on unique new sources.
+    summary: Kepler gives 240 positive and 215 negative hosts. The shifted positive range is 222 to 272. K2 with either SAP check gives 75 positive and 115 negative hosts. The shifted positive range is 64 to 96.
+    sources: [results/injection_stars.csv, results/injections.csv, results/motion_injections.csv, results/motion_phases.csv, results/phases.csv, results/injections.pdf]
+    artifacts:
+      - source: results/injection_stars.csv
+        sha256: eac6a90baab6f550b232e316c28e138a72e65908c5b3717b1da1cba3e344d8fe
+      - source: results/injections.csv
+        sha256: 845704df13be108ea0fe322d54f75936231aa8ad4be30a073feae1c1ddfe36b8
+      - source: results/motion_injections.csv
+        sha256: 6813afdf79711fa328e5b3364ac26708892aeffbdf096e884ba53a89a9b90ea8
+      - source: results/motion_phases.csv
+        sha256: 578fdd6155af38f4382824e3e3be8095dccf1e3b6fea0a7645dc3d5ab2bd9046
+      - source: results/phases.csv
+        sha256: 82f0159998bf5f85ad2e60c417af187393e5a4a5608d5f54cb25158c60c83a65
+      - source: results/injections.pdf
+        sha256: 39c8a0c9421d59e72a4b727a5d7a87dbcb18ed7eda6b9e4cc53688aa5313c11a
+    provenance:
+      role: primary
+      location: results/injections.csv
+      inspection: inspected
+      note: Reconciled eligible and recovered centers by mission, duration and cycles. Checked pre-existing triggers and reconstructed zero-shift counts for both signs including K2 motion support.
+assessments:
+  - id: coverage_review
+    kind: evidence_support
+    origin: reviewed
+    subject: survey
+    context: census
+    claim: coverage
+    claim_revision: "1"
+    method:
+      id: reconcile
+      revision: "1"
+      description: Count each matched Gaia source once across solutions and compare listed sections with verified files and valid windows.
+    evidence: [inventory]
+    status: supported
+    reasons:
+      - All 15596 Kepler matches have valid windows. Of 24451 K2 matches, 27 lack products, 82 lack usable sections and 62 lack valid windows.
+      - The unique searchable subset contains 14779 Kepler and 23292 K2 stars. Ambiguous fields are tracked separately.
+  - id: candidates_review
+    kind: evidence_support
+    origin: reviewed
+    subject: survey
+    context: pulses
+    claim: candidates
+    claim_revision: "1"
+    method:
+      id: prioritize
+      revision: "1"
+      description: Compare stable rises with orbital draws, all covered visits, spatial diagnostics, alternative explanations and conditional joint fits. Retain the selection route.
+    evidence: [screening, followup]
+    status: supported
+    reasons:
+      - The Q8 pulse is supported in both fluxes and compatible with a near edge-on orbit. A trapezoid fits comparably well. The shape leaves the source of the pulse open.
+      - The previously reported Q9 pulse enters only after relaxing geometry and timing. Astrometry and uncertain crowding lower its priority.
+      - KIC 7190639 remains a previous repeat candidate. K2 has 290 unresolved events, four conflicts and two alternatives in the event review.
+  - id: sensitivity_review
+    kind: evidence_support
+    origin: reviewed
+    subject: survey
+    context: calibration
+    claim: sensitivity
+    claim_revision: "1"
+    method:
+      id: compare
+      revision: "1"
+      description: Inject before quality cuts and repeat the six-width scan. Count host stars under sign reversal and multiples of one sixteenth of each draw period.
+    evidence: [experiments]
+    status: supported
+    reasons:
+      - The panel has 15300 event trials. Thirteen of the K2 detections at 1000 ppm already have a rise.
+      - The positive host counts lie near shifted medians of 243 in Kepler and 77 in K2. No clear population excess appears under this comparison.
+follow_ups:
+  - id: independent_velocity
+    target_kind: assessment
+    target: candidates_review
+    action: Compare independent multi-epoch velocities with the conditional curves, starting with KIC 5015667.
+    completion: Report the signed velocity change and its uncertainty against the orbital prediction and a constant model.
