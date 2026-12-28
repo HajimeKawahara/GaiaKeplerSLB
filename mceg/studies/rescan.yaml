@@ -1,0 +1,105 @@
+format: mceg-study-v1
+id: gaia_kepler_rescan
+question: Does a second search for pulse contacts and a continuous fit at each measured epoch recover missed
+  Kepler or K2 self-lensing candidates?
+answer: The search recovers the external KIC 2161250 candidate and retains the three earlier Kepler priorities.
+  The inverted comparison recovers KIC 9632829 outside the orbit census. No K2 case reaches comparable priority.
+  Confirmation remains open.
+contributions:
+- actor: human
+  summary: Requested applying the lessons of the KOI false positives and missed KIC 2161250 pulse to both
+    missions. Asked whether the recovered Q8 pulse time agrees with SkyDex.
+- actor: ai
+  kind: test_design
+  summary: Kept the original peaks and added a morphology search, independent period proposals, image checks,
+    continuous conjunction fits and paired sensitivity tests.
+  mceg_basis:
+  - mceg/contracts/survey.yaml, coverage@1, coverage_review defines the census and original coverage.
+  - mceg/contracts/koifp.yaml, recovery@1, recovery_review identifies the missed Q8 event and the trigger
+    failure.
+  - mceg/contracts/joint.yaml, orbit@1, fit_review establishes the joint model and its limitations.
+- actor: ai
+  kind: analysis
+  summary: Reprocessed both signs, checked ephemerides, image motion and false positives, fitted Gaia epochs
+    and evaluated physical models for KIC 2161250 and KIC 9632829. Compared the recovered KIC 2161250 time
+    against the published SkyDex catalog after fitting.
+goals:
+- id: search
+  revision: '1'
+  protocol: rescan/README.md
+  protocol_sha256: 01edc991407e2b33ecfe1be2af013c7f81fcb61476a91ca2f85bbf4a402ea87b
+  scope: Apply the additional signed searches to the matched Kepler and K2 census.
+  completion: Compare checksums and retained samples, replay both signs, reconcile the orbit and supplemental
+    samples and count the controls.
+  disposition: answered
+  answer: The census contains 15596 Kepler stars and 24451 K2 stars. The main searches jointly cover 15596
+    and 24305 respectively. Separate tests with relaxed rolling-band flags, alternative reductions and Campaign
+    9 pixels reach all 24451 K2 stars with varying sensitivity. Separately all 250 K2 FP or refuted hosts
+    have a test, including an extraction of EPIC 207517400 from another Campaign 0 stamp. The extra search
+    finds 976 and 533 isolated rises, of which 745 and 193 have no original trigger.
+  selection:
+    contract: mceg/contracts/rescan.yaml
+    claim: search@1
+    subject: rescan
+    context: search
+    assessment: search_review
+    reason: Checked the new target ledger, complete replay, signed archive trial counts, repeated visits,
+      the last off-census FP extraction and 21 eligible control passages.
+- id: sensitivity
+  revision: '1'
+  protocol: rescan/README.md
+  protocol_sha256: 01edc991407e2b33ecfe1be2af013c7f81fcb61476a91ca2f85bbf4a402ea87b
+  scope: Measure paired photometric recovery and the cost of the larger peak lists.
+  completion: Replay all 15300 injection trials, verify original detection and support flags, count the union,
+    resample targets and match trigger budgets.
+  disposition: answered
+  answer: At 1000 ppm the initial counts increase from 913 to 1117 of 1367 Kepler windows and from 270 to
+    458 of 757 K2 windows. Adding isolated pulses to original supported detections gives 903 to 913 and 90
+    to 134. Morphology alone at equal positive counts recovers 758 and 75.
+  selection:
+    contract: mceg/contracts/rescan.yaml
+    claim: sensitivity@1
+    subject: rescan
+    context: sensitivity
+    assessment: sensitivity_review
+    reason: Compared eligibility, baseline masks, target bootstrap increments and separate strict timing
+      and duration matches on the paired panel.
+- id: origin
+  revision: '1'
+  protocol: rescan/README.md
+  protocol_sha256: 01edc991407e2b33ecfe1be2af013c7f81fcb61476a91ca2f85bbf4a402ea87b
+  scope: Assess the physical interpretation of additional brightenings.
+  completion: Compare positive and negative events, phase shifts, transit masks, individual images, motion,
+    alternate reductions and continuous epoch fits. Test the physical models and compare the Q8 timing to
+    SkyDex.
+  disposition: inconclusive
+  answer: KIC 2161250 has one pulse and a compatible Gaia fit. The measured time costs 0.77 in chi squared.
+    Two shifted times have smaller costs. The conditional median period is 1239 d and the companion mass
+    is 0.506 solar masses. The joint median is BKJD 797.48108, 4.44 minutes after SkyDex. Its reported 797.478
+    lies inside our central 68 percent interval of 797.46717 to 797.49381 and all ten sensitivity intervals.
+    The SkyDex time also falls inside all four Kepler-only 95 percent intervals. It lies just outside the
+    two narrower 68 percent intervals from a box template. Both studies use the same Kepler observations.
+    Transit masks on 3222 visits leave the KIC 7190639 windows intact and suppress several apparent pulses.
+    The 148 phase scans recover the known KOI-3278 eclipse. All 157 signals with only spectroscopic orbital
+    seeds received joint position and velocity checks. On KIC 9632829 the standard odd minus even difference
+    is 48 plus or minus 40 ppm. Neither this comparison nor the circular mass fits resolve the companion
+    type. The additional K2 signals have weak or conflicting evidence. No new system is confirmed.
+  selection:
+    contract: mceg/contracts/rescan.yaml
+    claim: origin@1
+    subject: rescan
+    context: origin
+    assessment: origin_review
+    reason: Checked timing including the SkyDex value, fitted Kepler-only profiles, examined correlated noise,
+      channel dependence, individual and stacked images, grazing-pulse contrasts, wheel desaturation and
+      crosstalk, JPL motion comparisons, velocity signs and stability of the eclipse calculation.
+  comparison: Five known Kepler controls, three earlier candidates, inverted signals and shifted phases provide
+    comparisons. SkyDex revision a2890e8, catalog row 4 and Sychev Table 1 give the comparison time. Jayasinghe
+    identified the alternate-cycle difference and the delayed dip tested here. KIC 9632829 lies outside the
+    orbit census.
+  sensitivity: The KIC 2161250 period depends on the eclipse model. Its individual pipeline velocities are
+    invalid and the eclipse evidence is weak. A known repeated lens fails the isolated cut.
+  alternatives: A blend, correlated noise, binary variability, electronic crosstalk and moving foreground
+    objects can produce apparent pulses.
+  reconsider_when: Independent spectroscopy constrains the orbit, or an additional localized pulse establishes
+    recurrence at the expected phase.

@@ -1,0 +1,8 @@
+{
+  "max_regression_difference_ppm": 3.126388037344441e-13,
+  "tested_clocks": 7389,
+  "sign_patterns": 262144,
+  "dense_exceed": 60231,
+  "original_log_ratio": -0.15421895720050927,
+  "absolute_period_change_s": 0.044756170609616674
+}

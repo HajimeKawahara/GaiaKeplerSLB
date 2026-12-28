@@ -1,0 +1,135 @@
+event,disposition,reason
+2161250-8-n+1,candidate,External single pulse recovered from the two contacts in Q8. The calibrated image and Gaia fit agree. The velocity prediction is testable.
+5015667-8-n+1,candidate,Q8 passes both image checks. Imposing the pulse changes the Gaia fit by less than 0.1 in chi squared.
+4751561-9-n+1,candidate,Q9 passes the calibrated scene check. The simple image fails. Crowding affects the inferred height. The pulse survives masking both sides of the desaturation. Lower priority.
+7190639-P1,candidate,Three pulses at 611.57 d including partial Q15 coverage. Two images pass. KOI-6157.01 refers to a separate 98.10 d dip.
+9632829-F2,external,Outside the orbit census. Independent pulse recovery at 20.7666 d with a centered image stack and a coherent velocity signal in the spectra.
+5545740-9-n+1,unresolved,The rise overlaps the 4751561 event on a neighboring channel but is too large for direct crosstalk. Both image offsets exceed their 95 percent injection radii. Velocity support is weak.
+6021575-12-n+6,disfavored,The SAP increase decays from the edge of a gap. Fourteen of 49 comparison stars also brighten in SAP.
+7207127-11-n+18,disfavored,The velocities support the orbit but the three-window contrast exceeds the largest tested grazing pulse by a factor above three.
+11128172-10-n+38,disfavored,The astrometry and velocities fit. The 3.6 h feature exceeds the tested contrast even for a grazing point lens.
+7460399-12-n+7,unresolved,The corrected image passes and a grazing pulse could fit the contrast. Astrometry favors a tilted orbit. Only one of 140 measured earlier trials gives a similar pulse.
+R8241997-P1,disfavored,The SB1 solution can approach the two rises. The cost in the astrometric fit exceeds 3900 and 19 peers brighten in Q2.
+R206315178-3-n+1,disfavored,The 2.39 d rise is much longer than the 0.06 d central estimate and the outer pixels brighten.
+3342467-P1,control,KOI-3278 has thirteen clear visits at the paired period. No individual rise survives the isolated cut.
+12254688-P1,control,Three clear visits at 418.7 d. The catalog SB1 seed at about 29 d is an alias.
+3835482-6-n+1,control,Strong Q6 pulse. The Q14 window near the true period lacks a suitable flank. A negative return test can miss a real lens.
+6233093-10-n+1,control,Q10 meets the isolated criteria. The simple image check fails on this known lens.
+8145411-3-n+1,control,Q3 survives the isolated and image checks. The original Gaia match is ambiguous.
+9654385-P1,unresolved,One of two timing matches sharing Q17. Neither has a centered individual image. The combined image scores remain below three.
+9654385-P2,unresolved,The two proposed Q6 events differ by close to three variability cycles. The local shape competes with a smooth maximum.
+7346160-P1,disfavored,Two centroids combine near the target. Both spectrum selections favor a negative velocity amplitude against a prediction of +7.1 km/s. Larger contrasts of both signs occur elsewhere in the light curve.
+7346160-P2,disfavored,The alternative 702.1 d pair also has a centered stack but a Ca II amplitude of opposite sign to the foreground crossing prediction.
+6509713-P1,disfavored,The 0.819 d variability has many stronger peaks. The combined aperture score is 2.46 and the Ca II fit favors the opposite sign.
+6290491-P1,disfavored,The offset exceeds the injection radius. The free fit favors an inclination of 73.6 degrees. The off-time comparison gives over 60 stronger excursions of each sign for each visit.
+9703584-12-n+4,disfavored,The image and local astrometric fit permit a target pulse. No similar Q4 return and the Ca II spectra favor the opposite velocity sign.
+5542983-P1,disfavored,The positive peak precedes KOI-2501.01 by 2.6 h at the reference cycle. With a wide baseline the median masked signal is only 5 ppm in PDCSAP and 7 ppm in SAP.
+5768927-P1,disfavored,The deepest negative phase has a two-sided drop in both reductions in all 186 covered cycles of this known eclipsing binary.
+8559863-P1,alias,The 33.71 d fold is 1.5 times the 22.47 d eclipsing binary period. The deepest phase has opposite contrast signs on even and odd cycles.
+8322564-P1,alias,The 44.50 d proposal is twice the catalog eclipse period. A similar rise appears half a cycle away and the strongest variability is at 11.13 d.
+11400842-P1,alias,The two halves of the 65.33 d fold show nearly identical positive contrasts. The catalog orbit is 32.66 d and the strongest variability is at 16.35 d.
+10987439-P1,alias,The fold at half the period of KOI-7396.01 gives no clear visits. Removing the catalog dips reduces the matched PDCSAP contrast from 1718 to 65 ppm.
+7811112-7-n+47,unresolved,The velocity sign agrees with the constrained fit. The pulse overlaps a gap and a smooth maximum fits about as well.
+5080346-3-n+1,disfavored,The event overlaps a downlink gap. No similar return in the tested covered windows.
+11519182-16-n+79,disfavored,The centered Q16 event is locally compatible with Gaia. No similar pulse appears one cycle earlier across the 161 trial periods near 188 d.
+10525487-14-n+1,disfavored,Two Q14 peaks separated by about eleven days. No train of similar pulses at the fitted period near 101 d.
+10525487-14-n+2,disfavored,The Ca II amplitude is plausible. The feature is longer than twice the central estimate and has no similar return in eleven other cycles with measurements.
+5123659-4-n+11,disfavored,The velocities support the orbit. The observed height exceeds 1000 ppm while both the astrometric and spectroscopic orbits predict about 13 ppm for a uniform disk.
+5898395-7-n+5,disfavored,The feature lasts 1.14 d against a central estimate of 0.31 d. The fitted velocity amplitude is well below the prediction.
+6785967-5-n+26,disfavored,The spectra favor a smaller amplitude than required. No similar pulse occurs at any tested time in the 55 other measurable cycles near 23.85 d.
+7430067-5-n+2,disfavored,The constrained point lens gives only 64 ppm against 1086 ppm. The signed Ca II amplitude is negative.
+3964039-3-n+34,disfavored,Some trial periods permit two similar returns but the light curve contains 102 stronger rises. The nominal companion has 0.099 solar masses and the image fails.
+5395670-12-n+54,disfavored,Only one of 161 periods gives two returns without a missing pulse. Other times show 100 stronger rises. Requiring at least 0.4 solar masses adds 73 to astrometric chi squared.
+7765374-8-n+31,disfavored,Two additional rises can be paired but even the nominal point lens gives 27 ppm against 727 ppm observed. The predicted velocity loses 14.5 in log likelihood to a constant.
+10071119-14-n+10,disfavored,The nominal dark mass is 0.14 solar masses. With a lower bound of 0.4 the best astrometric solution predicts velocities disfavored by 75 in chi squared against a constant. There are 44 stronger rises.
+9778429-10-n+45,disfavored,The 101 d astrometry and positive velocity amplitude look plausible. Every one of 161 common period trials has at least four missing returns. The nominal central lens gives at most 119 ppm on a uniform disk against 378 ppm measured.
+8300528-P1,disfavored,The Ca II amplitude could match a dark companion. Neither individual image passes and the second visit scores below one after accounting for correlated noise in both flux series.
+5342441-P1,disfavored,The two profiles beat smooth peaks but the fitted signed Gaia velocity is -8.0 +/- 3.2 km/s against an expected +6.3. Neither image passes.
+8085011-15-n+3,disfavored,The local shape and image pass. All five rises occur on channel 61. The point lens scale is 70 ppm against 306 ppm. At a lower mass bound of 0.2 solar masses the predicted RV curve costs 43 more in chi squared than a constant. Four other cycles yield no similar return.
+9881137-4-n+1,disfavored,The calibrated image passes narrowly. Nominal dark mass 0.065 solar masses. Fitting a mass of at least 0.4 solar masses adds 105 in astrometric chi squared at fixed time and predicts an RV curve disfavored by 74 relative to a constant.
+9820708-7-n+16,disfavored,The observed contrast exceeds both the astrometric and RV point lens scales by a factor of ten. Many stronger extrema occur in the same light curve.
+11757984-6-n+18,disfavored,A positive velocity amplitude is required. Both the spectra and the valid velocities prefer negative values. The width exceeds twice the central estimate.
+11807397-10-n+43,disfavored,The inferred dark companion mass is only 0.052 solar masses. The 1058 ppm event far exceeds the point lens estimate of 47 ppm.
+5546429-P1,disfavored,The pair gives a centered stack but the aperture score falls to 2.16 after dropping one visit. Both velocity checks favor the opposite sign and the first pulse fails the correlated noise test.
+6285995-2-n+1,disfavored,The velocity fit permits the event. Gaia astrometry strongly disfavors a central crossing.
+5295280-9-n+4,disfavored,The 62 d SB1 fit allows the time. Its uniform source lensing estimate is about one sixth of the excess.
+11721521-11-n+10,disfavored,The five isolated peaks are confined to one detector channel and fail the 110 d spacing test. Astrometry disfavors the Q11 crossing.
+10535882-P1,disfavored,Two centered images. The period and foreground phase fit neither the astrometry nor the SB1 velocities.
+11284400-P2,disfavored,The intermediate Q11 window is sparse. Gaia strongly penalizes even an additional circular 0.2 solar mass companion at the pulse period.
+8249933-P1,disfavored,The catalog orbit is much longer than 428 d. Only one of three visits passes the image check.
+9206941-P1,disfavored,The proposed 125.6 d period spans about twelve cycles of shorter variability. The Gaia orbit is much longer.
+6937017-P4,disfavored,The inverted 25.85 d signal survives stacking. The giant primary and velocity scale disfavor a dark lens.
+9519346-P1,alias,The 9.38 d period spans eleven cycles of the dominant variability. Excesses recur in 1081 of 1311 intermediate windows. Inner velocities disagree with a lens.
+11296045-P1,disfavored,All four visits use channel 67. A second circular orbit of 0.2 solar masses adds 38 to chi squared at the nominal astrometric errors.
+9631548-P1,disfavored,The 286 d fold disagrees with the known orbit. Adding a second 0.2 solar mass orbit costs over 800 in chi squared even with extra astrometric noise.
+5200778-P1,alias,All 26 measured intermediate cycles at half the period show excesses. The velocity test at the shorter period disagrees with the astrometric scale.
+4758595-P2,disfavored,Three positive images on strongly sloped backgrounds. Only one clear visit. Gaia favors a nearly face-on orbit near 118.8 d.
+4139379-P1,disfavored,The period agrees with Gaia but the free inclination is near 51 degrees. A central crossing costs about 497 in chi squared.
+11494130-P1,alias,The 56.85 and 75.82 d peaks agree with multiples of an 18.95 d spectroscopic period.
+8719324-P2,alias,The 30.7 d fold is close to three times the spectroscopic period. Intermediate brightenings recur.
+3955867-P2,disfavored,The peak is adjacent to deep dimming in the 33.66 d fold.
+7499407-P1,disfavored,Two images pass. Shorter variability and a large astrometric penalty weaken the 1151 d interpretation.
+9474589-P1,disfavored,Hundreds of stronger off-time rises. The 717 d period falls outside the astrometric fit interval.
+9716107-P1,disfavored,The apparent 368 d fit lies far outside the search interval for the 1.21 d spectroscopic orbit. Both signs recur off time.
+8180153-11-n+15,disfavored,Near the single-event cut. The 35 d interpretation gives a small predicted height and only one clear additional visit among 35.
+R8677016-3-n+7,unresolved,The measured Q3 rise includes 41 flagged cadences and other targets on the channel vary at the same time. The 345 d RV solution permits a crossing.
+212825385-P1,disfavored,Two visits at 919 d. The nominal point lens contrast of 196 ppm is much smaller than 1256 ppm measured and the central time scale is eleven times longer. Neither image passes.
+212089331-P1,disfavored,The 241 d fit predicts a signed velocity of +14.7 km/s against -10.6 +/- 2.4 measured. Its point lens scale is 17 ppm against 1273 ppm.
+211989010-18-n+1,disfavored,All four reductions rise. A central passage adds 66 in astrometric chi squared. Its predicted velocity has the opposite sign and the uniform point lens scale is ten times too small.
+249234732-P1,disfavored,The C15 pair agrees in time with the orbit. Neither image passes. Independent reductions recover no strong pair and the Ca II spectra disfavor the required velocity.
+201449820-102-m+1,disfavored,The six central excesses stay near the target across a pointing jump. The measured 597 d orbit favors 53 degrees and an imposed crossing costs over 1000 even with a noise floor. The transient remains unexplained.
+211748405-5-n+1,disfavored,The 1.46 d feature is near the start of C5. K2SFF lacks a local fit. The free orbit favors an inclination of 51 degrees.
+211938625-16-n+13,disfavored,All four reductions and the image support an excess. The star varies strongly near 13.3 d. The nominal orbit fits poorly even before imposing the event and the imposed fit hits a bound.
+249342415-15-m+1,disfavored,Both alternative reductions score below two and the native SAP contrast is negative. The crossing disagrees with the catalog orbit.
+246420312-P1,moving source,The first visit matches asteroid 223129 in position and velocity. The second has a large halo excess. The third depends on a single sample.
+246204275-P1,moving source,The first visit matches asteroid 214686. The image track spans 9.2 pixels.
+212585652-P1,moving source,Cycle 26 shows a 6.5 pixel track. No close match to a known asteroid or comet was found.
+211731138-5-n+1,moving source,The position and velocity of the image maximum agree with asteroid 19672.
+211807306-16-n+7,moving source,The position and velocity of the image maximum agree with asteroid 93348.
+212541418-6-n+1,moving source,The position and velocity of the image maximum agree with asteroid 22973.
+212743045-17-n+9,moving source,The position and velocity of the image maximum agree with asteroid 146470.
+212795976-6-n+3,moving source,The position and velocity of the image maximum agree with asteroid 83984.
+212814206-6-n+1,moving source,The position and velocity of the image maximum agree with asteroid 21783.
+229093907-102-n+1,moving source,The position and velocity of the image maximum agree with asteroid 70728 Gal-Edd.
+211996306-P1,disfavored,Three visits across C5 and C18 fail the image test. The 52.10 d fold is close to 33 times the shorter variability period.
+211633247-P1,disfavored,One centered image and a positive stack. The 112.6 d period disagrees with the inclined 18.82 d Gaia orbit.
+212421673-P2,disfavored,The combined image is bright but none of six visits clears both flanks. Four expected pulses are missing. Strong variability at half the period.
+212705192-P4,alias,The K2 catalog period is near half the spectroscopic period. Four clear visits and 49 possible absences with deep adjacent dips.
+211169300-P1,disfavored,The catalog fold at 16.44 d has no clear visits in the motion correction.
+211432167-P1,alias,The 17.44 d fold is near three times the catalog period. Removing the catalog dips changes the PDCSAP excess from +1128 to -78 ppm across ten visits.
+211770867-P1,disfavored,The catalog dip overlaps each local baseline. After masking it the PDCSAP contrast falls from 7181 to 34 ppm and differs from SAP. No visit passes the clear test.
+246043087-12-n+1,contamination,All 71 measurable pixels outside the aperture brighten and the excess outside is comparable to the excess inside.
+220175542-8-n+1,shared event,Many near-simultaneous excursions of both signs across the field including EPIC 220226551 and 220464895.
+220566518-8-n+2,shared event,The signed Gaia velocity of 25.3 +/- 3.6 km/s is close to the predicted 30.3. There are 49 other rises and 83 dips at this C8 event. The nominal point lens predicts 144 ppm against 1148 ppm.
+251628925-17-n+15,disfavored,Velocities support binary motion. The measured contrast is 26 times the nominal point lens scale. Eight other stars rise at the same time. Both EVEREST and K2SFF BESTAPER score below one.
+201179005-102-n+1,disfavored,The SB1 timing passes but the image fails and the astrometry strongly disfavors the crossing.
+248540420-14-m+14,disfavored,The motion search finds an SB1 timing match. The image and astrometry disagree.
+247424666-13-n+6,disfavored,The astrometric penalty is modest. The corrected image profile is negative and EVEREST has a score below one.
+212462385-6-n+5,disfavored,All four reductions rise. The astrometric fit at the pulse reaches a boundary and costs over 1600 in chi squared. The signed velocity amplitude has the opposite sign to the prediction.
+223029655-112-m+1,disfavored,All four reductions rise and the astrometric cost is low. A dark companion crossing a star of 17.6 solar radii produces less than one ppm on this orbit. The velocities also contradict it.
+246185508-12-n+2,disfavored,The velocity fit permits the time but a crossing adds 107 in astrometric chi squared. The spectroscopic solution predicts 16 ppm on a uniform disk against 1434 ppm measured.
+246989046-13-n+7,disfavored,The velocity sign agrees but an astrometric crossing costs 686 in chi squared. The short rise exceeds the spectroscopic point lens scale by a factor of 51.
+247488115-13-n+5,disfavored,All four reductions rise but the 7.36 d spectroscopic solution implies 0.065 solar masses and less than 7 ppm on a uniform disk against 725 ppm measured.
+201184294-102-n+1,small body,The six central images give the position and speed of 11328 Mariotozzi to within 0.53 arcsec and 0.26 arcsec per hour.
+211631458-18-n+1,small body,The apparent motion across the C18 stamp agrees closely with 1280 Baillauda. The astrometric orbit also disfavors a crossing.
+211887839-P1,disfavored,Only the C18 rise survives all four reductions. The C5 image sum is negative after correction. The 54.88 d period conflicts with the 581 d catalog orbit.
+246022000-12-n+2,shared background,All 78 outer pixels brighten. Median excess per pixel is almost the same inside and outside the aperture.
+246141520-12-n+1,shared background,All 57 outer pixels brighten. The median excess per pixel outside is 97 percent of the median excess inside.
+246173182-12-n+1,shared background,All 47 outer pixels brighten. The astrometric crossing fit hits a bound and adds 118 in chi squared.
+249782634-15-m+2,disfavored,The corrected image profile and the EVEREST measurement are both negative.
+212679798-F5,disfavored,Outside the orbit census. No passing image. Twelve possible absences at 7.34 d and deep dimming near one quarter of that period.
+10782875-F5,alias,Outside the orbit census. All six intermediate windows at 81.58 d brighten. A tidal waveform predicts the held-out data better and the velocity scale is too small.
+11719549-F5,alias,The 14.53 d fold is close to six times the inverted period of 2.4224 d. The tidal and pulse waveforms make similar predictions.
+3232488-F2,disfavored,A giant with three bright visits. The astrometric and velocity scales are small for the measured amplitude.
+4920600-F1,disfavored,The 555 d circular axis is much smaller than expected even for a 0.2 solar mass dark companion.
+11521087-F1,unresolved,Only four windows are observable. All are positive but the fitted astrometric axis is smaller than expected for a 0.2 solar mass dark companion.
+10547494-10-n+2,unresolved,The 20 highest off-time positive contrasts in PDCSAP are on the same channel. Gaia disfavors the tested circular orbits. A much longer eccentric orbit can fit this event.
+11348838-10-n+34,disfavored,The calibrated PRF permits a target origin. The joint position and velocity orbit is nearly face on. A crossing costs over 1800 in chi squared even with the added noise.
+5182963-8-n+19,disfavored,The 35.8 d interpretation has 33 other measured cycles with negative median contrast in both series. The joint fit reverses the velocity sign.
+5858888-4-n+29,disfavored,The calibrated PRF score is below one. The joint fit at the pulse time reaches a bound with a large cost.
+6946985-14-n+10,disfavored,A single pixel dominates and the nominal 16.22 d fold does not reproduce the rise in 72 other measured windows.
+9419385-3-n+26,disfavored,There are 79 other stronger rises. The free joint orbit fits poorly and a crossing further increases the cost even with extra positional noise.
+212006261-18-n+6,disfavored,The C18 rise is nearly ten times the nominal cold WD estimate. The corrected image and joint Gaia fit give no support.
+206288770-3-m+7,disfavored,The rise is over three times the point-lens estimate from the RV fit. The corrected C3 image shows a large decrease in flux at the target.
+246194159-12-n+17,moving source,The centroid moves over five pixels during the core. The path is close to asteroid 10328 but its measured speed differs by 2.42 arcsec per hour.
+249607983-15-n+1,disfavored,Asteroid 562488 is a possible contaminant. The bright centroids favor its path over the target but the speed match is poor. The astrometric solution hits a boundary.

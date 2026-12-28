@@ -1,0 +1,948 @@
+schema_version: '0.6'
+model:
+  id: gaiakeplerslb.rescan
+  name: Updated Kepler and K2 self-lensing search
+  description: Signed light curve searches with contact tests, repeat searches, epoch fits and paired injections.
+  implementation: &id001
+    repository: local:GaiaKeplerSLB
+    revision: rescan-20261228
+    entry_points:
+    - rescan/search.py
+    - rescan/links.py
+    - rescan/images.py
+    - rescan/inject.py
+    - rescan/physical.py
+    - rescan/archive.py
+    - rescan/supplement.py
+    - rescan/c0.py
+    - rescan/c9.py
+    - rescan/rolling.py
+    - rescan/extension.py
+    - rescan/inversion.py
+    - rescan/compact.py
+    - rescan/rvdata.py
+    - rescan/margin.py
+    - rescan/folds.py
+    - rescan/repeats.py
+    - rescan/series.py
+    - rescan/stack.py
+    - rescan/follow.py
+    - rescan/localize.py
+    - rescan/epoch.py
+    - rescan/sb1.py
+    - rescan/background.py
+    - rescan/aliases.py
+    - rescan/review.py
+    - rescan/rednoise.py
+    - rescan/rvs.py
+    - rescan/crosstalk.py
+    - rescan/track.py
+    - rescan/movers.py
+    - rescan/lens.py
+    - rescan/detector.py
+    - rescan/visits.py
+    - rescan/figures.py
+    - rescan/replay.py
+    - rescan/checks.py
+subjects:
+- id: rescan
+  implementation: *id001
+  selected_files:
+    rescan/aliases.py: 2c28209ffa6de0a3ea0d5049ddd1189b424fc102fe6acb29d23bcf976f5341a9
+    rescan/archive.py: bef42c52c2e91593bbd3a0cb019645ed5500b8a2b94e3b1ee2e5357d6c598338
+    rescan/background.py: 998a69e9761eb12be87be90d631ede56045d6db1d323644afd36f9af020066b5
+    rescan/c0.py: 13e3bec1623e133d5050141e31721962d8f3e5c5a94ce7422898efefc150a628
+    rescan/c9.py: 3e203fd425f0b080fa01ed2cba305f0ce9b00e26a947417119dfd295c72bda17
+    rescan/checks.py: e1b713811da6b0339f9f989047e82d83b7af3ebbdcfe12098d8f9bd74370619a
+    rescan/compact.py: c3d49076672cf3e29d61bd0fa68ed29f33b6ea8d5f9799a9c8c91bfe36966b9e
+    rescan/crosstalk.py: 54b6b014ed515c7e1765d25872935ec84d6737f5872ae69fe199c474194da1a3
+    rescan/detector.py: fa6be7f54a55732f6298295bbdc09deac45dbfa7e38e79599e40144bf0646fbe
+    rescan/epoch.py: 185b862125d2d57ccadc4f92ad0b5e435cd3b95b2caa26ee415c209f1c201900
+    rescan/extension.py: ac464af56d8066f71404c19a06fc48fcd7cf4e73eb8c1142dd01c32045087a65
+    rescan/figures.py: 734abb1241d94c57a56ebc0c8ba819afcb0d6c4e87153f76acc8a48342134467
+    rescan/folds.py: c78c9341e607755a3478c2b3a225787af3384c063490424a52fdeb692a455aad
+    rescan/follow.py: c95e6e61d08fa5e57327a3dbd41f24e205c713723d9b670812c9bc2cadc6755b
+    rescan/images.py: 3d8f54f998ed5dad74cc47e7638fe6eca772f9842e5be262c516b02a4fc55b3b
+    rescan/inject.py: 4981b6c77364e6e95729adbf2f55d327d320f240c61d3e584a83674997c4cd85
+    rescan/inversion.py: ccb3582fda1fd8d05842f9e7a6a9ab42de548af160fecbe4a45367348e63e244
+    rescan/lens.py: 9cadbe1bb33045b226587d64e393e3d669fe4f8e7e06c8317a725907c3dcce1a
+    rescan/links.py: bf5cc41f5d8f1dd9f1cecf0ce572c1b08f149dbb984f0683eeeea4996ecbb0c9
+    rescan/localize.py: cf1f6579c6d04a39d9534bb2c955de137ae55bfcad7149c4fb83ff6288b20f73
+    rescan/margin.py: 066c37b5dd59f8c1e1e92f62b6cf7a9935f5dd972a0315b09db6e8d53af52880
+    rescan/movers.py: 27dc6c25f1d3a996143b47ddf6e9368ee13b779547d4dfd3e7f83f593aa13631
+    rescan/physical.py: af63374f110214ae6f6b5e74d13ec69ee2e366d444d5423bff6ffc4b44f4f6c8
+    rescan/rednoise.py: e62069128e26d3f380d280a97ec5b3ea3c14fd35c41e71f0a5eae20c6809cc30
+    rescan/repeats.py: 54f6b879a91afecca4c58752d1ce6d7b40deed179e43b3310eb8a0bd9d65b28b
+    rescan/replay.py: 1616a0f8d50c8a0259d2e5de1521fc3c99a3868cfc0a510dee8a3508c1cbabc7
+    rescan/review.py: fa75bb15dd49ac3bc11416b04aad1abd048561371fbbffa987396571f66df7af
+    rescan/rolling.py: 22f185a19b7845f1a245f5d4c0d071da9d44de12f52b1e213e2b3c0011b93a4d
+    rescan/rvdata.py: 4ba61091789104213959cbd4e29b9d2552860de20efe50d2d263f2b812a2c5bf
+    rescan/rvs.py: bcaaf0eca5dbc6317cb474f3f1d926efae18c0600bd7c6cd1c8242b1b34d51a2
+    rescan/sb1.py: f5bf8873c6b4d5333e0d5231aaa4ca7764de73ea89d99f984c8f51c2aceae8a4
+    rescan/search.py: 82628034abe73ea146ec3052bc59c3ba45c721b5064f2de05a675696ecf5fccc
+    rescan/series.py: 7f89cd0dc0b7bac558f20c53a8f7943e63c62c0641de241fcd17647d094994b9
+    rescan/stack.py: 7c43f3ecdc7dae2d13c250535a27371ce80fe9d8d2aeafbe92355e23744e9957
+    rescan/supplement.py: eff901a9bcb33129d554276635f8d14bb3b05e53356fc4a9b124d109dc12f00a
+    rescan/track.py: db9299b34bbb4b648ba7a6298653ec35874e772c1f893bff45ae153fb498d1ac
+    rescan/visits.py: 7f46ef14411702d3725fb98812d7b24a8a5f8153883f828a58ef166cd7e9e2d9
+    slb/archive.py: c09c9141f0ca71856ced3a0b98a4b3c88413939b6828e42e229da1471c3c0646
+    slb/astrometry.py: ab04dc16fd34735142464064ae38f39b11fc622c21b3aaf980be06b696e590a1
+    slb/broader.py: b9c60c51809fd482753bb529fd3e18aad0177f1c9430ff8c3ed0e9074d55593b
+    slb/candidate_figure.py: 6d7611a8836a67124a5dad9f8bc12102cc90e1b1aa9fa93cd068807caecef3cd
+    slb/catalog.py: 2a69c28368221a3259a9a2f0d1b8d8f39921b4f4f6d43dbea720de107f3cd002
+    slb/checks.py: ccdad6e5060ff2c6fb4047779fe9b137bd84210ff134b74aa265d11c2547ec1b
+    slb/controls.py: 02a8d90319fb193d2ad069c4760eab8d40148e6b882c398113fd9bc24b765599
+    slb/disposition.py: 95dab41b63a31e8bdf785ed37b3f0539b4a6651ed51e999f4a583bc53d08c0ec
+    slb/drift.py: 859d53c70d343f7aff4d81f3325e0ab58265aa9b69b295b4af3ffc479a8a80a4
+    slb/ephemeris.py: c603e9c7bbc4398cd9b4b5df7451e79d1a7cf999aa04ee9209b69299e70dbd1c
+    slb/examples.py: 944331f980b5fb9b7e41aa41b43ec6098dc728c3b3295e0ca32ae1cce8d851b7
+    slb/field.py: b4a75a0be7781b560e1709cb4004a8a8e1d2a2600452203e5c5472e4ee4b3af7
+    slb/figures.py: a290af2892365d6e8826b366e1c8f4fdfbe7b13b2d2b89b77d3de5b721a3c7b8
+    slb/follow.py: 9970b2ecebff13f34a692c12d00c86d3cf603d9000bc7ac8990ed269b6b15ce2
+    slb/inventory.py: a7c8736a7caf360df9976682549e9a2f5e130c1f93b8da9edb360ff3a0866159
+    slb/lead.py: 6ebd6aa3e40127e244208a34cdc16ecfd1d284e2e7be59f57897c91e9de32546
+    slb/ledger.py: 3c0d6040f681ee0c783471c5fa0461887f8c7afb60aab7b9cb542a84e363488b
+    slb/motion.py: 263d02c8f552f0470e2fcadaec2f24c17af34486eeff8abbb64616d90615cca2
+    slb/movers.py: b6fba307a080546f69cb624bb14ac15d3a07d1506286e0f6e97cc7ba0098b6e1
+    slb/orbits.py: 08ed94c3b21b630edb7024c9c3535994bb4de3330afeeb67ba68d24c8871d39b
+    slb/other_epochs.py: 016fead411cec28d6329ed0a2001ad20b8de52119de7d18871f25f3a8abbbb4a
+    slb/pairs.py: 30a24a80f067c3dc5e2edaa01c80818f315fd05443d132c9f603eb8d8307a4b3
+    slb/pixels.py: 7043c56df169d19bd7e4e3af5f57e9b024e22fdf5945204e70e28c8e64c67468
+    slb/pulse.py: ec096905bcc5cf94e2f48c729fe1b32a85aa049839d8caaccdfd9fc09e3581ab
+    slb/reductions.py: 84835bc746fa8e1cd20224aacdbd8e57ac521b5973ed736d5642fdde3950bce7
+    slb/repeats.py: 50280ab3ed7b16dbc84e9950771d33798ab5491208dcba0c69c487688ca4cefc
+    slb/sample.py: b79f936f76ceb791303f5506c5d86aecb8fb4d0bf3a6b5feee25302917ffa29c
+    slb/scene.py: 08b4a25bfcc1acd021eb69f19c5ed271a3272e2e8c3623e1650c811db77fd3ff
+    slb/screen.py: 07167ea478cea5326cdfd7ad5f6f29a16e946ae27d7ae3d95bb602e193d3dc5c
+    slb/sensitivity.py: b4eba8a47886d546fae24b97094146450c785a18a4fa7f09b71b0ff4349a9386
+    slb/shapes.py: d4ec3e41817516fc21dd01676167828c7faaa6ad2201e151c333dd5a9f343ccd
+    slb/stability.py: 2695ff44eecfa1424300d1545d845aff196187db47fbfa5bd071262dea16fab7
+    slb/stack.py: ba300e32c7ad07981d4ff6a10941e69633e27e48bc33873e4271a76525a077fa
+    slb/survey.py: afbd9933ff88cf607b1405a4e11aa489805280f6ec9a7b9ce8662a30f8a11e22
+    slb/timing.py: 449316826218b3c8d08ac3c1910b51e1d907ceac498eb9097113bf4fa8a9a412
+    slb/velocities.py: 8a4f083bd608be8088d8dd14c16736d581c381d28f450689c18d19e0a829b937
+    slb/visits.py: 33dd3bb89a6c10eb76f5668208441eac16a115280284aaa712b363c9fab32a39
+    slb/xtalk.py: cd91f734e321b8ba78fb06bf8c985190c1ba443410dcc7989f6774d974566a88
+    koifp/astrometric.py: df426f35349b39971d345903a72e621a698d168e2f628f9f7af4bd03e4a5bd76
+    koifp/audit.py: c4dc0332b31af16fc560d5523e189d767df06ebae6b7c80cf4026cd3464c7269
+    koifp/blind.py: 12917ed4031418fcc2b2ac1bc9e4c35ab18b9bd38ec05ccd9f2365093df75d2d
+    koifp/checks.py: c9bdb635802569b368e6db38688771878f8324d567f5fd230080be2a5fe84517
+    koifp/compare.py: 7c3a1d4b04fc933a1213d6dfcfeb42bff9f93594a83a52d9bda0d1c5feb94e1a
+    koifp/contacts.py: f07de2a384f8dcf33af28113f0b93a31db6fd884c859002300b3963f4be0a9f6
+    koifp/detector.py: aaeecda797314370ffe118fdc45eb8e0c8a109caad1c724e51e4f7febfc3b8a6
+    koifp/ffa.cpp: eb07c203a10cab117e5c39291ece9335d476d118ad846358b16b656624842380
+    koifp/figures.py: b7c78f551ac9bc78073393d2746327420d2f1407f6ba72005c9aa9a90a1571a0
+    koifp/gaia.py: 0c0371a13d66d62aaf25acbeb4cf2cd38ba5a050cd122d85e55870b6956473ab
+    koifp/heartbeat.py: e7f5f89d6b7936aba813229959772031439a89360f4ca0892842c1c4a0ddf947
+    koifp/inject.py: af21f58592eed71572366586a022741a05898078d782624583f4b82c34f5176f
+    koifp/inputs.py: 1f14859483e316c37928fe0da11d7c3cb1211d3c429fe081482e6305dca96bbd
+    koifp/ledger.py: 09ee28786ec9c39757443fe73bda69a211aca739687bf07dc4b511180156de3d
+    koifp/light.py: 17bced68abdbc57ecefff8e4d7dc1cc01b8cd43c3e24752e33897111cfb7dabb
+    koifp/long.py: 5ebb41ff876fc127ddfc92ed5c6c2754509a6d3bfa240b1e058f9686915b916b
+    koifp/morph.py: 150bc596395e8e7c9c677453c8181564dfe8d961400e4bdff4737fb290b539f7
+    koifp/origin.py: 989419c946d7d67a6c399435b84a2238233b373e4eb3b794c3149feae15351fd
+    koifp/pixels.py: 104eae9ebf4565619eedffbb8a7c81cac656dc0de54b517bb56088bfd9b22928
+    koifp/profile.py: 02217e237a62228931170b98112ba7c70445d22c6a938db480f37ccee507ef8d
+    koifp/repeat.py: 2f065d2d65729be59a9673dbd3f76ff5204ef30ff5b998bfac5bd2cf0c9ea903
+    koifp/rescue.py: 03f042b2aa983ca74488c5c71af6c763f5d0d74839aefb345de8d1a2a3bcc6bb
+    koifp/review.py: c7897a5c3140d94b733908d44d53ec9e0577c3dcc5d18f5e0b572e1223ba879f
+    koifp/scan.py: 6442f57549fb9dfdd8ddeb7ee3ab835cf4021dd81f90be92e2ca96ab7c36d89a
+    koifp/trials.py: e062d47cb2f2ea0252471964f00396814a905c907c21f79bb1b0bab511038114
+    koifp/vet.py: dc15fd0eea3b0d367bae92197a2b2e1800ecaef8bcb38b5bcb259477ff42ed6c
+    joint/al.py: b1e5e5439dbe87a6791428f353ec3e2e721b7ab0733925a00a1c9545a826e2d4
+    joint/alternate.py: 19e964872fea052a536842987f0b6657c61adf10c29e8853a9a3d3c033ce41bc
+    joint/ancillary.py: 94708bdb9fdac72c00ce354d2edeeb8cfffea311583e8e5b28ca30f441863773
+    joint/audit.py: 4351d37b674334812eb3f1bd606ae6a1955c5b10138969bb3efc46687ee5c1d8
+    joint/centroid.py: 39ef3d51fbd51d772e6666bf376cd4bb378dab588375ba91e68d8d93ec337d30
+    joint/channel.py: bb9da28c63d420dd3013600bbb9a2eb7891ad5c6a4b22bee9dc80e02dfe3b816
+    joint/combine.py: 02735d871b02de060717cfdc3b508c79408c6e02b30ed7ba8f28bf5023e8b87f
+    joint/diagnostics.py: 837045024880d72cec51e83007e1504320a504338567a0432daee8157a1fc9ff
+    joint/dips.py: f102d87ad4d38bc5098b114dbe6f40a10bacc3d5944633ff3baa0ac262bc1623
+    joint/eclipse.py: d3f64d3f51f6f4a42672b8136ae451b4bb37f73f434226c198024f10d290f57d
+    joint/figures.py: c36bfbfc804994978aaa852ce3a17c12e6853aa3ee4780f38762f92df073ca2b
+    joint/inputs.py: 4fcd17698dbe90225ef2129a1f765737fdd52b0514e4de0d590e1cac5bef2152
+    joint/masks.py: f919dafda3d4ac1d4c68d2615047052d088f02aee7d1afe45a30f2a9b3bc9b35
+    joint/measurements.py: 6680b3f02735cc3f55b677df0002d0e768bba48cb4f94df1d4f86148728a7955
+    joint/model.py: 82651b687ce5d88bae13996b5034018e8d1b0f1448ee34634c00ad625e11c0a4
+    joint/orbit.cpp: 7d85825795d228ea2a9326cd05b6dbc5164fb1b8328d710d4c3017f1737ec0ca
+    joint/physical.py: a60e9730fc55d5e20a973dc1755d72d80e9b7d138180dad12fa3dd43607c8f37
+    joint/posterior.py: 61bfe61de750d1fa8988198c5f298e54a8580031cb2c51105a5566044e75d07e
+    joint/primary.py: 2446fcc798bbdaddd640b57138f5ff33f0b41fd9b71c242199525ead850c9cbb
+    joint/refine.py: 18fbe5dcb7d21d53c18f66ba9cfc579a7cab42844cfc16f983287b1258c225a2
+    joint/rv_checks.py: 9d6e1e1fb629d748429e3b51caeff0b7ee203ad1aa3d97e0889681f474696060
+    joint/sample.py: e730688df41f139db9191f59c6541f648780d29855e3c325ddf4c1e5de6f719c
+    joint/spectra.py: 83921b4f83633e0b940adb3f24e60a3bd53581006bf7e30bd5bff6e03b933504
+    joint/uv.py: a20bb59f006afe76386b2620ce9a6202a6616990f4ace54bdd7a9d844a16a469
+    joint/verify.py: a51fa5bb8b8ffdc7450c5b1157f3e57f971a56755d6d19f6c71e190fbeefa4dd
+    joint/visits.py: f3d5cacbfaf7dc084cfa8ad89999f22be44d44eeaa1f44580333b58db55d7811
+    joint/weights.cpp: 62cc28286392620a43205ce8ed0d0fe24ba63190d6164a925c8060a3610a0a2c
+contexts:
+- id: search
+  scope: Apply the additional signed searches to the matched Kepler and K2 census.
+- id: sensitivity
+  scope: Measure paired photometric recovery and the cost of the larger peak lists.
+- id: origin
+  scope: Assess the physical interpretation of additional brightenings.
+assumptions:
+- statement: The survey catalog associations and the original product checks define the sample. Archived
+    events can mark separate periods on the same star.
+  evidence:
+  - search_checks
+- statement: The retained times and the original injection profiles give a paired comparison of detection
+    rules.
+  evidence:
+  - sensitivity_checks
+- statement: A nearly edge-on orbit, a dark companion for the initial fit and a finite white dwarf describe
+    the tested interpretation for KIC 2161250.
+  evidence:
+  - origin_checks
+limitations:
+- statement: The filters are retrospective. Data gaps, truncated peak lists, finite period grids and shared
+    photons limit the search. Phase shifts provide dependent comparisons.
+  evidence:
+  - search_checks
+- statement: Injection fractions refer to the stated windows and cuts. The combined initial detector admits
+    many more triggers. The experiment omits the image and orbit cuts.
+  evidence:
+  - sensitivity_checks
+- statement: Blends, systematics, variable stars, astrometric aliases and sparse velocities remain possible.
+    Catalog and epoch data overlap. The physical fit for KIC 2161250 depends on the chosen orbital mode and
+    mass prior. The circular mass profiles for KIC 9632829 depend strongly on stellar radius. An eccentric
+    example for KIC 10547494 was chosen after exploring long periods.
+  evidence:
+  - origin_checks
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Kepler and K2 long cadence, Gaia DR4 NSS and OpenOrbit v2.4.
+  conditions:
+  - Original orbit census and pilot windows
+  - Targeted inverted DR25 and K2 archive supplements
+  - Paired injections on the original 240 stars
+  evidence:
+  - search_checks
+  - sensitivity_checks
+claims:
+- id: search
+  revision: '1'
+  kind: numerical_verification
+  scope: Apply the additional signed searches to the matched Kepler and K2 census.
+  statement: The second detector recovers KIC 2161250 without a supplied epoch or period. All five Kepler
+    controls appear in the preliminary list. The supplemental searches give each K2 target a testable window.
+- id: sensitivity
+  revision: '1'
+  kind: numerical_verification
+  scope: Measure paired photometric recovery and the cost of the larger peak lists.
+  statement: Adding the morphology route increases first-pass recovery at 1000 ppm on the common untriggered
+    windows of both panels.
+- id: origin
+  revision: '1'
+  kind: physical_validation
+  scope: Assess the physical interpretation of additional brightenings.
+  statement: At least one newly recovered signal in the Gaia orbit census is caused by gravitational self-lensing.
+evidence:
+- id: search_checks
+  kind: numerical_test
+  subject: rescan
+  context: search
+  scope: Apply the additional signed searches to the matched Kepler and K2 census.
+  summary: The census contains 15596 Kepler stars and 24451 K2 stars. The main searches jointly cover 15596
+    and 24305 respectively. Separate tests with relaxed rolling-band flags, alternative reductions and Campaign
+    9 pixels reach all 24451 K2 stars with varying sensitivity. Separately all 250 K2 FP or refuted hosts
+    have a test, including an extraction of EPIC 207517400 from another Campaign 0 stamp. The extra search
+    finds 976 and 533 isolated rises, of which 745 and 193 have no original trigger.
+  sources:
+  - results/rescan/coverage.csv
+  - results/rescan/alternate_search.csv
+  - results/rescan/archive.csv
+  - results/rescan/c0_periods.csv
+  - results/rescan/c0_search.csv
+  - results/rescan/c0_visits.csv
+  - results/rescan/c9_draws.csv
+  - results/rescan/c9_events.csv
+  - results/rescan/c9_files.csv
+  - results/rescan/c9_search.csv
+  - results/rescan/comparisons.csv
+  - results/rescan/controls.csv
+  - results/rescan/cycles.csv
+  - results/rescan/events.csv
+  - results/rescan/folds.csv
+  - results/rescan/inverted_cycles.csv.gz
+  - results/rescan/inverted_folds.csv
+  - results/rescan/inverted_periodic.csv
+  - results/rescan/invpc_cycles.csv
+  - results/rescan/invpc_events.csv
+  - results/rescan/invpc_files.csv
+  - results/rescan/invpc_hosts.csv
+  - results/rescan/invpc_periods.csv
+  - results/rescan/invpc_records.csv
+  - results/rescan/k2_extension.csv
+  - results/rescan/k2_periods.csv
+  - results/rescan/k2fp_cycles.csv
+  - results/rescan/k2fp_events.csv
+  - results/rescan/k2fp_files.csv
+  - results/rescan/k2fp_hosts.csv
+  - results/rescan/k2fp_periods.csv
+  - results/rescan/margin.csv
+  - results/rescan/margin_shifts.csv
+  - results/rescan/periodic.csv
+  - results/rescan/repeat_shifts.csv
+  - results/rescan/replay.csv
+  - results/rescan/rolling_cycles.csv
+  - results/rescan/rolling_events.csv
+  - results/rescan/rolling_files.csv
+  - results/rescan/rolling_fp.csv
+  - results/rescan/rolling_periods.csv
+  - results/rescan/shifts.csv
+  - results/rescan/timing.csv
+  - mceg/release.json
+  - mceg/koifp-release.json
+  - results/software.json
+  - results/coverage.csv
+  - results/orbits.csv
+  - results/pilot/files.csv
+  - results/pilot/windows.csv
+  - results/pilot/pixels.csv
+  - results/koifp/isolated.csv
+  - results/signed_peaks.csv.gz
+  artifacts:
+  - source: results/rescan/coverage.csv
+    sha256: c8bc9c6f53d7c78099448c0ec75ee2aab4b52f9d16a19409407cc5aef347bfc3
+  - source: results/rescan/alternate_search.csv
+    sha256: 3d0d1e8ade2ffce789859d0b004bdc5c15b7df095c2ade3b8d3fc20b33b3ed6f
+  - source: results/rescan/archive.csv
+    sha256: 028e9bb231ed3f63aca6a64651ab1cd102372e99d969cdd8ba81a70eed430bed
+  - source: results/rescan/c0_periods.csv
+    sha256: c4b53fe56ade77d693ca0da160356d38f774ac0add3b89f3896ed47d21fc84dc
+  - source: results/rescan/c0_search.csv
+    sha256: e961f17dd91a1509e84deb9554e7fb0d7cdf9149148d96d72079d8b6b0836348
+  - source: results/rescan/c0_visits.csv
+    sha256: 822dc7dcef73a36a7cc274659853c358f53b8dbfcc65ddda484bf98bd6b455e4
+  - source: results/rescan/c9_draws.csv
+    sha256: 8f7ee5db105981cfd27c545f5a7a3fedaf3a16ad5477881a0cb33a266c59ea4e
+  - source: results/rescan/c9_events.csv
+    sha256: 1d995c526f7f02d861acf1ecc7aadc16bb51448c0f5d0e10295bd7ba4df95c79
+  - source: results/rescan/c9_files.csv
+    sha256: cd74efad2589b897034a8a856673cc2be02910c4ed4a25b7385d647242ab8afe
+  - source: results/rescan/c9_search.csv
+    sha256: 4ee34972ba03f82db11ccd1ba919e0da9384364f2dd245542dc75d5692446e22
+  - source: results/rescan/comparisons.csv
+    sha256: d85467564157a70c82863ebbb37d7144411be6b3af220521a7af95b4565ba68e
+  - source: results/rescan/controls.csv
+    sha256: a3d3d18d415cc248a8018057f322e62812ae56bdea418065e261df15267d6b60
+  - source: results/rescan/cycles.csv
+    sha256: 726f865f632151befac7d7a2a6605dc8146ad593455ab1ec59ec3c3b9f375e68
+  - source: results/rescan/events.csv
+    sha256: f7844f60a55894445630efacf4a86cb348d394fdb0b7f5666a6807c401122bba
+  - source: results/rescan/folds.csv
+    sha256: 0596507df6edfc017a7736f63a3a52186de6f1bdb4c657cde2a25c1e30102fe5
+  - source: results/rescan/inverted_cycles.csv.gz
+    sha256: 8cd7ffac3a44b8d512542ea753b2c5b3098e5eb3fd01a40d7057897d49378e0f
+  - source: results/rescan/inverted_folds.csv
+    sha256: 63c532624947e914b5fadd22de553cc554fc33d7c00c1e380975ce20bf705448
+  - source: results/rescan/inverted_periodic.csv
+    sha256: bcaf6b0ed94d0acc78426e92e8eb33ebae300061a940e9ab36abbde5d8c31ba5
+  - source: results/rescan/invpc_cycles.csv
+    sha256: f13fc50951c2fe0558606bb7075da2f2960e61c5e2b1e8dc0ce88f90b91d4b24
+  - source: results/rescan/invpc_events.csv
+    sha256: 01a96236eec2c7b302ad0437c2eaf6eac9b9c6c0caaf165ef5b9fb27824af613
+  - source: results/rescan/invpc_files.csv
+    sha256: ee871c48382f2c78936300058dbccf2342c678663f32d29f5654ad8a25fb0fa9
+  - source: results/rescan/invpc_hosts.csv
+    sha256: d93973c7bfc6171e27e5eb257b52fe83087da1fdbaddafcd19b1395a88476f4d
+  - source: results/rescan/invpc_periods.csv
+    sha256: 734a875b1f1cc06f77869267cde7ce316daad2792e22108fab0af7618cf3c3db
+  - source: results/rescan/invpc_records.csv
+    sha256: 1cf91de62f7f7cfe830df98e55010effe6b1c20cb094092ffea13eb1939a7f50
+  - source: results/rescan/k2_extension.csv
+    sha256: 2c04364f5831c6976e035e40379a312f262d65d8d24320e2a7b084a85acc75ba
+  - source: results/rescan/k2_periods.csv
+    sha256: 165583c8272b9e9f354bef605dad0de5355129f4c7642f60da6be77248c28197
+  - source: results/rescan/k2fp_cycles.csv
+    sha256: b0fb490c9cfb91eb9f7f704e0a78a60212f98a46e4ca7c48858dca14c8239755
+  - source: results/rescan/k2fp_events.csv
+    sha256: 7b7f11330b3fba79e9693a95660e81b82ff35e222b1e24738ea20bca99b800a3
+  - source: results/rescan/k2fp_files.csv
+    sha256: d208bebb80b2ad0cd2e1200d8c4c1e29f67f8b96ca4e69c4791f82652783cea8
+  - source: results/rescan/k2fp_hosts.csv
+    sha256: e9af65010c35497eae6334fa99c76fb9ce8fce598b2077b7d31f650c40b8dbcc
+  - source: results/rescan/k2fp_periods.csv
+    sha256: 73176f6713e174731dfc029c05f040679bde5a0e620b5e5b07a36590e6a8cb9a
+  - source: results/rescan/margin.csv
+    sha256: 5e777880d73d1b504725e617a089a7c435ddfb5e7262c0ad41503d7da1970723
+  - source: results/rescan/margin_shifts.csv
+    sha256: 05d68fea531ffe8ff50cef94287480c62c8b74d8d74b8ea0a2742e054dda3306
+  - source: results/rescan/periodic.csv
+    sha256: a0d6b49fe2b66d76883d62eaf9b2cc13f011f51bc3dee933fd22e8bceb182452
+  - source: results/rescan/repeat_shifts.csv
+    sha256: af5da1318b69716261dc46b661731b94d5a6ab2abf8485dc31fc413f4d77cd2e
+  - source: results/rescan/replay.csv
+    sha256: 4a2cb1d249165e4b5cf6c14e46e9b74e1f1ee23e7f1c9028910e2af58a9715e4
+  - source: results/rescan/rolling_cycles.csv
+    sha256: 30a656c7900a2e4e08fba4ad59d505d9db49edf686b13cf5a7b854f234396729
+  - source: results/rescan/rolling_events.csv
+    sha256: 1dcba08e4e1d704b4577d2dc1138e32a53e85bea5ee64dc4cc87a4fecaa179c6
+  - source: results/rescan/rolling_files.csv
+    sha256: 6251f5a0d84856dac949cbfb11d256f72a84487a236506dfe229052748517fb5
+  - source: results/rescan/rolling_fp.csv
+    sha256: ddef201d9691f8b5db5d2ce8b9b4f0860bd7a9d444f66fbf9e58192d5c759012
+  - source: results/rescan/rolling_periods.csv
+    sha256: 4103aec7be1bff1815c7dd1248c615b869cb212a261eec6a7a084577a4b13e59
+  - source: results/rescan/shifts.csv
+    sha256: 0bf45bf6c48617e9dd66f6599494629d94a43de5c6d865e8167653173005d5ec
+  - source: results/rescan/timing.csv
+    sha256: aec3ee3a2dc180a9d4e68c6b9e5fcb7cf27be5fb7952736765802a8afddc1ced
+  - source: mceg/release.json
+    sha256: 9cd528cd91fc7d5d8b5c9c9cd1ae02ded0570471b7dbca6e0ef871c08751c34b
+  - source: mceg/koifp-release.json
+    sha256: 4d45228b3ba98937bc6eebd65ab2a9179fa99d5c1ce916cab60792a9184c0b79
+  - source: results/software.json
+    sha256: 4d9f07ded22aa8ef2a37062b0831b9f268e8125371fd0bc3ee244ebfd03b5d40
+  - source: results/coverage.csv
+    sha256: ec7fa8e62710fa14dc2ef9a84abac77cce05f704dbb0e2ff490e196df31fc144
+  - source: results/orbits.csv
+    sha256: ad7b52da23774db190ff5ecd906eed6aa6c60d3e0838513a15a293c6fe11deca
+  - source: results/pilot/files.csv
+    sha256: e69b47b014ed93d1d665bd443fdeb65280d02d26cd93f6a056a2340d02f6e1da
+  - source: results/pilot/windows.csv
+    sha256: 1f3f7900f5947dc3fa7e33568ce5ff50a76928146f24978e248b12c7cc0ad348
+  - source: results/pilot/pixels.csv
+    sha256: cfe9e0fba48c3bf329d9c8ef2a3c3d098c23310205c3305496560eb898cd842c
+  - source: results/koifp/isolated.csv
+    sha256: d054ec09c14babf928c9cd6328e42add02a007e95591adb43b4b2f75f6877205
+  - source: results/signed_peaks.csv.gz
+    sha256: 4bb5817fb1458093a95dbfe5606ea47ab7a500f5c84eec37c577515616650774
+  provenance:
+    role: primary
+    location: results/rescan/coverage.csv
+    inspection: inspected
+    note: Checked the new target ledger, complete replay, signed archive trial counts, repeated visits, the
+      last off-census FP extraction and 21 eligible control passages.
+  result: passed
+- id: sensitivity_checks
+  kind: numerical_test
+  subject: rescan
+  context: sensitivity
+  scope: Measure paired photometric recovery and the cost of the larger peak lists.
+  summary: At 1000 ppm the initial counts increase from 913 to 1117 of 1367 Kepler windows and from 270 to
+    458 of 757 K2 windows. Adding isolated pulses to original supported detections gives 903 to 913 and 90
+    to 134. Morphology alone at equal positive counts recovers 758 and 75.
+  sources:
+  - results/rescan/gain.csv
+  - results/rescan/injections.csv
+  - results/rescan/recovery.png
+  - results/rescan/thresholds.csv
+  - results/rescan/trials.csv
+  - results/injections.csv
+  - results/injection_stars.csv
+  artifacts:
+  - source: results/rescan/gain.csv
+    sha256: 21368ba729e225ba08ba7e8d32be8f456eeaacd344c3a0ba58a738e9a3997c2e
+  - source: results/rescan/injections.csv
+    sha256: c29382fddcc8a55fa826693bc16635e5cdf6290e511ce525245959213b841bd4
+  - source: results/rescan/recovery.png
+    sha256: fc07217c3dae7fc6afb7740e17404329c29cc9e1508629bc32b3e577049a2987
+  - source: results/rescan/thresholds.csv
+    sha256: 3701d4846a4adb46caa3fe5e56f9c291413eced9d73f7e6e2aa2513f0a4530e3
+  - source: results/rescan/trials.csv
+    sha256: c7e90ed075ca237305fc9277c8b7c632e829529f1227fd0a731603346fe357d7
+  - source: results/injections.csv
+    sha256: 845704df13be108ea0fe322d54f75936231aa8ad4be30a073feae1c1ddfe36b8
+  - source: results/injection_stars.csv
+    sha256: eac6a90baab6f550b232e316c28e138a72e65908c5b3717b1da1cba3e344d8fe
+  provenance:
+    role: primary
+    location: results/rescan/gain.csv
+    inspection: inspected
+    note: Compared eligibility, baseline masks, target bootstrap increments and separate strict timing and
+      duration matches on the paired panel.
+  result: passed
+- id: origin_checks
+  kind: observation
+  subject: rescan
+  context: origin
+  scope: Assess the physical interpretation of additional brightenings.
+  summary: KIC 2161250 has one pulse and a compatible Gaia fit. The measured time costs 0.77 in chi squared.
+    Two shifted times have smaller costs. The conditional median period is 1239 d and the companion mass
+    is 0.506 solar masses. The joint median is BKJD 797.48108, 4.44 minutes after SkyDex. Its reported 797.478
+    lies inside our central 68 percent interval of 797.46717 to 797.49381 and all ten sensitivity intervals.
+    The SkyDex time also falls inside all four Kepler-only 95 percent intervals. It lies just outside the
+    two narrower 68 percent intervals from a box template. Both studies use the same Kepler observations.
+    Transit masks on 3222 visits leave the KIC 7190639 windows intact and suppress several apparent pulses.
+    The 148 phase scans recover the known KOI-3278 eclipse. All 157 signals with only spectroscopic orbital
+    seeds received joint position and velocity checks. On KIC 9632829 the standard odd minus even difference
+    is 48 plus or minus 40 ppm. Neither this comparison nor the circular mass fits resolve the companion
+    type. The additional K2 signals have weak or conflicting evidence. No new system is confirmed.
+  sources:
+  - results/rescan/review.csv
+  - results/rescan/2161250.npz
+  - results/rescan/README.md
+  - results/rescan/additional.csv
+  - results/rescan/aliases.csv
+  - results/rescan/alternate.csv
+  - results/rescan/background.csv
+  - results/rescan/cases.csv
+  - results/rescan/channel.csv
+  - results/rescan/chords.csv
+  - results/rescan/coincidence.csv
+  - results/rescan/concentration.csv
+  - results/rescan/contact_times.csv
+  - results/rescan/crosstalk.csv
+  - results/rescan/detector.csv
+  - results/rescan/drift.csv
+  - results/rescan/eclipse_noise.csv
+  - results/rescan/eclipse_noise_flags.csv
+  - results/rescan/eclipse_noise_pdc_trim.csv
+  - results/rescan/eclipse_noise_quiet.csv
+  - results/rescan/eclipse_noise_sap.csv
+  - results/rescan/eclipse_noise_sap_trim.csv
+  - results/rescan/eclipse_noise_short.csv
+  - results/rescan/eclipses.csv
+  - results/rescan/epoch.csv
+  - results/rescan/epoch_shift_counts.csv
+  - results/rescan/epoch_shifts.csv
+  - results/rescan/extra_epoch.csv
+  - results/rescan/extra_rv_ranges.csv
+  - results/rescan/extra_rv_sources.csv
+  - results/rescan/extra_sb1.csv
+  - results/rescan/flagged.csv
+  - results/rescan/halo.csv
+  - results/rescan/inverted.png
+  - results/rescan/invpc_aliases.csv
+  - results/rescan/invpc_centered.csv
+  - results/rescan/invpc_channel.csv
+  - results/rescan/invpc_counterparts.csv
+  - results/rescan/invpc_coverage.csv
+  - results/rescan/invpc_example.csv
+  - results/rescan/invpc_gaia.csv
+  - results/rescan/invpc_mass.csv
+  - results/rescan/invpc_parity.csv
+  - results/rescan/invpc_pixels.csv
+  - results/rescan/invpc_rv_ranges.csv
+  - results/rescan/invpc_rv_sources.csv
+  - results/rescan/invpc_single.csv
+  - results/rescan/invpc_spectra.csv
+  - results/rescan/invpc_tides.csv
+  - results/rescan/invpc_velocity_grid.csv
+  - results/rescan/invpc_visits.csv
+  - results/rescan/k2.png
+  - results/rescan/k2_context.csv
+  - results/rescan/k2fp_aliases.csv
+  - results/rescan/k2fp_pixels.csv
+  - results/rescan/lens.png
+  - results/rescan/lens_aligned.csv
+  - results/rescan/lens_coverage.csv
+  - results/rescan/lens_dip_pixels.csv
+  - results/rescan/lens_dips.csv
+  - results/rescan/lens_gaia_g.csv
+  - results/rescan/lens_injections.csv
+  - results/rescan/lens_mixing.csv
+  - results/rescan/lens_numerics.csv
+  - results/rescan/lens_pixels.csv
+  - results/rescan/lens_posterior.csv
+  - results/rescan/lens_precision.csv
+  - results/rescan/lens_primary.csv
+  - results/rescan/lens_rear.csv
+  - results/rescan/lens_rv_forecast.csv
+  - results/rescan/lens_sensitivity.csv
+  - results/rescan/lens_spectra.csv
+  - results/rescan/lens_tess.csv
+  - results/rescan/lens_velocity.csv
+  - results/rescan/lens_windows.csv
+  - results/rescan/locked.csv
+  - results/rescan/margin_epoch.csv
+  - results/rescan/margin_noise.csv
+  - results/rescan/margin_pixels.csv
+  - results/rescan/margin_returns.csv
+  - results/rescan/margin_rv_ranges.csv
+  - results/rescan/margin_rv_sources.csv
+  - results/rescan/margin_sb1.csv
+  - results/rescan/mass.png
+  - results/rescan/mass_bounds.csv
+  - results/rescan/movers.csv
+  - results/rescan/other_seeds.csv
+  - results/rescan/passages.csv
+  - results/rescan/peers.csv.gz
+  - results/rescan/phases.png
+  - results/rescan/physical.csv
+  - results/rescan/pixels.csv
+  - results/rescan/prf.csv
+  - results/rescan/q9.csv
+  - results/rescan/recurrence.csv
+  - results/rescan/recurrence_periods.csv
+  - results/rescan/rednoise.csv
+  - results/rescan/repeat_images.csv
+  - results/rescan/repeat_tess.csv
+  - results/rescan/rolling_peers.csv
+  - results/rescan/rolling_pixels.csv
+  - results/rescan/rv_ranges.csv
+  - results/rescan/rv_sources.csv
+  - results/rescan/sb1.csv
+  - results/rescan/sb1_followup.csv
+  - results/rescan/sb1_sky.csv
+  - results/rescan/seasons.csv
+  - results/rescan/sector75.csv
+  - results/rescan/short_tracks.csv
+  - results/rescan/signals.png
+  - results/rescan/sky_motion.png
+  - results/rescan/spectra.csv
+  - results/rescan/stack.csv
+  - results/rescan/stack_aliases.csv
+  - results/rescan/stack_epoch.csv
+  - results/rescan/stack_rv_ranges.csv
+  - results/rescan/stack_rv_sources.csv
+  - results/rescan/stack_sb1.csv
+  - results/rescan/stack_visits.csv
+  - results/rescan/track_points.csv
+  - results/rescan/tracks.csv
+  - results/rescan/transit_masks.csv
+  - results/rescan/velocity_grid.csv
+  - results/rescan/visits.csv
+  - mceg/joint-release.json
+  - mceg/koi6157-release.json
+  - results/joint/provenance.json
+  - results/joint/posterior.csv
+  - results/2161250/README.md
+  artifacts:
+  - source: results/rescan/review.csv
+    sha256: 1d9a4935c77810afa0d9670122d2ab761b86eb797f7016712760e9965b3dda07
+  - source: results/rescan/2161250.npz
+    sha256: be1f6e01cca3489ab3d8c133df3e37ca85e44d9f5391438e3e98c6f65a689d0b
+  - source: results/rescan/README.md
+    sha256: e565f22c75dd2f4154ab228ba82f29ecf6d1979ad90502d5e42a112248fcbc1e
+  - source: results/rescan/additional.csv
+    sha256: d80eec5a577c5c0779a1566d3a718b472e9e5de655d7d73fcd75cecca7b225a2
+  - source: results/rescan/aliases.csv
+    sha256: 895c5f254d0def4d04c07e219c464bb29c3dcf77a4c4833952af900e2f137975
+  - source: results/rescan/alternate.csv
+    sha256: da62ddff4f311f29238175039e9b26cf06a4de079ede99f0c73de02664262c00
+  - source: results/rescan/background.csv
+    sha256: 4d4955ad814b246d06e6fbd5c9c19292bdcacb8a5de631f9d43accb7ac4143e7
+  - source: results/rescan/cases.csv
+    sha256: d7ea6629d6b8ea01e0e53910d337940462f25f2d21be677e0f9b3a204ce201cb
+  - source: results/rescan/channel.csv
+    sha256: 1e67905217f51cc4e228c2ec7e28022030d8d7e38ced36325fda8bded9e15ba1
+  - source: results/rescan/chords.csv
+    sha256: e77b5c5ede93fb1887961c7dcaabd00844b8aa84e6b72ce9cd44628e30b200e8
+  - source: results/rescan/coincidence.csv
+    sha256: 76e4a0467611d92995a0ec81f7326b3293b06966cc32388cb5308b68e3ac8a22
+  - source: results/rescan/concentration.csv
+    sha256: ee507b1f216fb0c61d3471c72f302536ecac2d6823d4ea52488a5096d0f5a45b
+  - source: results/rescan/contact_times.csv
+    sha256: 1cc510cae8733192d45bd9ba8cb16c9424e1c9e8df386407694842f5dfd808a9
+  - source: results/rescan/crosstalk.csv
+    sha256: 40eba35f8060051160369cdd79d782a95b697baf27040337f420a5a17ca6d94e
+  - source: results/rescan/detector.csv
+    sha256: 2ab59bf986dcb7e670eaf2314acc936bb3fd4a7737880a1ce596ac6480d0fa40
+  - source: results/rescan/drift.csv
+    sha256: b2433b08a44e005cdfc203f1de111c7aedb6344767cff91a68f85d8bceeebfad
+  - source: results/rescan/eclipse_noise.csv
+    sha256: eb109878388c7502eb13cc8a109fa78ef8ac5330c6cad1b137baee233d0acc5b
+  - source: results/rescan/eclipse_noise_flags.csv
+    sha256: 38658ccad2064a92da4e7141abcec60b210873db70178ab37faabfe5c5ceff68
+  - source: results/rescan/eclipse_noise_pdc_trim.csv
+    sha256: 715dcd8b5728ddc96090e2d74022f93d198e4a5eaaae223461b38a8019de0e46
+  - source: results/rescan/eclipse_noise_quiet.csv
+    sha256: 25290b3014cc8503c46425163ca264ee2b3e8b30fb3b4b35f2b0a8b0c183609c
+  - source: results/rescan/eclipse_noise_sap.csv
+    sha256: 1f98ce56bcec146abd0ee3b421c89ca83418ee74793873485589cf980af9d2f5
+  - source: results/rescan/eclipse_noise_sap_trim.csv
+    sha256: 1d4232092c3fe9e642aa32125c8094d23934e2a03a03298e92ced0dca1176fc5
+  - source: results/rescan/eclipse_noise_short.csv
+    sha256: ec971e0c3a9eb5ad75b0e28447403e99550beea3c8dd7de163906ae0f521c39d
+  - source: results/rescan/eclipses.csv
+    sha256: 67780b3f2cf316cbe62a97068312dfe5b15a9c213dce561024e8b515423ab583
+  - source: results/rescan/epoch.csv
+    sha256: 9b787c829e3bf493c0db58afb50465c4d60ae60d551158cd56d707936ef471da
+  - source: results/rescan/epoch_shift_counts.csv
+    sha256: c20b61f06b55858040faaf404100c389be790941fdf28b236cfa661e12b53515
+  - source: results/rescan/epoch_shifts.csv
+    sha256: 11d83bb87d05748e8fff8dcdadb661b49a251d72d34eadb3d4505c1262a7e7d6
+  - source: results/rescan/extra_epoch.csv
+    sha256: 89db5902d1e5f8c58d4d922668aa2e6f78d9922739e8b9dc8e928c4c7dc30e6a
+  - source: results/rescan/extra_rv_ranges.csv
+    sha256: 79404f3ca8a9c6173a4804b3543b4f153c4714629f3e2967941e3652bb3dea48
+  - source: results/rescan/extra_rv_sources.csv
+    sha256: 01b77d0e172c39ca85ff3c2dbeb6026887cf77536ba44a8591881ad9fcbc81c7
+  - source: results/rescan/extra_sb1.csv
+    sha256: 2447d927490b39eb72115a69faffcdf54c2346ca168bb15e4b8191ab0704f058
+  - source: results/rescan/flagged.csv
+    sha256: a4f8045d74c570444eda20fb47e302bfa853b3468e332ee93b56c0b1acb903dd
+  - source: results/rescan/halo.csv
+    sha256: 2fbe2ae77496af2d436d97ce5bb7fcb660e0b755084f774bb99ecaa4cc6b34b3
+  - source: results/rescan/inverted.png
+    sha256: b4644012c0d5d6a9a5bb8ce3edabb71e15e90aca8fc303fef916996c4333a489
+  - source: results/rescan/invpc_aliases.csv
+    sha256: 36dfa2fc28c64cc10efc2fdcc73ed39fd5e1020edb10be22eaf947c8a116b2f1
+  - source: results/rescan/invpc_centered.csv
+    sha256: 3616d70de137270953884c0e0c20efed87a5b2b43a84476811edba91b11dc4ad
+  - source: results/rescan/invpc_channel.csv
+    sha256: 5dab03426e494e2096fb80014e5ac81547f57532a2f61e2c654703b88a711ccb
+  - source: results/rescan/invpc_counterparts.csv
+    sha256: 9d81a964327e043d72445eef97c5af5093362f1705d95e1dbf9014c93fe75010
+  - source: results/rescan/invpc_coverage.csv
+    sha256: 3b9ef427dd0e90e5e310b0d2319197138a9717c8efbe2516d1012e80c20b89cb
+  - source: results/rescan/invpc_example.csv
+    sha256: 84409de6a916cee677e1bd5b006f828e1bc93428f700326319ba6061eab9efc8
+  - source: results/rescan/invpc_gaia.csv
+    sha256: 454de307319ac48ef524fee61d2ca630031c8d2c9a15ae2b1bfc8b577c66e7d8
+  - source: results/rescan/invpc_mass.csv
+    sha256: 8ff66e8e99d2e9e17aad76742510428e07724973efa3b6b2ef4f66f1ae158d61
+  - source: results/rescan/invpc_parity.csv
+    sha256: 0e4baa471430b6799420632de53fd8ce72ed0e057a9b486ec45c489ee69d5076
+  - source: results/rescan/invpc_pixels.csv
+    sha256: fc553bcaf8fc447d81be9ba18829cc1646c15c59ec469cce34b987ae67e43795
+  - source: results/rescan/invpc_rv_ranges.csv
+    sha256: c162c9a3c43bd20a42329dda549043562ddfbb9a847dca02877eeb576f3ea6ed
+  - source: results/rescan/invpc_rv_sources.csv
+    sha256: d2e864edb212d10a8ccf0146eff530b969eda2209fcecbb708a16771ecb4b1c4
+  - source: results/rescan/invpc_single.csv
+    sha256: 4e7013db371f201e784ce986a1cef9eea707f2d3288d853b75cb3b705fcf0d2a
+  - source: results/rescan/invpc_spectra.csv
+    sha256: cde261ae91c077b454f3c91ddc9d0a2ed31e82a68c6c4c1c5b6004990d95bfb5
+  - source: results/rescan/invpc_tides.csv
+    sha256: 39c6146de93b2098d1fccc3f37e45ce501e53818095e8e10daff0ce06d696a17
+  - source: results/rescan/invpc_velocity_grid.csv
+    sha256: 0402d36f4e384fa8ebf11e2b35eb92d60b9f7ac211b409dda3f880bbe7fbb19f
+  - source: results/rescan/invpc_visits.csv
+    sha256: 1915ae8a70e31268eaec002ccdb83ac39b4a1649242c84cbfc299d94fa460d45
+  - source: results/rescan/k2.png
+    sha256: 9edbb17ca2a580ee984f6e0b21c4b49c1aca66c9d90b64163de6ca822feaa726
+  - source: results/rescan/k2_context.csv
+    sha256: 21eeaa50870165f9d8ab7055350a2493aba0dd557bef42a7d485b916b3813fd2
+  - source: results/rescan/k2fp_aliases.csv
+    sha256: cfbac23590353284486258300c43515b0864cf1a3e68dcd64d1b44954f7a0a6d
+  - source: results/rescan/k2fp_pixels.csv
+    sha256: a14f7ea7a4ed2c8ea11c2d9b9c8165f1c35871fc68c9875d53c93659bcf6ab8d
+  - source: results/rescan/lens.png
+    sha256: ae1a91b243525739055a819246b0c07b9f65972b3b51ab7aa57751ad8c91fb09
+  - source: results/rescan/lens_aligned.csv
+    sha256: c0bb4ef3da27545e399dde4416a17a2df90d9c0691601ee9f1b4c3998029e9ac
+  - source: results/rescan/lens_coverage.csv
+    sha256: b84f80d68cf53e3159b0d855e87cadb3f36a0c852f9b6c54b08f3f1a50ccad52
+  - source: results/rescan/lens_dip_pixels.csv
+    sha256: 8da802a07e62b76399011dbf553b906839d816a2fe3b5f758266a1bcd6874345
+  - source: results/rescan/lens_dips.csv
+    sha256: 9e2c6a089414515be399b8025e7541cb3b71b26f5175a5e5597d4494795183ce
+  - source: results/rescan/lens_gaia_g.csv
+    sha256: 2c7b911ec70fac8cca2dcb701db062bc8b653b7e7677115268fc42cfb1ee69ff
+  - source: results/rescan/lens_injections.csv
+    sha256: 30fe5c2bb43363bb3930c8598261fc4e32edaabdbf44b2f59093f1376cdbe855
+  - source: results/rescan/lens_mixing.csv
+    sha256: 1203b4965853f15554b15fe19f376f708a70f04e7c114648f13a27e1b3b34e05
+  - source: results/rescan/lens_numerics.csv
+    sha256: 9f1d4ab08f26fc94bd6764646b6d16c9d4328db052c4f42d7cb40673409653fe
+  - source: results/rescan/lens_pixels.csv
+    sha256: ab4da82e0b2ced448e1a49c8be1fa8dec98fbd8431b65a8a3a1664ccf36d7f25
+  - source: results/rescan/lens_posterior.csv
+    sha256: ccc4f9e27ffb9ac92683d9f62b75f23b4c158e5fe9d95422122326b45156f09c
+  - source: results/rescan/lens_precision.csv
+    sha256: f4ee75543dd119006120368127f6a6773b4f50d0f1a14b1c538c8eccae643a90
+  - source: results/rescan/lens_primary.csv
+    sha256: 3f75b091a927e130846266103fd1bbe62b5718e2dd83770562a8b53e640e8b97
+  - source: results/rescan/lens_rear.csv
+    sha256: 88c69f3589fbbf68cd77de6395f4e8bf64c08b847dcf39c4ed3a286b9564f76c
+  - source: results/rescan/lens_rv_forecast.csv
+    sha256: 04854a0c0c8664559c5259612ca547b028a1eca552b1e83e34137967bfe844f0
+  - source: results/rescan/lens_sensitivity.csv
+    sha256: 8a074c3a55bc5ebc61ad2b0e869054da67580bf736a77fe9900e45400ec0feba
+  - source: results/rescan/lens_spectra.csv
+    sha256: e08780d7f86f26561d7ae7cca4f10239b925004711e7aa9b030b6ce8d72a6028
+  - source: results/rescan/lens_tess.csv
+    sha256: 6ad45bf1b127dfe1f97e2043c17f0c6175c28d3a181449244a57bb2e979332c3
+  - source: results/rescan/lens_velocity.csv
+    sha256: 958b6f6c15c89d39862cc76bde9e0cb9b5cdc1913b37ab904a948c6ec7425e71
+  - source: results/rescan/lens_windows.csv
+    sha256: 7373595e6703d2308db5a2b76dbe311a7eba66efaae8df524ae6dd8250649b3e
+  - source: results/rescan/locked.csv
+    sha256: 8d3f507e5fb4936d6a96f53424c57914e4e83acacf682b7c685973257fabfe96
+  - source: results/rescan/margin_epoch.csv
+    sha256: e09229275d517780edd620dba13745699068e4e870cef01896f26253a95b6702
+  - source: results/rescan/margin_noise.csv
+    sha256: d1360a7e8387064d5d1c0c4f20345dc7301a2e1a842e3e4aa09e740513c50d36
+  - source: results/rescan/margin_pixels.csv
+    sha256: b266c3849bb99e675e7f0103b44f8cc1db21e39e482a6d6bb2c6139afb18b720
+  - source: results/rescan/margin_returns.csv
+    sha256: 5c8b331bbb2997e6530e4841b042883ce139b12794aab05190d4ed41f00d4895
+  - source: results/rescan/margin_rv_ranges.csv
+    sha256: 87280a51be5de1372925771f7bcd8605cbe9bc7ebf743389bf3f33d74120ab79
+  - source: results/rescan/margin_rv_sources.csv
+    sha256: 969f1c375d5586c010601485976f91ae0392cec6f9242233bbe5fb57d3313dd9
+  - source: results/rescan/margin_sb1.csv
+    sha256: 82e0ae5ab568c9d7e8cec153fcba898bc63f12edca273a8f5e9fab0158daeef2
+  - source: results/rescan/mass.png
+    sha256: 62ec1de2035436c96022a260b08d546a360b53cc598e8187ca65e7dd6827368c
+  - source: results/rescan/mass_bounds.csv
+    sha256: d04c17148f027a888190519a415bd091f3173ff8762dbcd2f9f2b9501fdf26b5
+  - source: results/rescan/movers.csv
+    sha256: c274c20613acb70116ebf8b9c896817b7dd16b754757850a327062cd120fee63
+  - source: results/rescan/other_seeds.csv
+    sha256: c66e36dca7cfc1c4538ef0a492d708535952c9f3d03b742874f19fe40443080a
+  - source: results/rescan/passages.csv
+    sha256: fa49d9c841de16c44ffab36bbf8f97461e0efe35e1d1e9ee0e50814262b163a6
+  - source: results/rescan/peers.csv.gz
+    sha256: 179e9a1516e85ce370d9cf0fe6ce1f8ffb1f29cde65458a1a4804cf79c73eb61
+  - source: results/rescan/phases.png
+    sha256: 9f45a9fe1dcf159c2430fd7aac6d5e56b9816ca010cccbb3c9dd734fad490b97
+  - source: results/rescan/physical.csv
+    sha256: d29078fa184c498dc747e15c1085bb6cb2571b5ead0736e4fe061b2e304c7d33
+  - source: results/rescan/pixels.csv
+    sha256: 795260010c01682ce8bc5a7f18e10a71fdafa9b2fe7bb00d655261808c577463
+  - source: results/rescan/prf.csv
+    sha256: 1c1c1398d4edd82e370feeb9618ee9603b99c1a099e264d166f68eae48a574e1
+  - source: results/rescan/q9.csv
+    sha256: 0d10989f2001ad238cd3bf82df610e1c085976852ce7b852d8081b70e6884e75
+  - source: results/rescan/recurrence.csv
+    sha256: 655d9f84ce700540b7e0d4f21b9ff469dd4d8015a443555f83ff82df1178be9d
+  - source: results/rescan/recurrence_periods.csv
+    sha256: 5810f20ed72f8627cf91d9e6f52dc2a7bb80e055d6ae647646d5439d78f6c90d
+  - source: results/rescan/rednoise.csv
+    sha256: 7e9655454156302356728fd9e8d195dd5200cfa64880ba0dfabc0f65c5a98e17
+  - source: results/rescan/repeat_images.csv
+    sha256: da327c3caee2b18bb445100f282b24900556b9613e4b0e399d697926e8edcd2e
+  - source: results/rescan/repeat_tess.csv
+    sha256: f402209153dd7cf5972f24384de6567b271560a99a897af0f9b6f31e295d8f39
+  - source: results/rescan/rolling_peers.csv
+    sha256: 98739c8d3dc6ed64ecb9244f69c55083b1bd56aa6807c1fc091ffcb977b6179e
+  - source: results/rescan/rolling_pixels.csv
+    sha256: ff9ac713e740f1a13c4f9750aa3cae58933b3402d870044bf4bf79a55bba3493
+  - source: results/rescan/rv_ranges.csv
+    sha256: 4f9bd22a76c01f54657f65efa5e7988a2e5f734eb36e23f1b6b24cc9a5d165ef
+  - source: results/rescan/rv_sources.csv
+    sha256: 52c116e59975e44853b50266cddb7aa8d1ab1b7dc0b4e7ea733fb68ade5651ad
+  - source: results/rescan/sb1.csv
+    sha256: e3b6f2ba3f9911792415fe29700d6454cdf817c6003aac47e57aad717eb63ce7
+  - source: results/rescan/sb1_followup.csv
+    sha256: 67562cd56aa907ed80c8f9a49b7a1e70c6f08732c2a097d0118167a703f02788
+  - source: results/rescan/sb1_sky.csv
+    sha256: 9c6f68386c6e9944626b6399f3c109b49a917e2876a8a5f9b581d7544ea94cb0
+  - source: results/rescan/seasons.csv
+    sha256: 6740cbe2bfff3fcacf95544c2d26ced983748e7519eaf830df606648682c708e
+  - source: results/rescan/sector75.csv
+    sha256: 43b2293b06894251b43b3250d8d3dcd58f45d05315e34dd316db06a7ac0e9a14
+  - source: results/rescan/short_tracks.csv
+    sha256: 39895365c132dbef6f304660217b27094a0742e61274ee7608d556fdedcf0add
+  - source: results/rescan/signals.png
+    sha256: 64be0c73307d8978e5c1f5679af2b9b1ad2d3a6a0f49b8eeb81b40c5f1e9b9d3
+  - source: results/rescan/sky_motion.png
+    sha256: b7354287960dad0ebcabe0626af2a97e007e43dea237ced8c638c7dbc87453a9
+  - source: results/rescan/spectra.csv
+    sha256: 163d588f9ae29700d198615b54f3e0e436b553a00c2267cd9e8c391b0bb386f4
+  - source: results/rescan/stack.csv
+    sha256: 5d427c34117e94bb222cf945e7807ca6ef3a7785d2f0a10872afb049603647d1
+  - source: results/rescan/stack_aliases.csv
+    sha256: 40f4e3f3ed079fd55aaf4f81fe3cbfbdb413d732695e9bc29e43b796a9394403
+  - source: results/rescan/stack_epoch.csv
+    sha256: 9016b1a5ddd5f791b332c7f585feefd0f4d3e9e21bdefc40d1b41983fea44fc5
+  - source: results/rescan/stack_rv_ranges.csv
+    sha256: b26ea707458cd2a0aa87f4903263694201f666e70ef8223a42016e98a3970f16
+  - source: results/rescan/stack_rv_sources.csv
+    sha256: 828bd6db2c7adceb32519cbe1eb4c6a23745ce51660a2b6a3a825790fde8c18b
+  - source: results/rescan/stack_sb1.csv
+    sha256: 000298a6cb2f2442d11338f0a6100403630d39f19b3e6b674b6a6c899c3e4471
+  - source: results/rescan/stack_visits.csv
+    sha256: a737540844472cedfe4b07610daf1b864fc0a271f93edf53be786bf3ad769687
+  - source: results/rescan/track_points.csv
+    sha256: 104bf97b691bafdff935088e5c0263dc9ec7ce6d80c28f6e83671b55b76b5218
+  - source: results/rescan/tracks.csv
+    sha256: a77c2c7b99110d7b6adde679431cd873d5eefe8d5da1921d6f18e5cd34a2f027
+  - source: results/rescan/transit_masks.csv
+    sha256: 9ccff0f5df2b346e37d7e3797c27051926aecb4b65e49eda34db015c8bfe6c89
+  - source: results/rescan/velocity_grid.csv
+    sha256: 29dfb4eb799b8a74f4b922c3b6918d8bb29db2d4ebd9a8bd59e7e084c8e19818
+  - source: results/rescan/visits.csv
+    sha256: 190a2e51a30ff4b2b315a7bc866ccfa090210e101fc8a9a06758fd0fe7824f1b
+  - source: mceg/joint-release.json
+    sha256: 4944855332b6fdf09489ff4d9dfee7ff160a302182b582a5bdb5a6b1dcaee30a
+  - source: mceg/koi6157-release.json
+    sha256: f1ec8de0bd448321a11db58478f44b4c59d24802bb13ed682608e84a17d8955b
+  - source: results/joint/provenance.json
+    sha256: 1799d77a9dc651e91e7996f3345326f966ccec8d4505d06c59367466cf3d645c
+  - source: results/joint/posterior.csv
+    sha256: d212e16670fc9cd633d13935b768ffd9ab5874af6b5c82a9f278b0f2a57ee196
+  - source: results/2161250/README.md
+    sha256: 99c2fbcad8ab03eba4c5ccd7c427665108d6b28a443fd87fe58424d841a4fb1c
+  provenance:
+    role: primary
+    location: results/rescan/review.csv
+    inspection: inspected
+    note: Checked timing including the SkyDex value, fitted Kepler-only profiles, examined correlated noise,
+      channel dependence, individual and stacked images, grazing-pulse contrasts, wheel desaturation and
+      crosstalk, JPL motion comparisons, velocity signs and stability of the eclipse calculation.
+assessments:
+- id: search_review
+  kind: evidence_support
+  origin: reviewed
+  subject: rescan
+  context: search
+  claim: search
+  claim_revision: '1'
+  method:
+    id: search_test
+    revision: '1'
+    description: Compare checksums and retained samples, replay both signs, reconcile the orbit and supplemental
+      samples and count the controls.
+  evidence:
+  - search_checks
+  status: supported
+  reasons:
+  - The census contains 15596 Kepler stars and 24451 K2 stars. The main searches jointly cover 15596 and
+    24305 respectively. Separate tests with relaxed rolling-band flags, alternative reductions and Campaign
+    9 pixels reach all 24451 K2 stars with varying sensitivity. Separately all 250 K2 FP or refuted hosts
+    have a test, including an extraction of EPIC 207517400 from another Campaign 0 stamp. The extra search
+    finds 976 and 533 isolated rises, of which 745 and 193 have no original trigger.
+- id: sensitivity_review
+  kind: evidence_support
+  origin: reviewed
+  subject: rescan
+  context: sensitivity
+  claim: sensitivity
+  claim_revision: '1'
+  method:
+    id: sensitivity_test
+    revision: '1'
+    description: Replay all 15300 injection trials, verify original detection and support flags, count the
+      union, resample targets and match trigger budgets.
+  evidence:
+  - sensitivity_checks
+  status: supported
+  reasons:
+  - At 1000 ppm the initial counts increase from 913 to 1117 of 1367 Kepler windows and from 270 to 458 of
+    757 K2 windows. Adding isolated pulses to original supported detections gives 903 to 913 and 90 to 134.
+    Morphology alone at equal positive counts recovers 758 and 75.
+- id: origin_review
+  kind: evidence_support
+  origin: reviewed
+  subject: rescan
+  context: origin
+  claim: origin
+  claim_revision: '1'
+  method:
+    id: origin_test
+    revision: '1'
+    description: Compare positive and negative events, phase shifts, transit masks, individual images, motion,
+      alternate reductions and continuous epoch fits. Test the physical models and compare the Q8 timing
+      to SkyDex.
+  evidence:
+  - search_checks
+  - sensitivity_checks
+  - origin_checks
+  status: unknown
+  reasons:
+  - KIC 2161250 has one pulse and a compatible Gaia fit. The measured time costs 0.77 in chi squared. Two
+    shifted times have smaller costs. The conditional median period is 1239 d and the companion mass is 0.506
+    solar masses. The joint median is BKJD 797.48108, 4.44 minutes after SkyDex. Its reported 797.478 lies
+    inside our central 68 percent interval of 797.46717 to 797.49381 and all ten sensitivity intervals. The
+    SkyDex time also falls inside all four Kepler-only 95 percent intervals. It lies just outside the two
+    narrower 68 percent intervals from a box template. Both studies use the same Kepler observations. Transit
+    masks on 3222 visits leave the KIC 7190639 windows intact and suppress several apparent pulses. The 148
+    phase scans recover the known KOI-3278 eclipse. All 157 signals with only spectroscopic orbital seeds
+    received joint position and velocity checks. On KIC 9632829 the standard odd minus even difference is
+    48 plus or minus 40 ppm. Neither this comparison nor the circular mass fits resolve the companion type.
+    The additional K2 signals have weak or conflicting evidence. No new system is confirmed.
+follow_ups:
+- id: test_orbit
+  target_kind: assessment
+  target: origin_review
+  action: Check the KIC 2161250 phase window or a new radial velocity series.
+  completion: Compare a new passage or independently measured velocity change with the conditional prediction.

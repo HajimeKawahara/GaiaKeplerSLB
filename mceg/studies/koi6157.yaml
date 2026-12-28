@@ -1,0 +1,79 @@
+format: mceg-study-v1
+id: gaia_kepler_koi6157
+question: Does the 98.1 d dip in KOI-6157.01 affect the interpretation of the 611.6 d pulses in KIC 7190639?
+answer: The shallow fold is compatible with the catalogue false positive decision. The conditional long-period
+  solution is insensitive to masking those times. Both physical identifications remain open.
+contributions:
+- actor: human
+  summary: Identified KOI-6157.01 as a possible 98 d dimming signal and asked what it means for KIC 7190639.
+- actor: ai
+  kind: test_design
+  summary: Distinguished the two original Kepler detections and tested selection effects and possible eclipse
+    overlap.
+  mceg_basis:
+  - mceg/contracts/joint.yaml, orbit@1, fit_review supplies the earlier pulse and rear conjunction solution.
+- actor: ai
+  kind: analysis
+  summary: Measured individual windows, checked detector controls and sign patterns, and recalculated the
+    eclipse likelihood with the KOI windows excluded.
+goals:
+- id: signal
+  revision: '1'
+  protocol: koi6157/README.md
+  protocol_sha256: 0f856e63c0b1c4a01fac7994e70775d626a1971431a83507d905d0c31f05af54
+  scope: Kepler long-cadence photometry at the KOI times and sign-reversed period searches.
+  completion: Measure fixed dips in several reductions, compare searched maxima and verify the sign enumeration
+    independently.
+  disposition: answered
+  answer: The fixed depth is 153 ± 31 ppm across 14 usable windows. Searching both durations produces an equally
+    strong or stronger peak in 60231 of 262144 sign patterns.
+  selection:
+    contract: mceg/contracts/koi6157.yaml
+    claim: signal@1
+    subject: kic7190639
+    context: signal
+    assessment: signal_review
+    reason: Compared the supplemental input and flags, individual fits and the independent count over all
+      quarter signs.
+- id: orbit
+  revision: '1'
+  protocol: koi6157/README.md
+  protocol_sha256: 0f856e63c0b1c4a01fac7994e70775d626a1971431a83507d905d0c31f05af54
+  scope: The 611 d conditional joint mode and its relation to the KOI timings.
+  completion: Count conjunction overlaps, repeat the rear likelihood without the KOI events and fit the archived
+    611 d template with a positive pulse.
+  disposition: answered
+  answer: The nearest KOI windows are 13.38 d late and 9.59 d early. The mask removes 124 eclipse samples
+    and zero pulse samples. The period median changes by 0.045 s.
+  selection:
+    contract: mceg/contracts/koi6157.yaml
+    claim: orbit@1
+    subject: kic7190639
+    context: orbit
+    assessment: orbit_review
+    reason: Compared the recovered log ratio to the joint release. Checked both rear windows and the Q15 dependence
+      of the leading dip.
+- id: origin
+  revision: '1'
+  protocol: koi6157/README.md
+  protocol_sha256: 0f856e63c0b1c4a01fac7994e70775d626a1971431a83507d905d0c31f05af54
+  scope: Physical interpretation of the 98 d dip.
+  completion: Inspect the catalogue diagnostics, localization, duration, Gaia residuals and independent TESS
+    coverage.
+  disposition: inconclusive
+  answer: The 98 d signal remains a false positive in the catalogue. A noise peak is plausible. Neither the
+    sky location nor the independent data establish another body.
+  selection:
+    contract: mceg/contracts/koi6157.yaml
+    claim: origin@1
+    subject: kic7190639
+    context: origin
+    assessment: origin_review
+    reason: Checked both rendered pages, the PRF offsets and injection scale, the comparison stars and the
+      actual TESS timing and noise.
+  comparison: Compared the two NASA detections, nearby sources, phase controls, Gaia and TESS.
+  sensitivity: Depth depends on baseline length. The original 611 d dip weakens in a simultaneous fit. Removing
+    the three pulses leaves the 98 d depth unchanged to 0.03 ppm.
+  alternatives: A selected fluctuation, intrinsic variability, a blend or another transiting object could
+    produce shallow dimming.
+  reconsider_when: Independent high-precision photometry resolves repeated short dips at the predicted times.

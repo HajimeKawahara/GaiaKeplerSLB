@@ -1,0 +1,15 @@
+url,sha256
+https://raw.githubusercontent.com/nasa/kepler-robovetter/0266fad7a1ce50be01ff8e08d805c098b53fcd82/kplr_dr25_sup_robovetter_input.tar.gz,9cd4a5e2d0301a4cf66063fd465e5f90bd87af0a992d2b566aeee18700075a24
+https://raw.githubusercontent.com/nasa/kepler-robovetter/0266fad7a1ce50be01ff8e08d805c098b53fcd82/kplr_dr25_sup_robovetter_output.txt,93a1337cc6c34283991b09147f10e4b887914901c6966855c55c4e2b37d77723
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+cumulative+where+kepid%3D7190639&format=csv,afcb1769e60592eb17877eb6d6d4cad036c39f887defb02868538ce388cb0e76
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+q1_q16_koi+where+kepid%3D7190639&format=csv,db25b17da23143b707eb0ac4e2f368325c41f8cd7ae1dc47e57a34063f6710ce
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+q1_q17_dr25_sup_koi+where+kepid%3D7190639&format=csv,c9e51b995d7465f065c0f51416db57598c947d0d2d792db34aa4b151582abbd4
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+q1_q17_dr24_tce+where+kepid%3D7190639&format=csv,ed1d6952fb50da5cc9e5cd78c7eca0b44d6aaef613c1f18aee2a1953e8674d15
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+q1_q17_dr25_tce+where+kepid%3D7190639&format=csv,ed1d6952fb50da5cc9e5cd78c7eca0b44d6aaef613c1f18aee2a1953e8674d15
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+%2A+from+keplertimeseries+where+star_id%3D7190639&format=csv,275aa1b74254409cf21926cf24933d782afb994341e28233565265d47df6ba58
+https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KeplerDV/000/865/72/kplr007190639_q1_q16_tce_01_dvt_lc.tbl,30ec7e57392a211779a7c38a7a7cc053daaaceb59cefa4bd7d6eeaf757d399b7
+https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KeplerDV/000/865/72/kplr007190639_q1_q16_tce_02_dvt_lc.tbl,80e69e5550d8db4636cc3b41b73eca51faed601dac0e83a97301bc132005ab27
+https://exoplanetarchive.ipac.caltech.edu/data/KeplerData/007/007190/007190639/dv/kplr007190639-001-20130826182306_dvs.pdf,7a65f13b1f4c531b8a2d88dd3646ee3399a08f02a6e5d2d190f82587cbc840bb
+https://exoplanetarchive.ipac.caltech.edu/data/KeplerData/007/007190/007190639/dv/kplr007190639-002-20130826182306_dvs.pdf,28fd884c1187b2ce85ca65c274be6229846f6437c61d93a4c2514146a6b2c02e
+https://exoplanetarchive.ipac.caltech.edu/data/KeplerData/007/007190/007190639/dv/kplr007190639-20130815195353_dvr.pdf,154325f98ac68d3e94470cd667914af8adbfd4c3e391e01f60778191b8627161
+https://archive.stsci.edu/pub/kepler/lightcurves/0071/007190639/kplr007190639_lc_Q111111111111111111.tar,dc3c5cfc4963540105d1fe9a08f31a2d163b94a0ba6fa9c4f3f9ddbde072f8ab

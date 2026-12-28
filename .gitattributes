@@ -1,7 +1,11 @@
-# Preserve exact bytes for the two MCEG studies on every platform.
+# Preserve exact bytes for the MCEG studies on every platform.
 /README.md -text
 /joint/** -text
 /slb/** -text
+/koi6157/** -text
+/koifp/** -text
+/rescan/** -text
+/kic2161250/** -text
 /mceg/** -text
 /results/** -text
 *.gz binary

@@ -1,0 +1,14 @@
+{
+  "epochs": 14,
+  "step_arcsec": 0.2,
+  "extent_arcsec": 8.0,
+  "depth_ppm": 145.23581767736485,
+  "noise_ppm": 38.46566396171119,
+  "east_arcsec": -0.5999999999999996,
+  "north_arcsec": 0.20000000000000107,
+  "offset_arcsec": 0.6324555320336759,
+  "injections": 1023,
+  "q95_arcsec": 2.340084059723344,
+  "edge": 9,
+  "tail": 0.4765625
+}

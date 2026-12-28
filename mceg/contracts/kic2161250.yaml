@@ -1,0 +1,425 @@
+schema_version: '0.6'
+model:
+  id: gaiakeplerslb.kic2161250
+  name: KIC 2161250 in the updated Kepler search
+  description: Two-source photometry, Gaia epoch checks, secondary-dip simulations, conditional compact-lens
+    models and velocity forecasts.
+  implementation: &id001
+    repository: local:GaiaKeplerSLB
+    revision: kic2161250-20261228
+    entry_points:
+    - kic2161250/followup.py
+    - kic2161250/shadow.py
+    - kic2161250/stellar.py
+    - kic2161250/summary.py
+    - kic2161250/figures.py
+    - kic2161250/checks.py
+subjects:
+- id: kic2161250
+  implementation: *id001
+  selected_files:
+    joint/al.py: b1e5e5439dbe87a6791428f353ec3e2e721b7ab0733925a00a1c9545a826e2d4
+    joint/alternate.py: 19e964872fea052a536842987f0b6657c61adf10c29e8853a9a3d3c033ce41bc
+    joint/ancillary.py: 94708bdb9fdac72c00ce354d2edeeb8cfffea311583e8e5b28ca30f441863773
+    joint/centroid.py: 39ef3d51fbd51d772e6666bf376cd4bb378dab588375ba91e68d8d93ec337d30
+    joint/combine.py: 02735d871b02de060717cfdc3b508c79408c6e02b30ed7ba8f28bf5023e8b87f
+    joint/diagnostics.py: 837045024880d72cec51e83007e1504320a504338567a0432daee8157a1fc9ff
+    joint/eclipse.py: d3f64d3f51f6f4a42672b8136ae451b4bb37f73f434226c198024f10d290f57d
+    joint/inputs.py: 4fcd17698dbe90225ef2129a1f765737fdd52b0514e4de0d590e1cac5bef2152
+    joint/masks.py: f919dafda3d4ac1d4c68d2615047052d088f02aee7d1afe45a30f2a9b3bc9b35
+    joint/measurements.py: 6680b3f02735cc3f55b677df0002d0e768bba48cb4f94df1d4f86148728a7955
+    joint/model.py: 82651b687ce5d88bae13996b5034018e8d1b0f1448ee34634c00ad625e11c0a4
+    joint/orbit.cpp: 7d85825795d228ea2a9326cd05b6dbc5164fb1b8328d710d4c3017f1737ec0ca
+    joint/physical.py: a60e9730fc55d5e20a973dc1755d72d80e9b7d138180dad12fa3dd43607c8f37
+    joint/posterior.py: 61bfe61de750d1fa8988198c5f298e54a8580031cb2c51105a5566044e75d07e
+    joint/primary.py: 2446fcc798bbdaddd640b57138f5ff33f0b41fd9b71c242199525ead850c9cbb
+    joint/refine.py: 18fbe5dcb7d21d53c18f66ba9cfc579a7cab42844cfc16f983287b1258c225a2
+    joint/rv_checks.py: 9d6e1e1fb629d748429e3b51caeff0b7ee203ad1aa3d97e0889681f474696060
+    joint/sample.py: e730688df41f139db9191f59c6541f648780d29855e3c325ddf4c1e5de6f719c
+    joint/spectra.py: 83921b4f83633e0b940adb3f24e60a3bd53581006bf7e30bd5bff6e03b933504
+    joint/uv.py: a20bb59f006afe76386b2620ce9a6202a6616990f4ace54bdd7a9d844a16a469
+    joint/verify.py: a51fa5bb8b8ffdc7450c5b1157f3e57f971a56755d6d19f6c71e190fbeefa4dd
+    joint/weights.cpp: 62cc28286392620a43205ce8ed0d0fe24ba63190d6164a925c8060a3610a0a2c
+    kic2161250/checks.py: d190d052225a097b767baec162fa0f51ed39110c6a69546dd88d82a920299063
+    kic2161250/figures.py: 2bd043ab4bfb7be2230237afeaa79496c3e3d931049f4518a67c024d61f097e8
+    kic2161250/followup.py: f8094d0bf1cec2b21f48bf0497a8abb18fa5c09ff99d32cb3cb037ed6c786fee
+    kic2161250/shadow.py: 6efd846af4623ed7988f19e6affac5d4d22ad8cc77b6bb8b9629c65a8ae41a13
+    kic2161250/stellar.py: 54fa7791cfe3f975651d5321e6ae40d73770e048d130b70bdfccc598ba6ef128
+    kic2161250/summary.py: 5d3a1700a95b65ce043d50b6ee467a8634e69e97f748f5756c1940ff5dbe5c63
+    koifp/contacts.py: f07de2a384f8dcf33af28113f0b93a31db6fd884c859002300b3963f4be0a9f6
+    koifp/inputs.py: 1f14859483e316c37928fe0da11d7c3cb1211d3c429fe081482e6305dca96bbd
+    koifp/light.py: 17bced68abdbc57ecefff8e4d7dc1cc01b8cd43c3e24752e33897111cfb7dabb
+    koifp/morph.py: 150bc596395e8e7c9c677453c8181564dfe8d961400e4bdff4737fb290b539f7
+    koifp/profile.py: 02217e237a62228931170b98112ba7c70445d22c6a938db480f37ccee507ef8d
+    koifp/rescue.py: 03f042b2aa983ca74488c5c71af6c763f5d0d74839aefb345de8d1a2a3bcc6bb
+    koifp/scan.py: 6442f57549fb9dfdd8ddeb7ee3ab835cf4021dd81f90be92e2ca96ab7c36d89a
+    koifp/vet.py: dc15fd0eea3b0d367bae92197a2b2e1800ecaef8bcb38b5bcb259477ff42ed6c
+    rescan/lens.py: 9cadbe1bb33045b226587d64e393e3d669fe4f8e7e06c8317a725907c3dcce1a
+    rescan/search.py: 82628034abe73ea146ec3052bc59c3ba45c721b5064f2de05a675696ecf5fccc
+    slb/archive.py: c09c9141f0ca71856ced3a0b98a4b3c88413939b6828e42e229da1471c3c0646
+    slb/astrometry.py: ab04dc16fd34735142464064ae38f39b11fc622c21b3aaf980be06b696e590a1
+    slb/catalog.py: 2a69c28368221a3259a9a2f0d1b8d8f39921b4f4f6d43dbea720de107f3cd002
+    slb/controls.py: 02a8d90319fb193d2ad069c4760eab8d40148e6b882c398113fd9bc24b765599
+    slb/examples.py: 944331f980b5fb9b7e41aa41b43ec6098dc728c3b3295e0ca32ae1cce8d851b7
+    slb/inventory.py: a7c8736a7caf360df9976682549e9a2f5e130c1f93b8da9edb360ff3a0866159
+    slb/motion.py: 263d02c8f552f0470e2fcadaec2f24c17af34486eeff8abbb64616d90615cca2
+    slb/orbits.py: 08ed94c3b21b630edb7024c9c3535994bb4de3330afeeb67ba68d24c8871d39b
+    slb/pixels.py: 7043c56df169d19bd7e4e3af5f57e9b024e22fdf5945204e70e28c8e64c67468
+    slb/pulse.py: ec096905bcc5cf94e2f48c729fe1b32a85aa049839d8caaccdfd9fc09e3581ab
+    slb/scene.py: 08b4a25bfcc1acd021eb69f19c5ed271a3272e2e8c3623e1650c811db77fd3ff
+    slb/survey.py: afbd9933ff88cf607b1405a4e11aa489805280f6ec9a7b9ce8662a30f8a11e22
+    slb/timing.py: 449316826218b3c8d08ac3c1910b51e1d907ceac498eb9097113bf4fa8a9a412
+    slb/visits.py: 33dd3bb89a6c10eb76f5668208441eac16a115280284aaa712b363c9fab32a39
+contexts:
+- id: localization
+  scope: Compare the four requested objects with v0.0.1 and evaluate the source and orbit of the additional
+    Q8 pulse.
+- id: sensitivity
+  scope: Evaluate the dependence of the compact companion fit and Q14 interpretation on explicit model assumptions.
+- id: origin
+  scope: Decide whether KIC 2161250 is a confirmed self-lensing white dwarf binary.
+assumptions:
+- statement: The PRFs at registered Gaia positions are appropriate for the Q8 difference image. Group deletion
+    tests a local solution.
+  evidence:
+  - localization_checks
+- statement: The adopted stellar grid, atmospheric flux tables and local Kepler noise model are adequate for
+    conditional tests.
+  evidence:
+  - sensitivity_checks
+- statement: A dark compact object crossing the star could produce the observed event. The archive records cover
+    the tested epochs.
+  evidence:
+  - origin_checks
+limitations:
+- statement: The pulse was selected retrospectively. Controls overlap. One pixel is especially informative.
+    Closer unresolved light sources remain possible.
+  evidence:
+  - localization_checks
+- statement: The mass and radius depend on stellar evolution, impact, the dark flux limit and priors. The null
+    simulations condition on the estimated noise. The Q14 windows and the different reductions share data.
+  evidence:
+  - sensitivity_checks
+- statement: There is no valid per-transit RV in the archive, only one Kepler brightening and a tentative secondary.
+    A compatible orbit cannot by itself identify a lens.
+  evidence:
+  - origin_checks
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: KIC 2161250, Q8 long cadence, Gaia DR4 epoch data and the local orbital mode.
+  conditions:
+  - Primary time near BKJD 797.48
+  - Both cataloged stars retained in the pixel test
+  - Single-primary MIST grid with shared parallax
+  evidence:
+  - localization_checks
+  - sensitivity_checks
+claims:
+- id: localization
+  revision: '1'
+  kind: numerical_verification
+  scope: Compare the four requested objects with v0.0.1 and evaluate the source and orbit of the additional
+    Q8 pulse.
+  statement: The update adds KIC 2161250 to the three earlier candidates. The target coefficient stays positive
+    at empirical 95 percent in 19 of 20 single-pixel omissions. The Q8-constrained fit costs less than one in
+    minus twice the CCD log likelihood.
+- id: sensitivity
+  revision: '1'
+  kind: numerical_verification
+  scope: Evaluate the dependence of the compact companion fit and Q14 interpretation on explicit model assumptions.
+  statement: A free dark radius gives a 95 percent upper limit below 0.06 solar radii with either radius or
+    area weighting. All five secondary scans select the same Q14 region and the modeled noise sometimes reaches
+    its score.
+- id: origin
+  revision: '1'
+  kind: physical_validation
+  scope: Decide whether KIC 2161250 is a confirmed self-lensing white dwarf binary.
+  statement: The Kepler Q8 signal is produced by self-lensing from a white dwarf in the measured Gaia orbit.
+evidence:
+- id: localization_checks
+  kind: numerical_test
+  subject: kic2161250
+  context: localization
+  scope: Compare the four requested objects with v0.0.1 and evaluate the source and orbit of the additional
+    Q8 pulse.
+  summary: KIC 2161250 was searched but omitted from the original candidate list. Its center is 4.44 minutes
+    later than SkyDex. The two-source fit gives 1791 ppm on the target and 320 ppm on the neighbor. One pixel
+    accounts for much of the separation. The timed orbit costs 0.58 relative to the free fit. Dropping individual
+    scan groups gives periods between 1225 and 1245 days.
+  sources:
+  - results/2161250/comparison.csv
+  - results/2161250/association.csv
+  - results/2161250/difference.csv
+  - results/2161250/two_sources.csv
+  - results/2161250/pixel_controls.csv
+  - results/2161250/astrometry.csv
+  - mceg/joint-release.json
+  - mceg/koifp-release.json
+  - results/joint/posterior.csv
+  - results/2161250/README.md
+  - results/koifp/q8_grid.csv
+  - results/rescan/lens_aligned.csv
+  - results/joint/5015667.npz
+  - results/joint/7190639.npz
+  - results/joint/4751561.npz
+  artifacts:
+  - source: results/2161250/comparison.csv
+    sha256: a24de84ef56eacb5667f1719e1ac3c3071eb440c7767418e638a9fffb54124c6
+  - source: results/2161250/association.csv
+    sha256: 7f8c14cf35cba26841010e55aa621c5f91d3f21955d5fc7149b3b1e641733d17
+  - source: results/2161250/difference.csv
+    sha256: 2396770953ebc1999c48d403ae023b47e384cfff277bbc74b3d7126990df016a
+  - source: results/2161250/two_sources.csv
+    sha256: d8a74166a6ff498dff9e13bb78aeda85e4577446a54b9d17b16ce017d40b9477
+  - source: results/2161250/pixel_controls.csv
+    sha256: de0937bef78d8177c718edfc4df45bf4b8a3f9e37c9c88112971f6af460b1bf9
+  - source: results/2161250/astrometry.csv
+    sha256: 88e6c68be798be0f7ca5cedba88b3635a0354981834893a7d4f8894b63208fd3
+  - source: mceg/joint-release.json
+    sha256: 4944855332b6fdf09489ff4d9dfee7ff160a302182b582a5bdb5a6b1dcaee30a
+  - source: mceg/koifp-release.json
+    sha256: 4d45228b3ba98937bc6eebd65ab2a9179fa99d5c1ce916cab60792a9184c0b79
+  - source: results/joint/posterior.csv
+    sha256: d212e16670fc9cd633d13935b768ffd9ab5874af6b5c82a9f278b0f2a57ee196
+  - source: results/2161250/README.md
+    sha256: 99c2fbcad8ab03eba4c5ccd7c427665108d6b28a443fd87fe58424d841a4fb1c
+  - source: results/koifp/q8_grid.csv
+    sha256: 05e1c3bf135536aaf8cc2fcd7d6c73cba5170e451333edea2b7330dcf89be7c4
+  - source: results/rescan/lens_aligned.csv
+    sha256: c0bb4ef3da27545e399dde4416a17a2df90d9c0691601ee9f1b4c3998029e9ac
+  - source: results/joint/5015667.npz
+    sha256: c7b7d91db90e9e150f645d35280a1b6aac07b50242cd47e16efd4f3a7005d1b1
+  - source: results/joint/7190639.npz
+    sha256: 999c25d62e051fc73dd9fda817f6c29cb02ec29a7067cdb2b5032480fa124924
+  - source: results/joint/4751561.npz
+    sha256: 10fe314c93f8179ac13f03b8a1f384f59c3e670d34c3f11c4f74306d98c38681
+  provenance:
+    role: primary
+    location: results/2161250/comparison.csv
+    inspection: inspected
+    note: Recomputed disk-average heights from saved draws and inspected the difference pixels, pointing controls,
+      source omissions and CCD fits.
+  result: passed
+- id: sensitivity_checks
+  kind: numerical_test
+  subject: kic2161250
+  context: sensitivity
+  scope: Evaluate the dependence of the compact companion fit and Q14 interpretation on explicit model assumptions.
+  summary: The MIST WD median is 0.497 solar masses. Free dark radius and area weighting give 95 percent upper
+    radii of 0.032 and 0.038 solar radii. In the baseline reduction, 623 of 16384 simulated noise searches exceed
+    the score at BKJD 1324.14. The fitted orbit predicts a decrease in velocity between May 2027 and September
+    2028 across the tested stellar models.
+  sources:
+  - results/2161250/parameters.csv
+  - results/2161250/methods.csv
+  - results/2161250/windows.csv
+  - results/2161250/schedule.csv
+  - results/2161250/stellar.csv
+  - results/2161250/dark.npz
+  - results/2161250/mist.npz
+  - results/2161250/dark_mixing.csv
+  - results/2161250/mist_mixing.csv
+  - results/2161250/mist_precision.csv
+  - results/2161250/two_image.csv
+  - results/2161250/integrals.csv
+  - results/2161250/eclipse_accuracy.csv
+  - results/2161250/eclipse_scan.csv
+  - results/2161250/eclipse_null.csv
+  - mceg/rescan-release.json
+  - results/rescan/2161250.npz
+  - results/rescan/lens_posterior.csv
+  - results/rescan/lens_rear.csv
+  - results/rescan/lens_primary.csv
+  - results/rescan/lens_dips.csv
+  artifacts:
+  - source: results/2161250/parameters.csv
+    sha256: 2f05fcb49dfb7fdfe1eca5ec76b4d0382e878f4975f6a2a16ddc8e0a89a33b8d
+  - source: results/2161250/methods.csv
+    sha256: 36b3864e2e90782d32d851cdafe30037592b94c7cd58bf514dab07a9264e3c72
+  - source: results/2161250/windows.csv
+    sha256: b91151ecb12b8bac1f822edb2f81a1ce1a209625a38c4efec5f90f77c78998af
+  - source: results/2161250/schedule.csv
+    sha256: 2e0c4eee0e3aa34728ba83b7bff1abb9dd84d9f2929236db967bfda70cb7578b
+  - source: results/2161250/stellar.csv
+    sha256: 55e3a4ab8423d0b7bb023bd348298323364df92b528a4dc4876cc97cb427d939
+  - source: results/2161250/dark.npz
+    sha256: 34030b90035eaf0f68fc07341a54fbd35c8ade0d7b9d155dfb635560a30d20d1
+  - source: results/2161250/mist.npz
+    sha256: f2288dc16a80850b8a35ff724b8f3f1d33f1e09150d78cdb86f26d947d648993
+  - source: results/2161250/dark_mixing.csv
+    sha256: 18fcb42f251d410a3692f52fba458cd5a699ac48405ea22b941bf3a25d06fac5
+  - source: results/2161250/mist_mixing.csv
+    sha256: 9d219efd95b39560152d9881d48fdc20f294730fc4d79bf9fefcfc6309fcb856
+  - source: results/2161250/mist_precision.csv
+    sha256: d16199a96d79e9e66dfa4ac97826fffdc0bfb8d2eec2d874d566a2bbf0cc0186
+  - source: results/2161250/two_image.csv
+    sha256: 974c07f6b9a54ebfa77ed922d6675b97999b79c7cf6c0b936ba965051d58075a
+  - source: results/2161250/integrals.csv
+    sha256: 229bcf24a47f1eea84f8d0da6aa589bb9012bf28bbce40ad2237dae6e5708cf9
+  - source: results/2161250/eclipse_accuracy.csv
+    sha256: 0705b2a961ae936c17a32f897525b80dac9d0b805d7993bcd8d727fd6b6bed76
+  - source: results/2161250/eclipse_scan.csv
+    sha256: 653d4ccfc39e7f995741cfe49c7ad6e2ee846523d1b1d986740248f06d19574b
+  - source: results/2161250/eclipse_null.csv
+    sha256: fab7129e5efd6577cf7d960e1bfaf4012aeb2c9f21ff372082396ede4d481d5b
+  - source: mceg/rescan-release.json
+    sha256: 597a55eed49cf08961cbf3f6fd3317f4a856215a6b1097b79eaaf1e8bfbe2580
+  - source: results/rescan/2161250.npz
+    sha256: be1f6e01cca3489ab3d8c133df3e37ca85e44d9f5391438e3e98c6f65a689d0b
+  - source: results/rescan/lens_posterior.csv
+    sha256: ccc4f9e27ffb9ac92683d9f62b75f23b4c158e5fe9d95422122326b45156f09c
+  - source: results/rescan/lens_rear.csv
+    sha256: 88c69f3589fbbf68cd77de6395f4e8bf64c08b847dcf39c4ed3a286b9564f76c
+  - source: results/rescan/lens_primary.csv
+    sha256: 3f75b091a927e130846266103fd1bbe62b5718e2dd83770562a8b53e640e8b97
+  - source: results/rescan/lens_dips.csv
+    sha256: 9e2c6a089414515be399b8025e7541cb3b71b26f5175a5e5597d4494795183ce
+  provenance:
+    role: primary
+    location: results/2161250/parameters.csv
+    inspection: inspected
+    note: Checked chain mixing, the finite-source calculations, conditional forecasts, simulated maxima and
+      sensitivity to both stellar and photometric assumptions.
+  result: passed
+- id: origin_checks
+  kind: observation
+  subject: kic2161250
+  context: origin
+  scope: Decide whether KIC 2161250 is a confirmed self-lensing white dwarf binary.
+  summary: One Kepler pulse and a compatible Gaia orbit motivate follow-up. The strict Ca II test has 58 of
+    256 phase shifts matching or exceeding the predicted phase. The selected Q14 dip is sensitive to data reduction.
+    No second pulse or independent velocity orbit establishes the interpretation.
+  sources:
+  - results/2161250/analysis.md
+  - results/2161250/ground.csv
+  - results/2161250/ultraviolet.csv
+  - results/2161250/ca_tests.csv
+  - results/2161250/ca_bins.csv
+  - results/2161250/phase.csv
+  - results/2161250/signed_amplitude.csv
+  - results/2161250/spectral_checks.csv
+  - results/2161250/evidence.png
+  - results/2161250/forecast.png
+  - results/2161250/diagnostics.pdf
+  - results/rescan/README.md
+  - results/rescan/lens_dip_pixels.csv
+  - results/rescan/lens_velocity.csv
+  - results/rescan/lens_sensitivity.csv
+  - results/rescan/lens_tess.csv
+  - results/rescan/lens_gaia_g.csv
+  artifacts:
+  - source: results/2161250/analysis.md
+    sha256: 652fbb44c37aacaee7db1994aaf3b54354d91b12ec7a32e14aa53ade6878f9d7
+  - source: results/2161250/ground.csv
+    sha256: bbc83bb5d866a0ff00cb52ed1a9d1f0bf51b06c56b6789f64acc5dc6cabdbd4a
+  - source: results/2161250/ultraviolet.csv
+    sha256: a6a0898562140b10cab07c7dd623121ccf0873b0373ace89ef900a46545ad8c5
+  - source: results/2161250/ca_tests.csv
+    sha256: aa914a28e60a70d807c0f5bb80a94b4301c539299bc8543269866d6702b73355
+  - source: results/2161250/ca_bins.csv
+    sha256: e4a0a985d576e55dcfedd3832f962d54808f926c2c7db4230734f0c208241573
+  - source: results/2161250/phase.csv
+    sha256: c333f3fc855e5b793c733b6d48f9bcb05df56081230939db7458b511b171cdab
+  - source: results/2161250/signed_amplitude.csv
+    sha256: 647d529bef9acf286c194d663438fdedc24115cdfb528fe9f46966d4abd92dff
+  - source: results/2161250/spectral_checks.csv
+    sha256: 4a4b35157ce72bbf081e9c8f13f2ec4e462cd4151e800b537783096c2f3b4180
+  - source: results/2161250/evidence.png
+    sha256: 3afc3d56c99997256b7d5eab36c20e813094854794a91370d78b3e69c3dbfdbd
+  - source: results/2161250/forecast.png
+    sha256: 701210e2c2c7265e5ffbad6dc651a2024264046f235c4b7428fc5e898d8183bb
+  - source: results/2161250/diagnostics.pdf
+    sha256: 0543011361b286ecd927657a6611f61b0c2cef1e4248e740fd41f3f5f707caf3
+  - source: results/rescan/README.md
+    sha256: e565f22c75dd2f4154ab228ba82f29ecf6d1979ad90502d5e42a112248fcbc1e
+  - source: results/rescan/lens_dip_pixels.csv
+    sha256: 8da802a07e62b76399011dbf553b906839d816a2fe3b5f758266a1bcd6874345
+  - source: results/rescan/lens_velocity.csv
+    sha256: 958b6f6c15c89d39862cc76bde9e0cb9b5cdc1913b37ab904a948c6ec7425e71
+  - source: results/rescan/lens_sensitivity.csv
+    sha256: 8a074c3a55bc5ebc61ad2b0e869054da67580bf736a77fe9900e45400ec0feba
+  - source: results/rescan/lens_tess.csv
+    sha256: 6ad45bf1b127dfe1f97e2043c17f0c6175c28d3a181449244a57bb2e979332c3
+  - source: results/rescan/lens_gaia_g.csv
+    sha256: 2c7b911ec70fac8cca2dcb701db062bc8b653b7e7677115268fc42cfb1ee69ff
+  provenance:
+    role: primary
+    location: results/2161250/analysis.md
+    inspection: inspected
+    note: Checked archive matches, spectral amplitude and phase profiles, signs, Q14 trials and the viability
+      of an independent RV comparison.
+assessments:
+- id: localization_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic2161250
+  context: localization
+  claim: localization
+  claim_revision: '1'
+  method:
+    id: localization_test
+    revision: '1'
+    description: Compare prior and updated posterior tables, refit signed amplitudes on the Q8 stamp, calibrate
+      against 2115 other windows and remove each of 56 groups of Gaia positions.
+  evidence:
+  - localization_checks
+  status: supported
+  reasons:
+  - KIC 2161250 was searched but omitted from the original candidate list. Its center is 4.44 minutes later
+    than SkyDex. The two-source fit gives 1791 ppm on the target and 320 ppm on the neighbor. One pixel accounts
+    for much of the separation. The timed orbit costs 0.58 relative to the free fit. Dropping individual scan
+    groups gives periods between 1225 and 1245 days.
+  - The pulse was selected retrospectively. Controls overlap. One pixel is especially informative. Closer unresolved
+    light sources remain possible.
+- id: sensitivity_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic2161250
+  context: sensitivity
+  claim: sensitivity
+  claim_revision: '1'
+  method:
+    id: sensitivity_test
+    revision: '1'
+    description: Fit four independent ensembles per model, change the stellar, eclipse and occultor assumptions,
+      verify two-image integrals, simulate a search on the actual Kepler cadence and propagate the orbits.
+  evidence:
+  - sensitivity_checks
+  status: supported
+  reasons:
+  - The MIST WD median is 0.497 solar masses. Free dark radius and area weighting give 95 percent upper radii
+    of 0.032 and 0.038 solar radii. In the baseline reduction, 623 of 16384 simulated noise searches exceed
+    the score at BKJD 1324.14. The fitted orbit predicts a decrease in velocity between May 2027 and September
+    2028 across the tested stellar models.
+  - The mass and radius depend on stellar evolution, impact, the dark flux limit and priors. The null simulations
+    condition on the estimated noise. The Q14 windows and the different reductions share data.
+- id: origin_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic2161250
+  context: origin
+  claim: origin
+  claim_revision: '1'
+  method:
+    id: origin_test
+    revision: '1'
+    description: Compare selected and strict Gaia spectra, look for external visits, check the UV flux budget
+      and assess whether any independent clock establishes the lensing interpretation.
+  evidence:
+  - localization_checks
+  - sensitivity_checks
+  - origin_checks
+  status: unknown
+  reasons:
+  - One Kepler pulse and a compatible Gaia orbit motivate follow-up. The strict Ca II test has 58 of 256 phase
+    shifts matching or exceeding the predicted phase. The selected Q14 dip is sensitive to data reduction. No
+    second pulse or independent velocity orbit establishes the interpretation.
+  - There is no valid per-transit RV in the archive, only one Kepler brightening and a tentative secondary.
+    A compatible orbit cannot by itself identify a lens.
+follow_ups:
+- id: test_orbit
+  target_kind: assessment
+  target: origin_review
+  action: Compare calibrated velocities on one instrument in 2027 and 2028 and look for another pulse.
+  completion: Measure the change relative to May 2027 or refine the period with a new pulse center.

@@ -1,0 +1,56 @@
+{
+  "format": "mceg-study-release-v1",
+  "study": "gaia_kepler_koi6157",
+  "files": {
+    "mceg/studies/koi6157.yaml": "cee9be18e7f7cfa65de44314293261a71226d43c7ae45943f280401216043e89",
+    "koi6157/README.md": "0f856e63c0b1c4a01fac7994e70775d626a1971431a83507d905d0c31f05af54",
+    "mceg/contracts/koi6157.yaml": "2a61fc0ce012a696ffc8095cf84d5e39e7e0cbd1dbc2de075261697f26dacc55",
+    "koi6157/audit.py": "f4517213f9c3823fa2099660f098dd736db96bdbc473b2845ce0492a706717ba",
+    "koi6157/channel.py": "d69939260cb0189828eb01806f8052ac9f352df01f1a6f9d7f9b1dda0a1ddd6c",
+    "koi6157/checks.py": "0f138f395ea79b3f01f933a732ae5c091daea1363b82aef57aa2228d7e1d4a68",
+    "koi6157/data.py": "5a07f53b2d6f3aa1646451ad77ee355ed6b8791af70f2d356a6c844ef35987ec",
+    "koi6157/figures.py": "11c633b456b89c4898a5f3c1f376ff6589d3cc76bb837187f50aac7bac89dec8",
+    "koi6157/orbit.py": "5a957353a563a4edafb86702663bb69debf941633292f9f689259a602e637f55",
+    "koi6157/photometry.py": "7d7c7d4e3c4235c7b434ab0bc069c296d3f15dbcf252e59b8147242ea478465f",
+    "koi6157/pixels.py": "56edd45f6ade0385008144750398841a461a4a0571626a1188699a3adc4dc6e1",
+    "koi6157/scan.py": "ba0b5119debc6b06d2076037b6bd16ef0db0f3ce8627e537fbd2d1154948cb2d",
+    "results/koi6157/inputs.csv": "02ac4ad34504140f9bcbba9f178335512d84d0062252d7cb5b32c298b1c4229b",
+    "results/koi6157/events.csv": "d4d849c2e3fbaca3bbcf7e20a6f7584a1795351052f3f855e412295999232571",
+    "results/koi6157/depths.csv": "90cfb6bf5eb4eaca125f099b0658c3fc6e586f1354d9a6b6130a1b1e80630424",
+    "results/koi6157/search.csv": "6c29849ec4e724a07bf596c69a180e02db4cadf277efc31d41f7becb083de058",
+    "results/koi6157/randomization.csv": "d689dcce4ce5022c428dadbfe7606e69559e8260c90c03edbbbf35c953a52394",
+    "results/koi6157/verification.json": "71c6b0107cc25a934989e1ad5d4dbda74d043fe88038bd445c538d08bd5543ea",
+    "results/koi6157/phases.csv": "18b5634dc38b8afdb1b38a004c1f8d553a91b4c62ebc4d92d67fbd36f1eef0d9",
+    "results/koi6157/dip.png": "da211e87e657e186138dc09576c4c92b852382a37b40354de3d062b38020f699",
+    "results/koi6157/timing.csv": "47338aa6f20034745a702403027c8c7ae897bc2b21646a004d3d578328750233",
+    "results/koi6157/wings.csv": "6af3372a66c31c80834bf609eb2ffd242e566dad3e463028e3f81a2f6f58a218",
+    "results/koi6157/mask.csv": "dfb3fcf974003387305f334efdc1e2d30a977ce04f90b381d703256f99132522",
+    "results/koi6157/orbit.json": "8ce941e0648fb100666d396de9508828931b93acac05f3a1a4c9880b77465c6a",
+    "results/koi6157/pulse.png": "e86846b2cd897a8ba58a43d656875b16e6806eba12e3f9574696bad854d0dd3d",
+    "mceg/joint-release.json": "4944855332b6fdf09489ff4d9dfee7ff160a302182b582a5bdb5a6b1dcaee30a",
+    "results/joint/7190639.npz": "999c25d62e051fc73dd9fda817f6c29cb02ec29a7067cdb2b5032480fa124924",
+    "results/joint/rear_checks.csv": "bb68d825a6d015f041db6785fe9a793f7b2aa46368a6b7505441f704bc48e6a7",
+    "results/koi6157/pixels.csv": "517c795e6796855c99c8c4f0936526d14ea8c7ed80ddad0a74b621610ea73976",
+    "results/koi6157/locations.csv": "d41a316891b16f44c07df1a13ba73ddbc3e7ed27817156401348307ac938a7c7",
+    "results/koi6157/channel.csv": "29a25336420b453568b59683638e85ce1dc927f970b598fdd4bf75b1ae0053bd",
+    "results/koi6157/position.json": "edbf2a60e658897d7d1155f4a3cb9474df5be7cede1d1e6fb07020df7ce1da98",
+    "results/koi6157/tess.csv": "9067f9bacf14f8c34ccee5be512d9dbafdcef24642066be5fd9c89e9074469bc",
+    "results/koi6157/koi6157.pdf": "d1de3006ff847dec61c8219e6262bc5fdf39f16bece202d1db2b558d35048e11",
+    "results/koi6157/README.md": "7d8d5f03eedd54d439e0fdb50a0ae314611c042f6671b73702da4b44ddc198b8"
+  },
+  "assessments": {
+    "signal": {
+      "sha256": "af4280d3e413aff863c38893a2989111adbabe46a8046a12d74c2e2818cc6d22",
+      "digest_profile": "mceg-json-v1"
+    },
+    "orbit": {
+      "sha256": "b8acc0f576f601299688635d75d282e17c8ed2557ada7ed27e7246fe73327735",
+      "digest_profile": "mceg-json-v1"
+    },
+    "origin": {
+      "sha256": "88c7323d0d61967ee37aa81ff8ecd20da26c010bb6a038f41c0ffef984148ac6",
+      "digest_profile": "mceg-json-v1"
+    }
+  },
+  "gaps": []
+}

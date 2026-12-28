@@ -1,0 +1,87 @@
+format: mceg-study-v1
+id: gaia_kepler_koifp
+question: Which KOI false-positive hosts show plausible self-lensing pulses, and why did the original search
+  miss KIC 2161250?
+answer: The previously reported KIC 7190639 and KOI-3278 lead the current FP archive-period ranking. KIC 2161250
+  fell below the primary filter. The independent morphology pass recovers it. No additional compelling KOI
+  lens emerged.
+contributions:
+- actor: human
+  summary: Requested a KOI false-positive search after the KOI-6157.01 case and identified the independent
+    KIC 2161250 discovery as a missed event to investigate.
+- actor: ai
+  kind: test_design
+  summary: Separated host selection, pulse detection, planetary false positives and the historical survey replay.
+  mceg_basis:
+  - mceg/contracts/survey.yaml, coverage@1, coverage_review provides the earlier Gaia survey census and covered
+    quarters.
+  - mceg/contracts/koi6157.yaml, signal@1, signal_review motivates testing additional periods on one host.
+- actor: ai
+  kind: analysis
+  summary: Searched the light curves, tested comparison systems and false positives, replayed the threshold,
+    and evaluated images, Gaia fits and injections.
+goals:
+- id: search
+  revision: '1'
+  protocol: koifp/README.md
+  protocol_sha256: ff4a5e58ebfdc35a13c61312321384cee014ced6b69d98069221f256b6262e4b
+  scope: Search for brightenings on current and historical Kepler KOI false-positive hosts.
+  completion: Search individual peaks, archived periods and unseeded folds. Reconcile the samples, controls
+    and image tests.
+  disposition: answered
+  answer: 4839 current FP signals span 4713 hosts. The supplement adds 470. A preliminary peak matches each
+    of five controls. Fifteen isolated events on 13 primary stars pass the image criteria.
+  selection:
+    contract: mceg/contracts/koifp.yaml
+    claim: search@1
+    subject: fp_hosts
+    context: search
+    assessment: search_review
+    reason: Recounted the score ledger and independent controls, checked per-star totals against the image
+      rows and examined the retained profiles.
+- id: recovery
+  revision: '1'
+  protocol: koifp/README.md
+  protocol_sha256: ff4a5e58ebfdc35a13c61312321384cee014ced6b69d98069221f256b6262e4b
+  scope: Explain the original nonselection of KIC 2161250 and test recovery of the externally reported Q8 pulse.
+  completion: Replay the original widths, threshold and timing logic. Measure SAP and PDCSAP, locate the signal,
+    compare injections and fit the Gaia epoch positions.
+  disposition: answered
+  answer: The original search covered 14 quarters. The Q8 local S/N of 17.222 becomes 4.303 after division
+    by 4.002. The new search recovers the rise. The published window gives a mean of 1636 ± 111 ppm. A central
+    foreground constraint adds 0.77 to the Gaia fit chi-square.
+  selection:
+    contract: mceg/contracts/koifp.yaml
+    claim: recovery@1
+    subject: fp_hosts
+    context: recovery
+    assessment: recovery_review
+    reason: Checked the native Q8 checksum, archived Q10 trigger, all six widths, exact and relaxed windows,
+      separate image localizations and the free and constrained Gaia fits.
+- id: origin
+  revision: '1'
+  protocol: koifp/README.md
+  protocol_sha256: ff4a5e58ebfdc35a13c61312321384cee014ced6b69d98069221f256b6262e4b
+  scope: Physical interpretation of new KOI host signals and the single pulse of KIC 2161250.
+  completion: Test individual cycles, image offsets, neighboring dimmings, same-channel controls, astrophysical
+    alternatives and Gaia constraints.
+  disposition: inconclusive
+  answer: No additional KOI host merits high-priority lens status in this screen. Several signals remain unresolved.
+    KIC 2161250 remains a strong externally reported candidate with one pulse and no valid individual Gaia
+    pipeline velocities.
+  selection:
+    contract: mceg/contracts/koifp.yaml
+    claim: origin@1
+    subject: fp_hosts
+    context: origin
+    assessment: origin_review
+    reason: Checked alternative baselines, cadence coincidences, individual repeat images, velocity fits and
+      the full ranking. No new system has independent physical confirmation here.
+  comparison: The five known systems, historical FP hosts, the 611 d candidate and two externally reported
+    signals provide comparisons.
+  sensitivity: Changing the local baseline reverses some apparent brightenings. The isolated image filter loses
+    one known control, and the old detector recovered just three of 48 Q8 injections.
+  alternatives: Adjacent eclipses, variable stars, tidal distortion, blends, inverted electronic crosstalk
+    and detector effects remain possible.
+  reconsider_when: Independent velocities constrain a foreground orbit or another pulse establishes the period
+    of an unresolved system.

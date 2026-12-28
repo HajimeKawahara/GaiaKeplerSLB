@@ -1,0 +1,10 @@
+table,radius,rows,sha256,closest_arcsec,healpix
+dr12_combined,8,0,99c127fd724bae7e504ea2952b4909be26234767dae9ed61bd9e9f6c5502b65a,,
+dr12_med_combined,8,0,f10267c86785c23339c82fd05be3715543cea7bae76fbab8bf4eda6edfacc2f9,,
+V/162/dr11sl,8.0,0,fc2b1babfecd5f362bc44c8cc6f0b72acbb6c251db054aedd8dce86f76d876c6,,
+V/162/dr11l,8.0,0,fc2b1babfecd5f362bc44c8cc6f0b72acbb6c251db054aedd8dce86f76d876c6,,
+V/162/dr11m,8.0,0,fc2b1babfecd5f362bc44c8cc6f0b72acbb6c251db054aedd8dce86f76d876c6,,
+III/286/allvis,8.0,0,fc2b1babfecd5f362bc44c8cc6f0b72acbb6c251db054aedd8dce86f76d876c6,,
+III/283/ravedr6,8.0,0,fc2b1babfecd5f362bc44c8cc6f0b72acbb6c251db054aedd8dce86f76d876c6,,
+SDSS DR19 MOS targets,8,0,ea120741787eb93e64dc945bb22ec6125abb44bc2951297353a2cf47487378e0,24.79983452468228,
+DESI DR1 tile overlaps,8,0,cbfcc85ffecc78e3338e022c7fdc013c0efea1603a039a0381047e85e0f6e5ff,,14578

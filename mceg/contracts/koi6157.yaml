@@ -1,0 +1,261 @@
+schema_version: '0.6'
+model:
+  id: gaiakeplerslb.koi6157
+  name: KIC 7190639 dip review
+  description: Evaluate KOI-6157.01 alongside the long-period self-lensing candidate.
+  implementation: &id001
+    repository: local:GaiaKeplerSLB
+    revision: koi6157-20261227
+    entry_points:
+    - koi6157/data.py
+    - koi6157/photometry.py
+    - koi6157/scan.py
+    - koi6157/pixels.py
+    - koi6157/orbit.py
+    - koi6157/audit.py
+subjects:
+- id: kic7190639
+  implementation: *id001
+  selected_files:
+    koi6157/audit.py: f4517213f9c3823fa2099660f098dd736db96bdbc473b2845ce0492a706717ba
+    koi6157/channel.py: d69939260cb0189828eb01806f8052ac9f352df01f1a6f9d7f9b1dda0a1ddd6c
+    koi6157/checks.py: 0f138f395ea79b3f01f933a732ae5c091daea1363b82aef57aa2228d7e1d4a68
+    koi6157/data.py: 5a07f53b2d6f3aa1646451ad77ee355ed6b8791af70f2d356a6c844ef35987ec
+    koi6157/figures.py: 11c633b456b89c4898a5f3c1f376ff6589d3cc76bb837187f50aac7bac89dec8
+    koi6157/orbit.py: 5a957353a563a4edafb86702663bb69debf941633292f9f689259a602e637f55
+    koi6157/photometry.py: 7d7c7d4e3c4235c7b434ab0bc069c296d3f15dbcf252e59b8147242ea478465f
+    koi6157/pixels.py: 56edd45f6ade0385008144750398841a461a4a0571626a1188699a3adc4dc6e1
+    koi6157/scan.py: ba0b5119debc6b06d2076037b6bd16ef0db0f3ce8627e537fbd2d1154948cb2d
+contexts:
+- id: signal
+  scope: Kepler long-cadence photometry at the KOI times and sign-reversed period searches.
+- id: orbit
+  scope: The 611 d conditional joint mode and its relation to the KOI timings.
+- id: origin
+  scope: Physical interpretation of the 98 d dip.
+assumptions:
+- statement: With the three pulses masked, each quarter of the null depth series is invariant to a sign change
+    independent of the other quarters.
+  evidence:
+  - signal_checks
+- statement: The selected joint mode and fixed noise blocks remain adequate for the mask sensitivity test.
+  evidence:
+  - orbit_checks
+limitations:
+- statement: The ephemeris and durations were selected on these data. The restricted search describes a conditional
+    comparison.
+  evidence:
+  - signal_checks
+- statement: Target noise can mimic a localized event. The validation fits have uncertain durations, Q15 has
+    a short trailing baseline and TESS lacks the required precision.
+  evidence:
+  - origin_checks
+  - orbit_checks
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: Selected Kepler and Gaia windows of KIC 7190639.
+  conditions:
+  - KOI fit from Q1 through Q16 and a Kepler Q0 through Q17 reanalysis
+  - Trial periods from 90 to below 106 days with two durations
+  evidence:
+  - signal_checks
+  - orbit_checks
+claims:
+- id: signal
+  revision: '1'
+  kind: numerical_verification
+  scope: Kepler long-cadence photometry at the KOI times and sign-reversed period searches.
+  statement: A dip appears at the selected period. At least 20 percent of quarter sign patterns reach its
+    tuned score in the two-duration search.
+- id: orbit
+  revision: '1'
+  kind: numerical_verification
+  scope: The 611 d conditional joint mode and its relation to the KOI timings.
+  statement: No joint draw puts both rear eclipses at KOI events. Masking those events shifts the period median
+    by under one second.
+- id: origin
+  revision: '1'
+  kind: physical_validation
+  scope: Physical interpretation of the 98 d dip.
+  statement: An additional transiting body in the KIC 7190639 system causes the 98 d dip.
+evidence:
+- id: signal_checks
+  kind: numerical_test
+  subject: kic7190639
+  context: signal
+  scope: Kepler long-cadence photometry at the KOI times and sign-reversed period searches.
+  summary: The fixed depth is 153 ± 31 ppm across 14 usable windows. Searching both durations produces an
+    equally strong or stronger peak in 60231 of 262144 sign patterns.
+  sources:
+  - results/koi6157/inputs.csv
+  - results/koi6157/events.csv
+  - results/koi6157/depths.csv
+  - results/koi6157/search.csv
+  - results/koi6157/randomization.csv
+  - results/koi6157/verification.json
+  - results/koi6157/phases.csv
+  - results/koi6157/dip.png
+  artifacts:
+  - source: results/koi6157/inputs.csv
+    sha256: 02ac4ad34504140f9bcbba9f178335512d84d0062252d7cb5b32c298b1c4229b
+  - source: results/koi6157/events.csv
+    sha256: d4d849c2e3fbaca3bbcf7e20a6f7584a1795351052f3f855e412295999232571
+  - source: results/koi6157/depths.csv
+    sha256: 90cfb6bf5eb4eaca125f099b0658c3fc6e586f1354d9a6b6130a1b1e80630424
+  - source: results/koi6157/search.csv
+    sha256: 6c29849ec4e724a07bf596c69a180e02db4cadf277efc31d41f7becb083de058
+  - source: results/koi6157/randomization.csv
+    sha256: d689dcce4ce5022c428dadbfe7606e69559e8260c90c03edbbbf35c953a52394
+  - source: results/koi6157/verification.json
+    sha256: 71c6b0107cc25a934989e1ad5d4dbda74d043fe88038bd445c538d08bd5543ea
+  - source: results/koi6157/phases.csv
+    sha256: 18b5634dc38b8afdb1b38a004c1f8d553a91b4c62ebc4d92d67fbd36f1eef0d9
+  - source: results/koi6157/dip.png
+    sha256: da211e87e657e186138dc09576c4c92b852382a37b40354de3d062b38020f699
+  provenance:
+    role: primary
+    location: results/koi6157/inputs.csv
+    inspection: inspected
+    note: Compared the supplemental input and flags, individual fits and the independent count over all quarter
+      signs.
+  result: passed
+- id: orbit_checks
+  kind: numerical_test
+  subject: kic7190639
+  context: orbit
+  scope: The 611 d conditional joint mode and its relation to the KOI timings.
+  summary: The nearest KOI windows are 13.38 d late and 9.59 d early. The mask removes 124 eclipse samples
+    and zero pulse samples. The period median changes by 0.045 s.
+  sources:
+  - results/koi6157/timing.csv
+  - results/koi6157/wings.csv
+  - results/koi6157/mask.csv
+  - results/koi6157/orbit.json
+  - results/koi6157/pulse.png
+  - mceg/joint-release.json
+  - results/joint/7190639.npz
+  - results/joint/rear_checks.csv
+  artifacts:
+  - source: results/koi6157/timing.csv
+    sha256: 47338aa6f20034745a702403027c8c7ae897bc2b21646a004d3d578328750233
+  - source: results/koi6157/wings.csv
+    sha256: 6af3372a66c31c80834bf609eb2ffd242e566dad3e463028e3f81a2f6f58a218
+  - source: results/koi6157/mask.csv
+    sha256: dfb3fcf974003387305f334efdc1e2d30a977ce04f90b381d703256f99132522
+  - source: results/koi6157/orbit.json
+    sha256: 8ce941e0648fb100666d396de9508828931b93acac05f3a1a4c9880b77465c6a
+  - source: results/koi6157/pulse.png
+    sha256: e86846b2cd897a8ba58a43d656875b16e6806eba12e3f9574696bad854d0dd3d
+  - source: mceg/joint-release.json
+    sha256: 4944855332b6fdf09489ff4d9dfee7ff160a302182b582a5bdb5a6b1dcaee30a
+  - source: results/joint/7190639.npz
+    sha256: 999c25d62e051fc73dd9fda817f6c29cb02ec29a7067cdb2b5032480fa124924
+  - source: results/joint/rear_checks.csv
+    sha256: bb68d825a6d015f041db6785fe9a793f7b2aa46368a6b7505441f704bc48e6a7
+  provenance:
+    role: primary
+    location: results/koi6157/timing.csv
+    inspection: inspected
+    note: Compared the recovered log ratio to the joint release. Checked both rear windows and the Q15 dependence
+      of the leading dip.
+  result: passed
+- id: origin_checks
+  kind: observation
+  subject: kic7190639
+  context: origin
+  scope: Physical interpretation of the 98 d dip.
+  summary: The 98 d signal remains a false positive in the catalogue. A noise peak is plausible. Neither the
+    sky location nor the independent data establish another body.
+  sources:
+  - results/koi6157/pixels.csv
+  - results/koi6157/locations.csv
+  - results/koi6157/channel.csv
+  - results/koi6157/position.json
+  - results/koi6157/tess.csv
+  - results/koi6157/koi6157.pdf
+  - results/koi6157/README.md
+  artifacts:
+  - source: results/koi6157/pixels.csv
+    sha256: 517c795e6796855c99c8c4f0936526d14ea8c7ed80ddad0a74b621610ea73976
+  - source: results/koi6157/locations.csv
+    sha256: d41a316891b16f44c07df1a13ba73ddbc3e7ed27817156401348307ac938a7c7
+  - source: results/koi6157/channel.csv
+    sha256: 29a25336420b453568b59683638e85ce1dc927f970b598fdd4bf75b1ae0053bd
+  - source: results/koi6157/position.json
+    sha256: edbf2a60e658897d7d1155f4a3cb9474df5be7cede1d1e6fb07020df7ce1da98
+  - source: results/koi6157/tess.csv
+    sha256: 9067f9bacf14f8c34ccee5be512d9dbafdcef24642066be5fd9c89e9074469bc
+  - source: results/koi6157/koi6157.pdf
+    sha256: d1de3006ff847dec61c8219e6262bc5fdf39f16bece202d1db2b558d35048e11
+  - source: results/koi6157/README.md
+    sha256: 7d8d5f03eedd54d439e0fdb50a0ae314611c042f6671b73702da4b44ddc198b8
+  provenance:
+    role: primary
+    location: results/koi6157/pixels.csv
+    inspection: inspected
+    note: Checked both rendered pages, the PRF offsets and injection scale, the comparison stars and the actual
+      TESS timing and noise.
+assessments:
+- id: signal_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic7190639
+  context: signal
+  claim: signal
+  claim_revision: '1'
+  method:
+    id: signal_test
+    revision: '1'
+    description: Measure fixed dips in several reductions, compare searched maxima and verify the sign enumeration
+      independently.
+  evidence:
+  - signal_checks
+  status: supported
+  reasons:
+  - The fixed depth is 153 ± 31 ppm across 14 usable windows. Searching both durations produces an equally
+    strong or stronger peak in 60231 of 262144 sign patterns.
+- id: orbit_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic7190639
+  context: orbit
+  claim: orbit
+  claim_revision: '1'
+  method:
+    id: orbit_test
+    revision: '1'
+    description: Count conjunction overlaps, repeat the rear likelihood without the KOI events and fit the
+      archived 611 d template with a positive pulse.
+  evidence:
+  - orbit_checks
+  status: supported
+  reasons:
+  - The nearest KOI windows are 13.38 d late and 9.59 d early. The mask removes 124 eclipse samples and zero
+    pulse samples. The period median changes by 0.045 s.
+- id: origin_review
+  kind: evidence_support
+  origin: reviewed
+  subject: kic7190639
+  context: origin
+  claim: origin
+  claim_revision: '1'
+  method:
+    id: origin_test
+    revision: '1'
+    description: Inspect the catalogue diagnostics, localization, duration, Gaia residuals and independent
+      TESS coverage.
+  evidence:
+  - signal_checks
+  - orbit_checks
+  - origin_checks
+  status: unknown
+  reasons:
+  - The 98 d signal remains a false positive in the catalogue. A noise peak is plausible. Neither the sky
+    location nor the independent data establish another body.
+follow_ups:
+- id: repeat_check
+  target_kind: assessment
+  target: origin_review
+  action: Test the period in independent short-cadence photometry if it becomes available.
+  completion: Compare multiple predicted windows and matched off-event controls at sufficient precision.

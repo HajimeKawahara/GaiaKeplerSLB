@@ -1,0 +1,92 @@
+format: mceg-study-v1
+id: gaia_kepler_kic2161250
+question: Which of four Kepler candidates was missing from v0.0.1 and how strongly do the data support self-lensing
+  in KIC 2161250?
+answer: All four were searched. Only KIC 2161250 was absent from the three-object follow-up. Its Q8 pulse agrees
+  with the external report and favors the target. Its orbit allows a compact companion. The free-radius model
+  gives a one-sided 95 percent upper radius of 0.032 solar radii. The Q14 dip and spectral changes remain inconclusive.
+contributions:
+- actor: human
+  summary: Asked which of KIC 5015667, 2161250, 7190639 and 4751561 had been omitted and requested detailed
+    analysis of any additions.
+- actor: ai
+  kind: test_design
+  summary: Compared the released target set, separated two cataloged light sources and designed scan, orbit,
+    stellar and spectral sensitivity tests.
+  mceg_basis:
+  - mceg/contracts/joint.yaml, orbit@1, fit_review defines the first three Kepler fits.
+  - mceg/contracts/koifp.yaml, recovery@1, recovery_review locates the lost Q8 pulse.
+  - mceg/contracts/rescan.yaml, origin@1, origin_review records the recovery, timing, joint fit and uncertainties.
+- actor: ai
+  kind: analysis
+  summary: Reused the original measurements, generated new conditional fits and noise simulations, evaluated
+    a free dark radius and computed testable RV differences. Inspected the diagnostics and checked the derived
+    tables offline.
+goals:
+- id: localization
+  revision: '1'
+  protocol: kic2161250/README.md
+  protocol_sha256: d9df7bec063931e183a8078e3ee8c0e40cc80c1fa5b224c2a842b311bc11fb64
+  scope: Compare the four requested objects with v0.0.1 and evaluate the source and orbit of the additional
+    Q8 pulse.
+  completion: Compare prior and updated posterior tables, refit signed amplitudes on the Q8 stamp, calibrate
+    against 2115 other windows and remove each of 56 groups of Gaia positions.
+  disposition: answered
+  answer: KIC 2161250 was searched but omitted from the original candidate list. Its center is 4.44 minutes
+    later than SkyDex. The two-source fit gives 1791 ppm on the target and 320 ppm on the neighbor. One pixel
+    accounts for much of the separation. The timed orbit costs 0.58 relative to the free fit. Dropping individual
+    scan groups gives periods between 1225 and 1245 days.
+  selection:
+    contract: mceg/contracts/kic2161250.yaml
+    claim: localization@1
+    subject: kic2161250
+    context: localization
+    assessment: localization_review
+    reason: Recomputed disk-average heights from saved draws and inspected the difference pixels, pointing controls,
+      source omissions and CCD fits.
+- id: sensitivity
+  revision: '1'
+  protocol: kic2161250/README.md
+  protocol_sha256: d9df7bec063931e183a8078e3ee8c0e40cc80c1fa5b224c2a842b311bc11fb64
+  scope: Evaluate the dependence of the compact companion fit and Q14 interpretation on explicit model assumptions.
+  completion: Fit four independent ensembles per model, change the stellar, eclipse and occultor assumptions,
+    verify two-image integrals, simulate a search on the actual Kepler cadence and propagate the orbits.
+  disposition: answered
+  answer: The MIST WD median is 0.497 solar masses. Free dark radius and area weighting give 95 percent upper
+    radii of 0.032 and 0.038 solar radii. In the baseline reduction, 623 of 16384 simulated noise searches exceed
+    the score at BKJD 1324.14. The fitted orbit predicts a decrease in velocity between May 2027 and September
+    2028 across the tested stellar models.
+  selection:
+    contract: mceg/contracts/kic2161250.yaml
+    claim: sensitivity@1
+    subject: kic2161250
+    context: sensitivity
+    assessment: sensitivity_review
+    reason: Checked chain mixing, the finite-source calculations, conditional forecasts, simulated maxima and
+      sensitivity to both stellar and photometric assumptions.
+- id: origin
+  revision: '1'
+  protocol: kic2161250/README.md
+  protocol_sha256: d9df7bec063931e183a8078e3ee8c0e40cc80c1fa5b224c2a842b311bc11fb64
+  scope: Decide whether KIC 2161250 is a confirmed self-lensing white dwarf binary.
+  completion: Compare selected and strict Gaia spectra, look for external visits, check the UV flux budget and
+    assess whether any independent clock establishes the lensing interpretation.
+  disposition: inconclusive
+  answer: One Kepler pulse and a compatible Gaia orbit motivate follow-up. The strict Ca II test has 58 of 256
+    phase shifts matching or exceeding the predicted phase. The selected Q14 dip is sensitive to data reduction.
+    No second pulse or independent velocity orbit establishes the interpretation.
+  selection:
+    contract: mceg/contracts/kic2161250.yaml
+    claim: origin@1
+    subject: kic2161250
+    context: origin
+    assessment: origin_review
+    reason: Checked archive matches, spectral amplitude and phase profiles, signs, Q14 trials and the viability
+      of an independent RV comparison.
+  comparison: Use the three released fits and the independent report by Sychev. Compare target and neighbor,
+    both signs, phase controls and an unilluminated free companion.
+  sensitivity: The mass and radius depend on stellar evolution, impact, the dark flux limit and priors. The
+    null simulations condition on the estimated noise. The Q14 windows and the different reductions share data.
+  alternatives: A nearby variable star, a photometric artifact, intrinsic variability or an unrelated binary
+    orbit could contribute.
+  reconsider_when: New velocities resolve the predicted change or a repeat pulse supplies another epoch.
